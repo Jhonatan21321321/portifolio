@@ -574,13 +574,14 @@
 
         // Destaques (ajuste os números aqui quando mudar)
         const DESTAQUES = [
-          [10, "GCP"],
-          [5, "AWS"],
-          [3, "Azure"],
-          [1, "CompTIA"],
+          [10, "GCP", "google.png"],
+          [5, "AWS", "aws.png"],
+          [3, "Azure", "microsoft.png"],
+          [4, "OCI", "oracle.png"],
+          [1, "CompTIA", "comptia.png"],
         ];
         stats.innerHTML = DESTAQUES
-          .map(([n, nome]) => `<span class="certs-pill"><strong>${n}×</strong>${nome}</span>`)
+          .map(([n, nome, ico]) => `<span class="certs-pill"><img src="${BASE}${ico}" alt="" width="22" height="22" loading="lazy"><strong>${n}×</strong>${nome}</span>`)
           .join("");
 
         // Filtros
