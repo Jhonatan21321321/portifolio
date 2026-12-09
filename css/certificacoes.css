@@ -37,7 +37,7 @@
 
 /* ===== Seção Certificações (executivo) ===== */
 .certs {
-  --certs-destaque: #67dd0a;
+  --certs-destaque: var(--cor-primeira);
   --certs-borda: var(--fundo-4);
   --certs-fundo: var(--fundo-3);
   max-width: 1200px;
@@ -86,7 +86,7 @@
 }
 
 .certs-pill strong {
-  color: #67dd0a;
+  color: var(--cor-primeira);
   letter-spacing: 0.05em;
 }
 
@@ -213,7 +213,7 @@
   padding: 1.75rem 1.5rem;
   background: #000;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 3px solid var(--cor-primeira);
+  border-top: 3px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -224,18 +224,18 @@
 }
 
 .formacao .faculdade--destaque {
-  border-top-color: #67dd0a;
+  border-top-color: var(--cor-primeira);
 }
 
 .formacao .faculdade-tipo {
   margin: 0 0 0.75rem;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--cor-segunda);
+  color: #a3a3a3;
 }
 
 .formacao .faculdade--destaque .faculdade-tipo {
-  color: #67dd0a;
+  color: var(--cor-primeira);
 }
 
 .formacao .faculdade-curso {
@@ -323,4 +323,66 @@ a.cert-card {
 a.cert-card:focus-visible {
   outline: 2px solid var(--certs-destaque);
   outline-offset: 2px;
+}
+
+/* ===== Apresentação (topo) ===== */
+.posicionamento {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fonte-cor-2);
+}
+
+.posicionamento strong {
+  color: var(--cor-primeira);
+}
+
+.hero-destaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.hero-destaques span {
+  background: #333;
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.hero-destaques strong {
+  color: var(--cor-primeira);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hero-cta a {
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-cta a:hover {
+  transform: translateY(-2px);
+}
+
+.hero-cta .primario {
+  background: var(--cor-primeira);
+  color: #111;
+}
+
+.hero-cta .secundario {
+  border: 1px solid var(--fonte-cor-2);
+  color: var(--fonte-cor-1);
 }
