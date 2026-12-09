@@ -12,6 +12,7 @@
         DATABRICKS: "Databricks",
         ASTRONOMER: "Astronomer",
         COMPTIA: "CompTIA",
+        AZURE: "Microsoft Azure",
         ATTACKIQ: "AttackIQ",
         CISCO: "Cisco",
         IBM: "IBM",
@@ -145,6 +146,10 @@
         "OCI|2025-ai-foundations-associate": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=E7DD3EA18BD76EE9556A2A8B4D5FED200C62BFED3B04FF996F9AA93DCA845357",
         "OCI|sunbird-ed-specialty": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=62A76200EDE5504545907B63ABCD1BFAC69C6287050514F07C4ABFF840A7F720",
         "OCI|data-platform-2025-foundations": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=653F6136D21CF7856D5B9DBD90A581A7C00E0DF6F39A352CB01263FA0ADAEADB",
+        "AZURE|fabric-data-engineer": "https://learn.microsoft.com/pt-br/users/jhonatanaguiar-7047/credentials/7bb32deb6c1453c",
+        "AZURE|fabric-analytics-engineer": "https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/B6B187CAD6BDF672?sharingId=59611202CFB0D1C8",
+        "AZURE|sql-ai-developer": "https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/5C9A5673E93DD02D?sharingId=59611202CFB0D1C8",
+        "AZURE|copilot": "https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/6ED3A70B8BB72D8E?sharingId=59611202CFB0D1C8",
         "OKTA|securing-ai-agents": "https://www.credly.com/badges/3c7a47fb-ebf3-49c3-bc82-330d170c1eb7/public_url",
         "OKTA|session-token-management-best-practices": "https://www.credly.com/badges/dfccb35a-aad6-452b-a34f-6adffda8a0df/public_url",
         "OKTA|user-registration-best-practices": "https://www.credly.com/badges/7712b0a2-bd16-4f82-8c53-54c72d2d7275/public_url",
@@ -542,9 +547,19 @@
         ["ZEDEDA", "edge-orchestration-essentials", "Edge Orchestration Essentials", "ZEDEDA-edge-orchestration-essentials.png"],
         ["ZEDEDA", "ZCEA-certified-edge-computing-associate", "Zcea Certified Edge Computing Associate", "ZEDEDA-ZCEA-certified-edge-computing-associate.png"],
         ["ZEDEDA", "ZCEP-certified-edge-orchestration-professional", "Zcep Certified Edge Orchestration Professional", "ZEDEDA-ZCEP-certified-edge-orchestration-professional.png"],
+        // Microsoft / GitHub
+        ["AZURE", "fabric-data-engineer", "Fabric Data Engineer Associate", "Azure Data Engineer.png"],
+        ["AZURE", "fabric-analytics-engineer", "Fabric Analytics Engineer Associate", "Azure Analytics.png"],
+        ["AZURE", "sql-ai-developer", "SQL AI Developer Associate", "azure sql ia.png"],
+        ["AZURE", "copilot", "GitHub Copilot", "azure copilot.png"],
         // CompTIA
         ["COMPTIA", "Security+", "Security+"],
       ];
+
+      // Ordem de exibição (principais e abas); o restante mantém a ordem original
+      const ORDEM = ["COMPTIA", "AWS", "AZURE", "GCP", "OCI", "DATABRICKS", "ASTRONOMER", "REDHAT", "FINOPS", "ATTACKIQ"];
+      const rank = (p) => (ORDEM.includes(p) ? ORDEM.indexOf(p) : ORDEM.length);
+      CERTS.sort((a, b) => rank(a[0]) - rank(b[0])); // sort estável: demais ficam como estavam
 
       const stats = document.getElementById("certs-stats");
       const filtros = document.getElementById("certs-filtros");
@@ -576,7 +591,7 @@
           ITENS_PRINC.includes(p + "|" + arq) || (PROV_PRINC.includes(p) && !(p === "AWS" && arq.endsWith("-demonstrated")));
         const nPrinc = CERTS.filter(([p, arq]) => ehPrincipal(p, arq)).length;
         const botoes = [["PRINCIPAIS", "Principais", nPrinc]].concat(
-          Object.keys(PROVEDORES)
+          ORDEM.concat(Object.keys(PROVEDORES).filter((p) => !ORDEM.includes(p)))
             .filter((p) => contagem[p])
             .map((p) => [p, PROVEDORES[p], contagem[p]])
         ).concat([["TODAS", "Todas", CERTS.length]]);
