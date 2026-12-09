@@ -561,6 +561,9 @@
       const rank = (p) => (ORDEM.includes(p) ? ORDEM.indexOf(p) : ORDEM.length);
       CERTS.sort((a, b) => rank(a[0]) - rank(b[0])); // sort estável: demais ficam como estavam
 
+      const heroTotal = document.getElementById("hero-total");
+      if (heroTotal) heroTotal.textContent = CERTS.length;
+
       const stats = document.getElementById("certs-stats");
       const filtros = document.getElementById("certs-filtros");
       const grid = document.getElementById("certs-grid");
