@@ -386,3 +386,20 @@ a.cert-card:focus-visible {
   border: 1px solid var(--fonte-cor-2);
   color: var(--fonte-cor-1);
 }
+
+/* ===== Logos das instituições (Formação) ===== */
+.formacao .faculdade-inst {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.formacao .faculdade-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
