@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OneLake, lakehouse × warehouse, medallion, shortcuts e arquiteturas de referência no Fabric.">
+  <title>Fabric Analytics Engineer — Arquiteturas e tecnologias | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Microsoft Azure</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/Azure%20Analytics.png" alt="Selo Fabric Analytics Engineer Associate" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Microsoft Azure · Fabric Analytics Engineer Associate</p>
+        <h1>Fabric Analytics Engineer — Arquiteturas e tecnologias</h1>
+        <p class="art-desc">OneLake, lakehouse × warehouse, medallion, shortcuts e arquiteturas de referência no Fabric.</p>
+        <div class="art-meta"><span>9 min de leitura</span><span>11 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/B6B187CAD6BDF672?sharingId=59611202CFB0D1C8" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios-de-conhecimento">Mapa de domínios de conhecimento</a></li><li class="l3"><a href="#domínios-oficiais-do-dp-600-resumo">Domínios oficiais do DP-600 (resumo)</a></li><li class="l2"><a href="#deep-technical-knowledge">Deep Technical Knowledge</a></li><li class="l3"><a href="#microsoft-fabric-e-onelake">Microsoft Fabric e OneLake</a></li><li class="l3"><a href="#lakehouse-vs-warehouse">Lakehouse vs Warehouse</a></li><li class="l2"><a href="#tecnologias-e-ferramentas">Tecnologias e ferramentas</a></li><li class="l2"><a href="#arquiteturas-de-referência">Arquiteturas de referência</a></li><li class="l3"><a href="#medallion-no-fabric">Medallion no Fabric</a></li><li class="l3"><a href="#compartilhamento-entre-domínios-com-shortcuts">Compartilhamento entre domínios com shortcuts</a></li><li class="l2"><a href="#hard-skills-e-competências-profissionais">Hard skills e competências profissionais</a></li><li class="l2"><a href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a></li><li class="l3"><a href="#projeto-a--plataforma-de-vendas-com-scd-e-direct-lake">Projeto A — Plataforma de vendas com SCD e Direct Lake</a></li><li class="l3"><a href="#projeto-b--data-mesh-com-shortcuts">Projeto B — Data mesh com shortcuts</a></li><li class="l3"><a href="#projeto-c--clinic-de-desempenho-dax">Projeto C — Clinic de desempenho DAX</a></li><li class="l3"><a href="#projeto-d--qualidade-de-dados-com-perfil-e-deduplicação">Projeto D — Qualidade de dados com perfil e deduplicação</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios-de-conhecimento">Mapa de domínios de conhecimento</a><ul><li><a href="#domínios-oficiais-do-dp-600-resumo">Domínios oficiais do DP-600 (resumo)</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#deep-technical-knowledge">Deep Technical Knowledge</a><ul><li><a href="#microsoft-fabric-e-onelake">Microsoft Fabric e OneLake</a></li><li><a href="#lakehouse-vs-warehouse">Lakehouse vs Warehouse</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#tecnologias-e-ferramentas">Tecnologias e ferramentas</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#arquiteturas-de-referência">Arquiteturas de referência</a><ul><li><a href="#medallion-no-fabric">Medallion no Fabric</a></li><li><a href="#compartilhamento-entre-domínios-com-shortcuts">Compartilhamento entre domínios com shortcuts</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#hard-skills-e-competências-profissionais">Hard skills e competências profissionais</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a><ul><li><a href="#projeto-a--plataforma-de-vendas-com-scd-e-direct-lake">Projeto A — Plataforma de vendas com SCD e Direct Lake</a></li><li><a href="#projeto-b--data-mesh-com-shortcuts">Projeto B — Data mesh com shortcuts</a></li><li><a href="#projeto-c--clinic-de-desempenho-dax">Projeto C — Clinic de desempenho DAX</a></li><li><a href="#projeto-d--qualidade-de-dados-com-perfil-e-deduplicação">Projeto D — Qualidade de dados com perfil e deduplicação</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">10</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">11</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="mapa-de-domínios-de-conhecimento">Mapa de domínios de conhecimento</h2>
+<h3 id="domínios-oficiais-do-dp-600-resumo">Domínios oficiais do DP-600 (resumo)</h3>
+<ol type="1">
+<li><strong>Manter uma solução de analytics de dados</strong> (segurança, governança, ciclo de vida do desenvolvimento).</li>
+<li><strong>Preparar dados</strong> (obter, transformar, consultar e analisar com SQL, KQL e DAX).</li>
+<li><strong>Implementar e gerenciar modelos semânticos</strong> (design, otimização, Direct Lake, Power BI).</li>
+</ol>
+<h2 id="deep-technical-knowledge">Deep Technical Knowledge</h2>
+<h3 id="microsoft-fabric-e-onelake">Microsoft Fabric e OneLake</h3>
+<p><strong>Definição.</strong> O Fabric é uma plataforma SaaS unificada de dados e analytics. Seus workloads (Data Engineering, Data Factory, Data Warehouse, Real-Time Intelligence, Power BI etc.) compartilham o <strong>OneLake</strong>, um data lake lógico único por tenant.</p>
+<p><strong>Fundamentos.</strong></p>
+<ul>
+<li>Armazenamento em <strong>Delta Lake</strong> (Parquet + log de transações) como formato padrão das tabelas.</li>
+<li>Hierarquia: tenant → capacidade (capacity) → workspace → itens (lakehouse, warehouse, pipeline etc.).</li>
+<li>Modelo de capacidade: consumo medido em Capacity Units (CU).</li>
+</ul>
+<p><strong>Por que existe.</strong> Eliminar silos e cópias entre ferramentas. O mesmo dado Delta é lido por Spark, T-SQL e Power BI.</p>
+<p><strong>Boas práticas.</strong> Separar workspaces por camada/ambiente (bronze/silver/gold, dev/test/prod); controlar acesso por workspace e por item; nomear itens de forma padronizada.</p>
+<p><strong>Limitações/riscos.</strong> Custos de capacidade com cargas mal otimizadas; permissões amplas de workspace expõem todos os itens; dependência do ecossistema Microsoft.</p>
+<p><strong>Alternativas.</strong> Databricks, Snowflake, BigQuery, Synapse (legado), lakehouses abertos com Iceberg/Delta.</p>
+<h3 id="lakehouse-vs-warehouse">Lakehouse vs Warehouse</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Lakehouse</th>
+<th>Warehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dados</td>
+<td>Estruturados, semiestruturados e não estruturados</td>
+<td>Estruturados</td>
+</tr>
+<tr class="even">
+<td>Linguagem principal</td>
+<td>Spark (PySpark, Scala, SQL, R)</td>
+<td>T-SQL</td>
+</tr>
+<tr class="odd">
+<td>Escrita via T-SQL</td>
+<td>Não (o SQL analytics endpoint é somente leitura)</td>
+<td>Sim (DML e DDL completos)</td>
+</tr>
+<tr class="even">
+<td>Formato</td>
+<td>Delta</td>
+<td>Delta (gerenciado)</td>
+</tr>
+<tr class="odd">
+<td>Uso típico</td>
+<td>Engenharia de dados, camadas bronze/silver</td>
+<td>Camada gold, modelo dimensional, ELT em SQL</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interoperabilidade.</strong> Uma tabela de um lakehouse pode ser lida no warehouse via consultas entre bancos no mesmo workspace e via atalhos. O warehouse expõe as tabelas Delta para Spark através do OneLake.</p>
+<h2 id="tecnologias-e-ferramentas">Tecnologias e ferramentas</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Camada</th>
+<th>Tecnologia</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Armazenamento</td>
+<td>OneLake, Delta Lake, Parquet</td>
+<td>Dados unificados</td>
+</tr>
+<tr class="even">
+<td>Computação</td>
+<td>Spark, SQL engine do Warehouse, Analysis Services (modelo semântico)</td>
+<td>Processamento e consulta</td>
+</tr>
+<tr class="odd">
+<td>Ingestão</td>
+<td>Data Pipelines, Dataflow Gen2, Copy data, Mirroring, Eventstream</td>
+<td>Mover e transformar</td>
+</tr>
+<tr class="even">
+<td>Modelagem</td>
+<td>Power BI Desktop, Tabular Editor, DAX Studio</td>
+<td>Modelos semânticos</td>
+</tr>
+<tr class="odd">
+<td>Observabilidade</td>
+<td>Monitoring hub, Capacity Metrics app, Performance Analyzer</td>
+<td>Desempenho e custo</td>
+</tr>
+<tr class="even">
+<td>DevOps</td>
+<td>Git (Azure DevOps/GitHub), deployment pipelines, REST API</td>
+<td>CI/CD</td>
+</tr>
+<tr class="odd">
+<td>Governança</td>
+<td>Microsoft Purview, sensitivity labels, endosso</td>
+<td>Catálogo e proteção</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="arquiteturas-de-referência">Arquiteturas de referência</h2>
+<h3 id="medallion-no-fabric">Medallion no Fabric</h3>
+<pre><code>Fontes (SQL, APIs, arquivos)
+        │  Pipelines / Dataflow Gen2 / Mirroring
+        ▼
+Lakehouse BRONZE (bruto, Delta)
+        │  Notebooks Spark / Dataflow Gen2
+        ▼
+Lakehouse SILVER (limpo, conformado)
+        │  T-SQL / Pipelines
+        ▼
+Warehouse GOLD (estrela, SCD, CLONE para testes)
+        │  Direct Lake
+        ▼
+Modelo semântico → Relatórios Power BI</code></pre>
+<h3 id="compartilhamento-entre-domínios-com-shortcuts">Compartilhamento entre domínios com shortcuts</h3>
+<pre><code>Workspace Vendas (Lakehouse1: dbo.Sales)     Workspace Clientes (Lakehouse2: dbo.Customers)
+              │                                          │
+              └──── shortcut para Customers ◄────────────┘
+              │
+   SQL analytics endpoint: JOIN Sales × Customers sem cópia</code></pre>
+<h2 id="hard-skills-e-competências-profissionais">Hard skills e competências profissionais</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>SQL básico (SELECT, JOIN, GROUP BY), modelo estrela, conceitos de lakehouse/warehouse, tipos de análise, noções de Power BI</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>T-SQL analítico (janelas, CTAS, CLONE, procedures), Power Query/M, Dataflow Gen2, pipelines, shortcuts, SCD, perfil de dados, DAX básico</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Otimização de DAX e modelos, Direct Lake, Spark/PySpark, Delta (OPTIMIZE/V-ORDER), segurança (RLS/CLS/DDM), CI/CD com Git e deployment pipelines</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Arquitetura multi-workspace e governança, FinOps de capacidade, tuning de ponta a ponta, automação com REST API/XMLA, desenho de domínios (data mesh)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por atividade.</strong> <em>Projetar</em>: modelagem dimensional e escolha lakehouse vs warehouse. <em>Implementar</em>: pipelines, dataflows, T-SQL. <em>Administrar</em>: capacidades, segurança, monitoramento. <em>Otimizar</em>: DAX, Delta, particionamento. <em>Solucionar problemas</em>: Monitoring hub, DAX Studio, planos de consulta.</p>
+<h2 id="aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</h2>
+<h3 id="projeto-a--plataforma-de-vendas-com-scd-e-direct-lake">Projeto A — Plataforma de vendas com SCD e Direct Lake</h3>
+<ul>
+<li><strong>Problema:</strong> relatórios de vendas lentos e sem histórico de mudanças de clientes.</li>
+<li><strong>Arquitetura:</strong> Medallion (seção 6.1).</li>
+<li><strong>Tecnologias:</strong> Pipelines, Dataflow Gen2, Warehouse T-SQL, modelo semântico Direct Lake.</li>
+<li><strong>Implementação (script mental):</strong></li>
+</ul>
+<pre><code>1. Criar workspaces dev/prod e um lakehouse bronze.
+2. Pipeline: Copy data das fontes → bronze (Parquet/Delta).
+3. Dataflow Gen2: limpeza (tipos, duplicatas) → lakehouse silver.
+4. Warehouse gold: dim_customer (SCD2), dim_product (SCD1), fact_sales.
+5. Procedure usp_load_dim_customer (UPDATE + INSERT, ver 4.5).
+6. CLONE do warehouse/tabelas para teste antes de cargas grandes.
+7. Modelo semântico em Direct Lake + medidas DAX.
+8. Relatório Power BI + Performance Analyzer.</code></pre>
+<ul>
+<li><strong>Integrações:</strong> Git (versionamento), deployment pipelines (dev → prod).</li>
+<li><strong>Segurança:</strong> RLS por região, papéis de workspace mínimos, sensitivity labels.</li>
+<li><strong>Monitoramento:</strong> Monitoring hub, Capacity Metrics app, alertas de falha de pipeline.</li>
+<li><strong>Custos:</strong> dimensionar a capacidade pela carga de pico; pausar capacidades de teste; evitar cópias (usar shortcuts).</li>
+<li><strong>Escalabilidade:</strong> particionamento Delta, <code>OPTIMIZE</code>, modelo estrela enxuto.</li>
+<li><strong>Critérios de sucesso:</strong> cargas dentro da janela, consultas DAX p95 &lt; alvo definido, histórico de clientes auditável, zero cópias redundantes.</li>
+</ul>
+<h3 id="projeto-b--data-mesh-com-shortcuts">Projeto B — Data mesh com shortcuts</h3>
+<ul>
+<li><strong>Problema:</strong> domínios copiam dados entre si e criam inconsistência.</li>
+<li><strong>Solução:</strong> cada domínio publica "data products" (lakehouses) e os demais consomem via shortcuts.</li>
+<li><strong>Script mental:</strong></li>
+</ul>
+<pre><code>1. Domínio Clientes publica Lakehouse2.dbo.Customers.
+2. Domínio Vendas cria shortcut no Lakehouse1 → Customers.
+3. Consultas T-SQL no SQL analytics endpoint juntam Sales × Customers.
+4. Governança: endosso (Certified), Purview, contrato de schema.</code></pre>
+<ul>
+<li><strong>Critérios de sucesso:</strong> redução de pipelines de cópia, linhagem clara, SLA por produto de dados.</li>
+</ul>
+<h3 id="projeto-c--clinic-de-desempenho-dax">Projeto C — Clinic de desempenho DAX</h3>
+<ul>
+<li><strong>Problema:</strong> relatório com consultas DAX lentas.</li>
+<li><strong>Passos:</strong> capturar consulta com Performance Analyzer → rodar no DAX Studio → ler <em>server timings</em> → trocar <code>COUNTROWS &gt; 0</code> por <code>NOT ISEMPTY</code> → medir de novo → documentar ganho antes/depois.</li>
+<li><strong>Entregável de portfólio:</strong> artigo curto com métricas e checklist de otimização.</li>
+</ul>
+<h3 id="projeto-d--qualidade-de-dados-com-perfil-e-deduplicação">Projeto D — Qualidade de dados com perfil e deduplicação</h3>
+<ul>
+<li><strong>Fluxo:</strong> Dataflow Gen2 com perfil de coluna completo (dataset inteiro) → regras de limpeza → stored procedure com <code>DISTINCT</code> → relatório de qualidade (nulos, distintos, únicos) em Power BI.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição / explicação técnica</th>
+<th>Exemplo prático</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Workspace</td>
+<td>Espaço de trabalho</td>
+<td>Contêiner de itens do Fabric com controle de acesso</td>
+<td><code>Workspace1</code> com lakehouse e pipeline</td>
+<td>Organização/segurança</td>
+</tr>
+<tr class="even">
+<td>Lakehouse</td>
+<td>Lakehouse</td>
+<td>Item que une lake e tabelas Delta, usado com Spark e SQL endpoint</td>
+<td><code>Lakehouse1</code></td>
+<td>Engenharia de dados</td>
+</tr>
+<tr class="odd">
+<td>Warehouse</td>
+<td>Data warehouse</td>
+<td>Item T-SQL com DML/DDL completo sobre Delta</td>
+<td><code>Warehouse1</code></td>
+<td>Camada gold</td>
+</tr>
+<tr class="even">
+<td>OneLake</td>
+<td>OneLake</td>
+<td>Data lake único e lógico do tenant</td>
+<td>Todos os itens gravam nele</td>
+<td>Armazenamento</td>
+</tr>
+<tr class="odd">
+<td>Shortcut</td>
+<td>Atalho</td>
+<td>Ponteiro para dados em outro local, sem cópia</td>
+<td>Atalho para <code>Customers</code></td>
+<td>Compartilhamento</td>
+</tr>
+<tr class="even">
+<td>Delta Lake</td>
+<td>Delta Lake</td>
+<td>Formato de tabela com log de transações ACID sobre Parquet</td>
+<td>Tabelas do lakehouse</td>
+<td>Armazenamento</td>
+</tr>
+<tr class="odd">
+<td>Parquet</td>
+<td>Parquet</td>
+<td>Formato colunar de arquivo</td>
+<td>Arquivos de rotatividade</td>
+<td>Armazenamento</td>
+</tr>
+<tr class="even">
+<td>SQL analytics endpoint</td>
+<td>Endpoint de análise SQL</td>
+<td>Interface T-SQL somente leitura de um lakehouse</td>
+<td><code>SELECT</code> sobre tabelas Delta</td>
+<td>Consulta</td>
+</tr>
+<tr class="odd">
+<td>Dataflow Gen2</td>
+<td>Fluxo de dados Gen2</td>
+<td>Ferramenta low-code com Power Query/M para ETL</td>
+<td>Limpar CSV e gravar no lakehouse</td>
+<td>Ingestão</td>
+</tr>
+<tr class="even">
+<td>Power Query</td>
+<td>Power Query</td>
+<td>Motor de transformação com linguagem M</td>
+<td>Filtrar linhas, mudar tipos</td>
+<td>Preparação</td>
+</tr>
+<tr class="odd">
+<td>M language</td>
+<td>Linguagem M</td>
+<td>Linguagem funcional do Power Query</td>
+<td><code>Table.SelectRows(...)</code></td>
+<td>Dataflows</td>
+</tr>
+<tr class="even">
+<td>Data Pipeline</td>
+<td>Pipeline de dados</td>
+<td>Orquestração de atividades</td>
+<td>Pipeline1</td>
+<td>Orquestração</td>
+</tr>
+<tr class="odd">
+<td>Copy activity</td>
+<td>Atividade Copiar dados</td>
+<td>Copia dados em escala sem M</td>
+<td>CSV (Azure Storage) → Lakehouse</td>
+<td>Ingestão</td>
+</tr>
+<tr class="even">
+<td>Notebook</td>
+<td>Notebook</td>
+<td>Código interativo (Spark)</td>
+<td>Ler Parquet e plotar</td>
+<td>Engenharia/ciência</td>
+</tr>
+<tr class="odd">
+<td>Stored procedure</td>
+<td>Procedimento armazenado</td>
+<td>Rotina T-SQL reutilizável</td>
+<td><code>usp_GetPerson</code></td>
+<td>Warehouse</td>
+</tr>
+<tr class="even">
+<td>CTAS</td>
+<td>Criar tabela como SELECT</td>
+<td>Cria e preenche tabela a partir de consulta</td>
+<td><code>CREATE TABLE … AS SELECT</code></td>
+<td>Warehouse</td>
+</tr>
+<tr class="odd">
+<td>Clone</td>
+<td>Clone</td>
+<td>Cópia zero-copy (só metadados) de tabela</td>
+<td><code>AS CLONE OF</code></td>
+<td>Warehouse</td>
+</tr>
+<tr class="even">
+<td>Window function</td>
+<td>Função de janela</td>
+<td>Calcula sobre um conjunto de linhas sem colapsá-las</td>
+<td><code>SUM() OVER (PARTITION BY …)</code></td>
+<td>T-SQL</td>
+</tr>
+<tr class="odd">
+<td>PARTITION BY</td>
+<td>Particionar por</td>
+<td>Define o grupo da função de janela</td>
+<td><code>PARTITION BY SalesOrderID</code></td>
+<td>T-SQL</td>
+</tr>
+<tr class="even">
+<td>DISTINCT</td>
+<td>Distinto</td>
+<td>Remove linhas duplicadas</td>
+<td><code>SELECT DISTINCT …</code></td>
+<td>T-SQL</td>
+</tr>
+<tr class="odd">
+<td>INNER JOIN</td>
+<td>Junção interna</td>
+<td>Retorna só linhas com correspondência</td>
+<td>Vendas × feriados</td>
+<td>T-SQL</td>
+</tr>
+<tr class="even">
+<td>Conditional aggregation</td>
+<td>Agregação condicional</td>
+<td><code>SUM(CASE WHEN …)</code></td>
+<td>Receita sem reembolsos</td>
+<td>T-SQL</td>
+</tr>
+<tr class="odd">
+<td>SCD</td>
+<td>Dimensão de mudança lenta</td>
+<td>Estratégia de histórico em dimensões</td>
+<td>Tipo 2 para Clientes</td>
+<td>Modelagem</td>
+</tr>
+<tr class="even">
+<td>Surrogate key</td>
+<td>Chave substituta</td>
+<td>Identificador artificial da dimensão</td>
+<td><code>customer_sk</code></td>
+<td>Modelagem</td>
+</tr>
+<tr class="odd">
+<td>Star schema</td>
+<td>Esquema estrela</td>
+<td>Fato central + dimensões</td>
+<td><code>fact_sales</code></td>
+<td>Modelagem</td>
+</tr>
+<tr class="even">
+<td>Semantic model</td>
+<td>Modelo semântico</td>
+<td>Modelo (antes "dataset") com medidas e relações</td>
+<td><code>Model1</code></td>
+<td>Power BI</td>
+</tr>
+<tr class="odd">
+<td>DAX</td>
+<td>DAX</td>
+<td>Linguagem de expressões do modelo tabular</td>
+<td><code>CALCULATE</code>, <code>ISEMPTY</code></td>
+<td>Modelos</td>
+</tr>
+<tr class="even">
+<td>Direct Lake</td>
+<td>Direct Lake</td>
+<td>Modo que lê Delta do OneLake direto no modelo</td>
+<td>Modelo sobre o warehouse</td>
+<td>Modelos</td>
+</tr>
+<tr class="odd">
+<td>ISEMPTY</td>
+<td>É vazio</td>
+<td>Testa se uma tabela não tem linhas</td>
+<td><code>NOT ISEMPTY(…)</code></td>
+<td>DAX</td>
+</tr>
+<tr class="even">
+<td>COUNTROWS</td>
+<td>Contar linhas</td>
+<td>Conta linhas de uma tabela</td>
+<td><code>COUNTROWS('Order Item')</code></td>
+<td>DAX</td>
+</tr>
+<tr class="odd">
+<td>Column profile</td>
+<td>Perfil da coluna</td>
+<td>Estatísticas e distribuição da coluna</td>
+<td>Painel do Power Query</td>
+<td>Qualidade</td>
+</tr>
+<tr class="even">
+<td>Distinct count</td>
+<td>Contagem distinta</td>
+<td>Valores diferentes (cada um conta uma vez)</td>
+<td>935</td>
+<td>Qualidade</td>
+</tr>
+<tr class="odd">
+<td>Unique count</td>
+<td>Contagem única</td>
+<td>Valores que aparecem uma só vez</td>
+<td>871</td>
+<td>Qualidade</td>
+</tr>
+<tr class="even">
+<td>Descriptive analytics</td>
+<td>Análise descritiva</td>
+<td>Resume o que aconteceu</td>
+<td>Gráficos de distribuição</td>
+<td>Analytics</td>
+</tr>
+<tr class="odd">
+<td>Diagnostic analytics</td>
+<td>Análise diagnóstica</td>
+<td>Explica por que aconteceu</td>
+<td>Drill-down</td>
+<td>Analytics</td>
+</tr>
+<tr class="even">
+<td>Predictive analytics</td>
+<td>Análise preditiva</td>
+<td>Estima o que acontecerá</td>
+<td>Modelo de churn</td>
+<td>Analytics</td>
+</tr>
+<tr class="odd">
+<td>Prescriptive analytics</td>
+<td>Análise prescritiva</td>
+<td>Recomenda ações</td>
+<td>Otimização de oferta</td>
+<td>Analytics</td>
+</tr>
+<tr class="even">
+<td>Capacity</td>
+<td>Capacidade</td>
+<td>Recursos de computação do Fabric (CU)</td>
+<td>F64</td>
+<td>Custo/desempenho</td>
+</tr>
+<tr class="odd">
+<td>Medallion architecture</td>
+<td>Arquitetura medalhão</td>
+<td>Camadas bronze/silver/gold</td>
+<td>Seção 6.1</td>
+<td>Arquitetura</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<ol type="1">
+<li><strong>Escolha a ferramenta pelo requisito:</strong> low-code → Dataflow Gen2; escala/código → Spark; ELT SQL → Warehouse; sem copiar → shortcut/clone.</li>
+<li><strong>Evite duplicar dados</strong> quando existe referência (shortcut) ou clone.</li>
+<li><strong>Modele em estrela</strong> e escolha o SCD conforme a necessidade de histórico.</li>
+<li><strong>Leia a lógica por inteiro</strong> em T-SQL/DAX: <code>PARTITION BY</code> vs <code>ORDER BY</code>, <code>INNER</code> vs <code>LEFT</code>, <code>NOT</code>, <code>&lt;</code> vs <code>&gt;</code>.</li>
+<li><strong>Otimize com existência (<code>ISEMPTY</code>/<code>EXISTS</code>)</strong>, em vez de contagem, quando só importa saber se há linhas.</li>
+<li><strong>Meça antes de otimizar</strong> (Performance Analyzer, DAX Studio, Monitoring hub).</li>
+<li><strong>Segurança em camadas:</strong> workspace, item, linha/coluna, labels.</li>
+<li><strong>Versione e promova</strong> com Git e deployment pipelines.</li>
+<li><strong>Observe o perfil de dados</strong> em todo o dataset, e não só nas 1.000 primeiras linhas.</li>
+</ol>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<p>● essencial no nível · ○ desejável</p>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Foco</th>
+<th>Entregas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 — Fundamentos (2–3 semanas)</td>
+<td>SQL, modelo estrela, conceitos do Fabric, OneLake</td>
+<td>Lab: lakehouse + warehouse simples</td>
+</tr>
+<tr class="even">
+<td>2 — Ingestão (2–3 semanas)</td>
+<td>Dataflow Gen2, pipelines, shortcuts, perfil de dados</td>
+<td>Projeto D</td>
+</tr>
+<tr class="odd">
+<td>3 — T-SQL e modelagem (3 semanas)</td>
+<td>Janelas, CTAS/CLONE, procedures, SCD</td>
+<td>Projeto A (camada gold)</td>
+</tr>
+<tr class="even">
+<td>4 — Modelos semânticos (3 semanas)</td>
+<td>DAX, Direct Lake, otimização</td>
+<td>Projeto C</td>
+</tr>
+<tr class="odd">
+<td>5 — Governança e ALM (2 semanas)</td>
+<td>Segurança, Git, deployment pipelines, monitoramento</td>
+<td>Projeto A completo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Documentação do Microsoft Fabric: OneLake e shortcuts, Warehouse (T-SQL surface area, clone table), Dataflow Gen2, Data Factory pipelines, Direct Lake.</li>
+<li>Documentação do Power Query: data profiling tools.</li>
+<li>Documentação DAX (referência de funções) e SQLBI (otimização de DAX).</li>
+<li>Kimball, R. — <em>The Data Warehouse Toolkit</em> (modelagem dimensional e SCD).</li>
+</ul>
+<blockquote>
+<p>Verifique as versões atuais das páginas acima em learn.microsoft.com, pois a documentação do Fabric muda com frequência.</p>
+</blockquote>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="azure-fabric-analytics-alm.html"><small>← Anterior</small><strong>Fabric Analytics Engineer — Workspaces, ALM e desempenho</strong></a><a class="next" href="azure-fabric-data-engineer.html"><small>Próximo →</small><strong>Fabric Data Engineer Associate</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

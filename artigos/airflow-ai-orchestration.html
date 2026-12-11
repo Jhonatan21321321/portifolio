@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orquestração de fluxos de IA: LLM × agente, saída estruturada, toolsets, human-in-the-loop, avaliação e confiabilidade.">
+  <title>AI Orchestration Fundamentals | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Astronomer</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/ASTRONOMER-ai-orchestration-fundamentals.png" alt="Selo AI Orchestration Fundamentals" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Astronomer · AI Orchestration Fundamentals</p>
+        <h1>AI Orchestration Fundamentals</h1>
+        <p class="art-desc">Orquestração de fluxos de IA: LLM × agente, saída estruturada, toolsets, human-in-the-loop, avaliação e confiabilidade.</p>
+        <div class="art-meta"><span>4 min de leitura</span><span>5 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/be71e7c7-7475-4e54-94a0-280c56827f85/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de Domínios</a></li><li class="l2"><a href="#fundamentos-técnicos">Fundamentos Técnicos</a></li><li class="l3"><a href="#llm-vs-agent">LLM vs Agent</a></li><li class="l3"><a href="#structured-output-pydantic">Structured Output (Pydantic)</a></li><li class="l3"><a href="#toolsets--segurança">Toolsets &amp; Segurança</a></li><li class="l3"><a href="#parâmetros">Parâmetros</a></li><li class="l3"><a href="#padrões-de-interação">Padrões de Interação</a></li><li class="l3"><a href="#avaliação">Avaliação</a></li><li class="l3"><a href="#hitl">HITL</a></li><li class="l3"><a href="#confiabilidade">Confiabilidade</a></li><li class="l3"><a href="#governança-de-prompt">Governança de Prompt</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de Competências</a></li><li class="l2"><a href="#glossário">Glossário</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de Domínios</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#fundamentos-técnicos">Fundamentos Técnicos</a><ul><li><a href="#llm-vs-agent">LLM vs Agent</a></li><li><a href="#structured-output-pydantic">Structured Output (Pydantic)</a></li><li><a href="#toolsets--segurança">Toolsets &amp; Segurança</a></li><li><a href="#parâmetros">Parâmetros</a></li><li><a href="#padrões-de-interação">Padrões de Interação</a></li><li><a href="#avaliação">Avaliação</a></li><li class="mais">+3 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#matriz-de-competências">Matriz de Competências</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário">Glossário</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de Domínios</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Domínio</th>
+<th>Tópicos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LLM vs Agent tasks</td>
+<td><code>@task.llm</code> vs <code>@task.agent</code>, quando usar cada um, atomicidade</td>
+</tr>
+<tr class="even">
+<td>Structured Output</td>
+<td><code>output_type</code>, Pydantic <code>BaseModel</code>, <code>Literal</code>, <code>Field(ge/le)</code></td>
+</tr>
+<tr class="odd">
+<td>Toolsets</td>
+<td>SQLToolset, HookToolset, MCPToolset — restrições de segurança</td>
+</tr>
+<tr class="even">
+<td>Parâmetros de agent</td>
+<td><code>toolsets</code>, <code>enable_tool_logging</code>, <code>durable</code>, <code>max_tokens</code>, <code>model_settings</code></td>
+</tr>
+<tr class="odd">
+<td>Padrões de interação</td>
+<td>Single LLM call, AI assistant, coding harness, orchestrated workflow</td>
+</tr>
+<tr class="even">
+<td>Avaliação (Eval)</td>
+<td>LLM judge, limites, verdict como data quality check</td>
+</tr>
+<tr class="odd">
+<td>HITL</td>
+<td>HITLBranchOperator, HITLEntryOperator, <code>options</code>, <code>defaults</code></td>
+</tr>
+<tr class="even">
+<td>Confiabilidade</td>
+<td>Retries, backoff, execution_timeout, pools, idempotência</td>
+</tr>
+<tr class="odd">
+<td>Governança</td>
+<td>System prompt vs Agent Skills, versionamento de prompt</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fundamentos-técnicos">Fundamentos Técnicos</h2>
+<h3 id="llm-vs-agent">LLM vs Agent</h3>
+<ul>
+<li><code>@task.agent</code> quando a task <strong>decide o próximo passo em loop</strong> com base no resultado anterior.</li>
+<li><code>@task.llm</code> quando upstream fornece todos os inputs de uma vez (single-turn).</li>
+<li>Critério de escolha: "upstream consegue buscar todos os inputs antecipadamente?" → sim = llm.</li>
+<li><strong>Atomic</strong> = a task tem <strong>um</strong> trabalho estreito e definido (ex. classificar ticket em labels fixos).</li>
+</ul>
+<h3 id="structured-output-pydantic">Structured Output (Pydantic)</h3>
+<ul>
+<li><code>output_type</code> com modelo Pydantic força saída em campos tipados.</li>
+<li><code>Literal[...]</code> → campo obrigatório que só aceita valores da lista (modelo é forçado a escolher um, mesmo se não encaixa).</li>
+<li><code>campo: tipo | None = None</code> → opcional.</li>
+<li><code>Field(ge=0.0, le=1.0)</code> → restringe faixa (confidence nunca abaixo de 0).</li>
+<li>Output tipo texto que "parece JSON" deve ser tratado como <strong>texto não confiável</strong> — parsear e validar antes de rotear/gravar.</li>
+</ul>
+<h3 id="toolsets--segurança">Toolsets &amp; Segurança</h3>
+<p>Restrições reais de um agent com SQLToolset:</p>
+<ul>
+<li><code>max_rows</code> — limita linhas retornadas ao modelo.</li>
+<li>Modo read-only padrão — recusa SQL que modifica dados.</li>
+<li>Usuário read-only no banco — backstop real (última linha de defesa).</li>
+<li><code>allowed_tables</code> — restringe tabelas (validado com sqlglot).</li>
+</ul>
+<p><strong>Risco:</strong> conexão com conta full read/write permite ao agent rodar UPDATE/DELETE imediatamente (nada bloqueia writes).</p>
+<ul>
+<li><code>enable_tool_logging=True</code> — registra cada tool call nos logs da task (default).</li>
+<li>MCP server: URL e credenciais vivem numa <strong>Airflow connection tipo <code>mcp</code></strong>, referenciada por <code>mcp_conn_id</code> no toolset.</li>
+<li>HookToolset: método vira tool por introspecção; docstring vaga = tool ruim (agent não sabe quando chamar).</li>
+</ul>
+<h3 id="parâmetros">Parâmetros</h3>
+<ul>
+<li><code>max_tokens</code> (model_settings) — máximo de tokens gerados em <strong>uma</strong> model call.</li>
+<li><code>durable=True</code> — cacheia model calls/tool results concluídos; retry não re-paga.</li>
+</ul>
+<h3 id="padrões-de-interação">Padrões de Interação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Padrão</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single LLM call</td>
+<td>Uma chamada, inputs completos</td>
+</tr>
+<tr class="even">
+<td>AI assistant</td>
+<td>Humano pede, AI com tool access + supervisão; humano aprova ação</td>
+</tr>
+<tr class="odd">
+<td>Coding harness</td>
+<td>Copilot lê/edita arquivos sob supervisão; humano revisa cada mudança</td>
+</tr>
+<tr class="even">
+<td>Orchestrated workflow</td>
+<td>Workflow pré-definido controla ingestão, model call e ações downstream</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="avaliação">Avaliação</h3>
+<ul>
+<li><strong>LLM judge não deve ser o único passo</strong> em output de alto risco: pode estar confiante e errado, favorece respostas que "soam bem".</li>
+<li>Appropriateness (tom/correção) <strong>não</strong> é data quality check determinístico.</li>
+<li>Melhor: eval task que registra um <strong>verdict</strong> sobre o qual o workflow age; checklist concreto; passar o documento fonte para verificar acurácia; <code>output_type</code> tipado.</li>
+</ul>
+<h3 id="hitl">HITL</h3>
+<ul>
+<li><code>HITLBranchOperator</code> sem <code>options_mapping</code> → a opção escolhida é usada diretamente como task ID.</li>
+<li><code>options</code>, <code>defaults</code>, <code>response_timeout</code> funcionam com os task IDs downstream.</li>
+</ul>
+<h3 id="confiabilidade">Confiabilidade</h3>
+<ul>
+<li>Bons candidatos a retry: network timeout, 429 rate-limit, worker interrompido mid-call (falhas transitórias).</li>
+<li>Maus candidatos: erro determinístico (campo faltando, baixa confiança válida).</li>
+<li>Config recomendada p/ alto volume: poucos retries com exponential backoff + execution_timeout curto.</li>
+<li>Custo diário: tamanho de input/output (tokens) × chamadas/dia × preço por token; pior caso considera retry (ex. até 2× por registro em período ruim).</li>
+</ul>
+<h3 id="governança-de-prompt">Governança de Prompt</h3>
+<ul>
+<li>Convenções movidas para <strong>Agent Skills</strong>: cada agent compartilha uma cópia, carregada só quando a descrição da skill bate com o trabalho.</li>
+<li>Ao editar instruções versionadas: <strong>bump do version marker no mesmo change</strong>.</li>
+<li>Razões rejeitadas de reviewers: gravar num store que o agent descobre e lê como contexto em runs futuros.</li>
+</ul>
+<h2 id="matriz-de-competências">Matriz de Competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fundamentos</td>
+<td><code>@task.llm</code>, single-turn, atomicidade, padrões de interação</td>
+</tr>
+<tr class="even">
+<td>Intermediário</td>
+<td>Structured output (Pydantic), retries/backoff, HITL</td>
+</tr>
+<tr class="odd">
+<td>Avançado</td>
+<td><code>@task.agent</code>, toolsets + segurança, eval com verdict</td>
+</tr>
+<tr class="even">
+<td>Especialista</td>
+<td>Governança de prompt/skills, durabilidade, custo/capacidade, MCP</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="glossário">Glossário</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>EN</th>
+<th>PT</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>@task.agent</code></td>
+<td>Task agêntica</td>
+<td>Task que itera decidindo o próximo passo em loop</td>
+</tr>
+<tr class="even">
+<td><code>@task.llm</code></td>
+<td>Task LLM</td>
+<td>Chamada single-turn a um modelo</td>
+</tr>
+<tr class="odd">
+<td>output_type</td>
+<td>Tipo de saída</td>
+<td>Schema (Pydantic) que força saída tipada</td>
+</tr>
+<tr class="even">
+<td>Toolset</td>
+<td>Conjunto de ferramentas</td>
+<td>Ações externas disponíveis ao agent</td>
+</tr>
+<tr class="odd">
+<td>LLM judge</td>
+<td>Juiz LLM</td>
+<td>Modelo que avalia output de outro modelo</td>
+</tr>
+<tr class="even">
+<td>HITL</td>
+<td>Human-in-the-loop</td>
+<td>Passo com intervenção humana</td>
+</tr>
+<tr class="odd">
+<td>Durable</td>
+<td>Durável</td>
+<td>Cache de calls/results para evitar re-pagamento em retry</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Astronomer: AI Orchestration Fundamentals Certification</li>
+<li>Airflow AI SDK — <code>@task.llm</code>, <code>@task.agent</code>, toolsets, HITL operators</li>
+<li>Pydantic Docs — BaseModel, Literal, Field constraints</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="airflow-dag-authoring.html"><small>← Anterior</small><strong>DAG Authoring for Apache Airflow 3</strong></a><a class="next" href="redis-associate-developer.html"><small>Próximo →</small><strong>Redis Associate Developer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

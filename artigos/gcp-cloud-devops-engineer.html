@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CI/CD, SRE, observabilidade, gestão de incidentes e entrega contínua no Google Cloud.">
+  <title>Professional Cloud DevOps Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-cloud-devops-engineer.png" alt="Selo Professional Cloud DevOps Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Cloud DevOps Engineer</p>
+        <h1>Professional Cloud DevOps Engineer</h1>
+        <p class="art-desc">CI/CD, SRE, observabilidade, gestão de incidentes e entrega contínua no Google Cloud.</p>
+        <div class="art-meta"><span>10 min de leitura</span><span>9 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/fd60f45e-f023-4889-a5d4-2ec60ed4b2d1/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de domínios</a></li><li class="l2"><a href="#aprofundamento-técnico">Aprofundamento técnico</a></li><li class="l3"><a href="#cicd-no-google-cloud-cloud-build--artifact-registry--cloud-deploy">CI/CD no Google Cloud (Cloud Build + Artifact Registry + Cloud Deploy)</a></li><li class="l3"><a href="#segurança-da-cadeia-de-suprimentos">Segurança da cadeia de suprimentos</a></li><li class="l3"><a href="#sre-sli-slo-e-error-budget">SRE: SLI, SLO e error budget</a></li><li class="l3"><a href="#observabilidade">Observabilidade</a></li><li class="l3"><a href="#gke-e-plataforma">GKE e plataforma</a></li><li class="l3"><a href="#iac-e-governança">IaC e governança</a></li><li class="l3"><a href="#desenvolvimento-assistido-e-agentes-de-ia">Desenvolvimento assistido e agentes de IA</a></li><li class="l2"><a href="#hard-skills">Hard skills</a></li><li class="l2"><a href="#projetos-de-portfólio-roteiros">Projetos de portfólio (roteiros)</a></li><li class="l3"><a href="#projeto-a--pipeline-seguro-gkecloud-run">Projeto A — Pipeline seguro GKE/Cloud Run</a></li><li class="l3"><a href="#projeto-b--plataforma-de-observabilidade">Projeto B — Plataforma de observabilidade</a></li><li class="l3"><a href="#projeto-c--governança-e-finops">Projeto C — Governança e FinOps</a></li><li class="l3"><a href="#projeto-d--observabilidade-de-agente-de-ia-adk-no-cloud-run">Projeto D — Observabilidade de agente de IA (ADK no Cloud Run)</a></li><li class="l2"><a href="#glossário">Glossário</a></li><li class="l2"><a href="#boas-práticas-resumo">Boas práticas (resumo)</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências-oficiais-consultar-versão-atual">Referências oficiais (consultar versão atual)</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de domínios</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#aprofundamento-técnico">Aprofundamento técnico</a><ul><li><a href="#cicd-no-google-cloud-cloud-build--artifact-registry--cloud-deploy">CI/CD no Google Cloud (Cloud Build + Artifact Registry + Cloud Deploy)</a></li><li><a href="#segurança-da-cadeia-de-suprimentos">Segurança da cadeia de suprimentos</a></li><li><a href="#sre-sli-slo-e-error-budget">SRE: SLI, SLO e error budget</a></li><li><a href="#observabilidade">Observabilidade</a></li><li><a href="#gke-e-plataforma">GKE e plataforma</a></li><li><a href="#iac-e-governança">IaC e governança</a></li><li class="mais">+1 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#hard-skills">Hard skills</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#projetos-de-portfólio-roteiros">Projetos de portfólio (roteiros)</a><ul><li><a href="#projeto-a--pipeline-seguro-gkecloud-run">Projeto A — Pipeline seguro GKE/Cloud Run</a></li><li><a href="#projeto-b--plataforma-de-observabilidade">Projeto B — Plataforma de observabilidade</a></li><li><a href="#projeto-c--governança-e-finops">Projeto C — Governança e FinOps</a></li><li><a href="#projeto-d--observabilidade-de-agente-de-ia-adk-no-cloud-run">Projeto D — Observabilidade de agente de IA (ADK no Cloud Run)</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#glossário">Glossário</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#boas-práticas-resumo">Boas práticas (resumo)</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#referências-oficiais-consultar-versão-atual">Referências oficiais (consultar versão atual)</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de domínios</h2>
+<ol start="2" type="1">
+<li><strong>Pipelines de CI/CD</strong> — Cloud Build, Artifact Registry, Cloud Deploy</li>
+<li><strong>Estratégias de SRE</strong> — SLI/SLO, error budget, resposta a incidentes</li>
+<li><strong>Observabilidade</strong> — Monitoring, Logging, Trace, Profiler, alertas</li>
+<li><strong>Otimização de performance e custo</strong> — autoscaling, CUD, Active Assist</li>
+<li><strong>Segurança na entrega</strong> — Binary Authorization, scanning, segredos</li>
+</ol>
+<h2 id="aprofundamento-técnico">Aprofundamento técnico</h2>
+<h3 id="cicd-no-google-cloud-cloud-build--artifact-registry--cloud-deploy">CI/CD no Google Cloud (Cloud Build + Artifact Registry + Cloud Deploy)</h3>
+<p><strong>Definição.</strong> Cloud Build executa builds e testes em contêineres; Artifact Registry armazena imagens/pacotes; Cloud Deploy orquestra a entrega contínua (releases, rollouts, promoção entre targets).</p>
+<p><strong>Por que existe.</strong> Substituir pipelines artesanais (Jenkins em VM, scripts shell) por serviços gerenciados, reduzindo operação e padronizando auditoria.</p>
+<p><strong>Funcionamento.</strong></p>
+<ul>
+<li>Cloud Build gera artefatos; uma etapa cria o <strong>release</strong> no Cloud Deploy.</li>
+<li>Estratégias: padrão (rolling), <strong>canary</strong> (percentual progressivo, fases) e blue/green conforme o runtime. Verificação automatizada (<em>verify</em>) e rollback automático são suportados.</li>
+<li>Targets: GKE, Cloud Run (e outros runtimes suportados).</li>
+</ul>
+<p><strong>Componentes:</strong> triggers, build config (<code>cloudbuild.yaml</code>), service account do build, repositório Artifact Registry, <code>clouddeploy.yaml</code> (pipeline + targets), Skaffold para renderização/deploy.</p>
+<p><strong>Exemplo (esqueleto):</strong></p>
+<pre class="yaml"><code># clouddeploy.yaml
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata: { name: app-pipeline }
+serialPipeline:
+  stages:
+  - targetId: staging
+  - targetId: prod
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata: { name: prod }
+requireApproval: true
+gke: { cluster: projects/P/locations/L/clusters/prod }</code></pre>
+<p><strong>Boas práticas:</strong> uma service account dedicada por trigger (menor privilégio); IaC para pipelines; promoção imutável de artefatos (mesma imagem de staging para produção); testes de integração no CI para detectar configuração ausente (ex.: variável de ambiente faltando).</p>
+<p><strong>Limitações/riscos:</strong> canary exige métricas confiáveis para critérios de sucesso; PR triggers em repositórios públicos exigem cuidado com segredos.</p>
+<p><strong>Alternativas:</strong> Argo CD/Flux (GitOps), Jenkins, GitHub Actions (+ Cloud Deploy como CD).</p>
+<h3 id="segurança-da-cadeia-de-suprimentos">Segurança da cadeia de suprimentos</h3>
+<p><strong>Binary Authorization.</strong> Controle de admissão no GKE/Cloud Run: só roda imagem que atenda à política (atestações de attestors). O Cloud Build cria a atestação <strong>built-by-cloud-build</strong> automaticamente; basta exigir o attestor na política. Para vulnerabilidades, cria-se attestor próprio (sinalizado após scan). <strong>Break-glass</strong> (label no Pod) permite exceção auditável, sem desabilitar a política.</p>
+<p><strong>Artifact Analysis.</strong></p>
+<ul>
+<li><em>On-Demand Scanning</em>: escaneia a imagem <strong>antes</strong> do push (local/CI), permitindo falhar o build.</li>
+<li><em>Automatic Scanning</em>: escaneia imagens no Artifact Registry continuamente e detecta CVEs novos sem rebuild.</li>
+<li>Combinação das duas atende "bloquear antes do push" + "monitorar continuamente".</li>
+</ul>
+<p><strong>Segredos no build.</strong> Secret Manager + <code>availableSecrets.secretManager</code> no build config + <code>roles/secretmanager.secretAccessor</code> na SA do build. Evita Base64 em repositório.</p>
+<p><strong>Cloud Build private pools.</strong> Workers dentro de VPC (peering/PSC), sem IP externo, com acesso privado a on-premises via Cloud Interconnect; usar SA dedicada e Artifact Registry com acesso mínimo.</p>
+<p><strong>Riscos:</strong> attestors mal configurados bloqueiam deploy legítimo; chaves de assinatura (KMS) exigem rotação.</p>
+<h3 id="sre-sli-slo-e-error-budget">SRE: SLI, SLO e error budget</h3>
+<p><strong>Definições.</strong> SLI = métrica de experiência (proporção de requisições boas, latência). SLO = meta para o SLI em janela. Error budget = 100% − SLO.</p>
+<p><strong>Resposta a incidentes.</strong> Mitigar primeiro (cancelar o job que sobrecarrega o recurso compartilhado, drenar região), investigar causa raiz depois. Postmortem blameless.</p>
+<p><strong>Resiliência de aplicação.</strong> Circuit breaker, retry com backoff e jitter, rate limiting, degradação graciosa. Em chamadas síncronas a dependência não crítica, circuit breaker evita propagar falha ao usuário.</p>
+<h3 id="observabilidade">Observabilidade</h3>
+<ul>
+<li><strong>Cloud Monitoring:</strong> métricas, dashboards, alertas, SLOs, uptime checks (disponibilidade simples) e <strong>monitoramento sintético</strong> (fluxo funcional, ex.: checkout), com Cloud Run function + alerta.</li>
+<li><strong>Service Health personalizado:</strong> exibe eventos de incidentes do Google Cloud para separar falhas próprias das do provedor.</li>
+<li><strong>Cloud Logging:</strong> sinks agregados em nível de organização/pasta; destinos Pub/Sub (SIEM), BigQuery, buckets. Sink agregado cobre projetos atuais e futuros.</li>
+<li><strong>Cloud Trace + OpenTelemetry:</strong> spans por serviço; correlação com logs via trace ID e botão "Show logs"; no Apigee, tracing pode ser limitado a um proxy para reduzir overhead.</li>
+<li><strong>Cloud Profiler:</strong> flame graph de CPU/heap em produção com baixo overhead; responde "qual função consome CPU".</li>
+<li><strong>Managed Service for Prometheus:</strong> coleta gerenciada, PromQL, escopo multi-projeto, sem operar Thanos/servidor próprio.</li>
+<li><strong>Monitoramento híbrido:</strong> <em>scoping project</em> agrega projetos; métricas OpenTelemetry on-premises exportadas ao Cloud Monitoring.</li>
+<li><strong>Cloud Run + OTel:</strong> coleta em segundo plano exige <strong>CPU always-allocated</strong>; Collector como sidecar, logs JSON em stdout.</li>
+</ul>
+<p><strong>Riscos:</strong> cardinalidade alta de métricas aumenta custo; amostragem de trace inadequada gera dados inconsistentes.</p>
+<h3 id="gke-e-plataforma">GKE e plataforma</h3>
+<ul>
+<li><strong>Autoscaling:</strong> HPA (Pods), Cluster Autoscaler (nós em pools existentes), <strong>NAP</strong> (cria/exclui pools sob medida), VPA. Pod com <code>OOMKilled</code> → limite de memória do container.</li>
+<li><strong>Fleets e rollout sequencing:</strong> upgrades de clusters em ordem (staging → produção) com período de soak.</li>
+<li><strong>Config Sync + Config Connector:</strong> GitOps de configuração e recursos Google Cloud via CRDs; <strong>modo namespaced</strong> permite SA por namespace (isolamento por time) com Workload Identity.</li>
+<li><strong>DWS (Dynamic Workload Scheduler):</strong> <em>Flex Start</em> para jobs flexíveis e baratos; <em>Calendar mode</em> para capacidade reservada em janela definida.</li>
+<li><strong>Load balancing:</strong> NEG com capacity scaler 0.0 drena tráfego novo preservando conexões ativas; connection draining com timeout.</li>
+</ul>
+<h3 id="iac-e-governança">IaC e governança</h3>
+<ul>
+<li><strong>Infrastructure Manager:</strong> executa Terraform de forma gerenciada (deployments) — menor sobrecarga que montar Atlantis/Cloud Build próprio.</li>
+<li><strong>Active Assist:</strong> recomendadores (recursos ociosos, projetos sem uso, <em>change risk</em> de IAM).</li>
+<li><strong>IAM:</strong> menor privilégio; papéis predefinidos aplicados no recurso (ex.: pipeline específico do Cloud Deploy); <code>monitoring.viewer</code> para visualização.</li>
+<li><strong>Residência de dados:</strong> Org Policy <code>gcp.resourceLocations</code> bloqueia replicação automática (global); usar replicação <strong>user-managed</strong> em regiões permitidas.</li>
+<li><strong>CUD:</strong> flexível (spend-based) acompanha mudanças de região/família; por recurso é preso à região.</li>
+<li><strong>Parameter Manager:</strong> parâmetros versionados; rollback para versão anterior.</li>
+</ul>
+<h3 id="desenvolvimento-assistido-e-agentes-de-ia">Desenvolvimento assistido e agentes de IA</h3>
+<ul>
+<li><strong>Vertex AI Gemini + Provisioned Throughput:</strong> o header <code>X-Vertex-AI-LLM-Request-Type</code> controla uso de capacidade reservada vs compartilhada; remoção do header permite transbordar excedente para pay-as-you-go.</li>
+<li><strong>Gemini Code Assist:</strong> requer API <code>cloudaicompanion.googleapis.com</code> habilitada no projeto e licença.</li>
+<li><strong>ADK + MCP + Cloud Run:</strong> erro 403 em ferramenta que consulta Spanner → permissão da SA que executa a consulta (servidor MCP).</li>
+<li><strong>Cloud Workstations:</strong> preview de porta no Code OSS para acessar app de dev sem expor IP público.</li>
+</ul>
+<h2 id="hard-skills">Hard skills</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fundamentos</td>
+<td>Linux, redes (VPC, firewall, NAT), Docker, Git, IAM, YAML, Cloud Console/gcloud</td>
+</tr>
+<tr class="even">
+<td>Intermediário</td>
+<td>Cloud Build, Artifact Registry, GKE/Cloud Run, Terraform, Prometheus/PromQL, Logging/Monitoring, SLI/SLO</td>
+</tr>
+<tr class="odd">
+<td>Avançado</td>
+<td>Cloud Deploy (canary, verify), Binary Authorization, Config Sync/Connector, OpenTelemetry, private pools, autoscaling avançado, FinOps</td>
+</tr>
+<tr class="even">
+<td>Especialista</td>
+<td>Plataforma interna (IDP), governança multi-org, estratégias de error budget, design de SLOs de negócio, supply chain security (SLSA), DR e capacidade</td>
+</tr>
+</tbody>
+</table></div>
+<p>Habilidades por atividade: <strong>projetar</strong> (escolher serviço gerenciado e justificar trade-offs), <strong>implementar</strong> (pipelines, políticas, IaC), <strong>administrar</strong> (IAM, quotas, upgrades), <strong>otimizar</strong> (custo, performance), <strong>solucionar</strong> (ler logs/traces, mitigar, causa raiz).</p>
+<h2 id="projetos-de-portfólio-roteiros">Projetos de portfólio (roteiros)</h2>
+<h3 id="projeto-a--pipeline-seguro-gkecloud-run">Projeto A — Pipeline seguro GKE/Cloud Run</h3>
+<ul>
+<li><strong>Arquitetura:</strong> GitHub → Cloud Build (push/PR) → Artifact Registry (scan) → Cloud Deploy (staging → prod com <code>requireApproval</code> + canary) → GKE/Cloud Run.</li>
+<li><strong>Segurança:</strong> Binary Authorization (built-by-cloud-build + attestor de vulnerabilidade), Secret Manager, SA por trigger.</li>
+<li><strong>Monitoramento:</strong> SLOs de disponibilidade/latência; verificação do canary por métricas.</li>
+<li><strong>Custo/escala:</strong> private pool só se exigido; pipelines gerenciados.</li>
+<li><strong>Script mental:</strong> repositório e app demo; <code>cloudbuild.yaml</code>; <code>clouddeploy.yaml</code>; política BinAuthz; simular falha e ver rollback.</li>
+</ul>
+<h3 id="projeto-b--plataforma-de-observabilidade">Projeto B — Plataforma de observabilidade</h3>
+<ul>
+<li><strong>Problema:</strong> visão unificada multi-projeto e híbrida.</li>
+<li><strong>Arquitetura:</strong> scoping project; Managed Prometheus; OTel Collector; Trace + Logging correlacionados; dashboards e SLOs.</li>
+<li><strong>Integrações:</strong> sink agregado de logs para Pub/Sub/BigQuery; Service Health.</li>
+<li><strong>Critério:</strong> causa raiz de latência encontrada em minutos via trace → logs.</li>
+</ul>
+<h3 id="projeto-c--governança-e-finops">Projeto C — Governança e FinOps</h3>
+<ul>
+<li><strong>Problema:</strong> custos e riscos de IAM sem controle.</li>
+<li><strong>Arquitetura:</strong> Infrastructure Manager (Terraform), Active Assist (ociosos, change risk), CUD flexível, Org Policy de localização.</li>
+<li><strong>Critério:</strong> redução mensurável de recursos ociosos; mudanças de IAM revisadas por recomendador.</li>
+</ul>
+<h3 id="projeto-d--observabilidade-de-agente-de-ia-adk-no-cloud-run">Projeto D — Observabilidade de agente de IA (ADK no Cloud Run)</h3>
+<ul>
+<li><strong>Arquitetura:</strong> agente no Cloud Run, CPU always-allocated, OTel Collector sidecar, logs JSON com trace ID, métricas de invocação de modelo/ferramentas.</li>
+<li><strong>Critério:</strong> rastrear fim a fim uma requisição do agente, incluindo chamadas a ferramentas MCP.</li>
+</ul>
+<h2 id="glossário">Glossário</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição curta</th>
+<th>Exemplo / contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Service Level Indicator (SLI)</td>
+<td>Indicador de nível de serviço</td>
+<td>Métrica que mede a experiência</td>
+<td>% de respostas 2xx</td>
+</tr>
+<tr class="even">
+<td>Service Level Objective (SLO)</td>
+<td>Objetivo de nível de serviço</td>
+<td>Meta para um SLI em janela</td>
+<td>99,9% em 30 dias</td>
+</tr>
+<tr class="odd">
+<td>Error budget</td>
+<td>Orçamento de erro</td>
+<td>Falha permitida (100% − SLO)</td>
+<td>Esgotado → congelar release</td>
+</tr>
+<tr class="even">
+<td>Burn rate</td>
+<td>Taxa de consumo</td>
+<td>Velocidade de consumo do orçamento</td>
+<td>Alerta de burn rápido</td>
+</tr>
+<tr class="odd">
+<td>Canary deployment</td>
+<td>Implantação canário</td>
+<td>Libera para fração do tráfego</td>
+<td>5% → 25% → 100%</td>
+</tr>
+<tr class="even">
+<td>Blue/green</td>
+<td>Azul/verde</td>
+<td>Dois ambientes, troca de tráfego</td>
+<td>Rollback instantâneo</td>
+</tr>
+<tr class="odd">
+<td>Rolling update</td>
+<td>Atualização gradual</td>
+<td>Substitui instâncias aos poucos</td>
+<td>Deploy padrão do Kubernetes</td>
+</tr>
+<tr class="even">
+<td>Delivery pipeline</td>
+<td>Pipeline de entrega</td>
+<td>Sequência de targets no Cloud Deploy</td>
+<td>staging → prod</td>
+</tr>
+<tr class="odd">
+<td>Attestor</td>
+<td>Atestador</td>
+<td>Entidade que assina atestações</td>
+<td>Binary Authorization</td>
+</tr>
+<tr class="even">
+<td>Break-glass</td>
+<td>Acesso emergencial</td>
+<td>Exceção auditável à política</td>
+<td>Pod de troubleshooting</td>
+</tr>
+<tr class="odd">
+<td>Private pool</td>
+<td>Pool privado</td>
+<td>Workers do Cloud Build em VPC</td>
+<td>Sem IP externo</td>
+</tr>
+<tr class="even">
+<td>Node auto-provisioning (NAP)</td>
+<td>Provisionamento automático de nós</td>
+<td>Cria node pools sob demanda</td>
+<td>Workloads heterogêneos</td>
+</tr>
+<tr class="odd">
+<td>Cluster autoscaler</td>
+<td>Autoscaler de cluster</td>
+<td>Ajusta nº de nós em pools</td>
+<td>Pods pendentes</td>
+</tr>
+<tr class="even">
+<td>HPA</td>
+<td>Autoscaler horizontal de Pods</td>
+<td>Escala réplicas por métrica</td>
+<td>CPU/custom metric</td>
+</tr>
+<tr class="odd">
+<td>OOMKilled</td>
+<td>Morto por falta de memória</td>
+<td>Container excedeu limite</td>
+<td>Aumentar memory limit</td>
+</tr>
+<tr class="even">
+<td>Fleet</td>
+<td>Frota</td>
+<td>Grupo gerenciado de clusters</td>
+<td>Rollout sequencing</td>
+</tr>
+<tr class="odd">
+<td>Config Sync</td>
+<td>Sincronização de configuração</td>
+<td>GitOps de manifests</td>
+<td>Repo → cluster</td>
+</tr>
+<tr class="even">
+<td>Config Connector</td>
+<td>Conector de configuração</td>
+<td>CRDs para recursos Google Cloud</td>
+<td>Pub/Sub via YAML</td>
+</tr>
+<tr class="odd">
+<td>Workload Identity</td>
+<td>Identidade de carga</td>
+<td>Pod assume SA do Google</td>
+<td>Sem chaves</td>
+</tr>
+<tr class="even">
+<td>Scoping project</td>
+<td>Projeto de escopo</td>
+<td>Agrega métricas de vários projetos</td>
+<td>Monitoring</td>
+</tr>
+<tr class="odd">
+<td>Aggregated sink</td>
+<td>Sink agregado</td>
+<td>Roteia logs de org/pasta</td>
+<td>Para SIEM</td>
+</tr>
+<tr class="even">
+<td>Synthetic monitoring</td>
+<td>Monitoramento sintético</td>
+<td>Testes ativos de fluxo</td>
+<td>Checkout periódico</td>
+</tr>
+<tr class="odd">
+<td>Uptime check</td>
+<td>Verificação de disponibilidade</td>
+<td>Sonda simples de endpoint</td>
+<td>HTTP 200</td>
+</tr>
+<tr class="even">
+<td>Flame graph</td>
+<td>Gráfico de chamas</td>
+<td>Visualização de consumo por função</td>
+<td>Cloud Profiler</td>
+</tr>
+<tr class="odd">
+<td>Trace / Span</td>
+<td>Rastro / trecho</td>
+<td>Caminho da requisição e suas etapas</td>
+<td>Cloud Trace</td>
+</tr>
+<tr class="even">
+<td>OTLP</td>
+<td>Protocolo OpenTelemetry</td>
+<td>Protocolo de envio de telemetria</td>
+<td>Collector</td>
+</tr>
+<tr class="odd">
+<td>Circuit breaker</td>
+<td>Disjuntor</td>
+<td>Interrompe chamadas a dependência falha</td>
+<td>Resiliência</td>
+</tr>
+<tr class="even">
+<td>Provisioned Throughput</td>
+<td>Taxa provisionada</td>
+<td>Capacidade reservada de modelo</td>
+<td>Vertex AI</td>
+</tr>
+<tr class="odd">
+<td>Committed use discount (CUD)</td>
+<td>Desconto por uso contínuo</td>
+<td>Compromisso 1/3 anos</td>
+<td>Flexível vs recurso</td>
+</tr>
+<tr class="even">
+<td>Active Assist</td>
+<td>Assistente ativo</td>
+<td>Recomendações automáticas</td>
+<td>Ociosos, IAM risk</td>
+</tr>
+<tr class="odd">
+<td>Change Risk Recommender</td>
+<td>Recomendador de risco</td>
+<td>Estima impacto de mudança de IAM</td>
+<td>Antes de aplicar</td>
+</tr>
+<tr class="even">
+<td>Dynamic Workload Scheduler</td>
+<td>Agendador dinâmico</td>
+<td>Capacidade para jobs (Flex Start/Calendar)</td>
+<td>MLOps</td>
+</tr>
+<tr class="odd">
+<td>Capacity scaler</td>
+<td>Escalador de capacidade</td>
+<td>Fração de tráfego do backend</td>
+<td>0.0 = drenar</td>
+</tr>
+<tr class="even">
+<td>Connection draining</td>
+<td>Drenagem de conexões</td>
+<td>Termina conexões ativas antes de remover</td>
+<td>Timeout 60 s</td>
+</tr>
+<tr class="odd">
+<td>Infrastructure Manager</td>
+<td>Gerenciador de infraestrutura</td>
+<td>Terraform gerenciado</td>
+<td>Deployments</td>
+</tr>
+<tr class="even">
+<td>Org Policy</td>
+<td>Política da organização</td>
+<td>Restrições de governança</td>
+<td>resourceLocations</td>
+</tr>
+<tr class="odd">
+<td>Parameter Manager</td>
+<td>Gerenciador de parâmetros</td>
+<td>Configurações versionadas</td>
+<td>Rollback</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-resumo">Boas práticas (resumo)</h2>
+<ol type="1">
+<li>Preferir serviços <strong>gerenciados</strong> (Cloud Deploy, Infrastructure Manager, Managed Prometheus).</li>
+<li><strong>Menor privilégio</strong>: papéis predefinidos no recurso certo; SA dedicada por trigger.</li>
+<li><strong>Shift left</strong>: testes de integração e scan antes do push.</li>
+<li><strong>Observabilidade correlacionada</strong>: trace ID em logs, SLOs com alertas de burn rate.</li>
+<li><strong>Mitigar primeiro</strong>, investigar depois; postmortem blameless.</li>
+<li>Respeitar <strong>residência de dados</strong> com replicação user-managed.</li>
+<li>Controlar custo: CUD flexível, Active Assist, amostragem de traces.</li>
+</ol>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th style="text-align: center;">Fund.</th>
+<th style="text-align: center;">Inter.</th>
+<th style="text-align: center;">Avanç.</th>
+<th style="text-align: center;">Esp.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cloud Build / Artifact Registry</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Cloud Deploy / entrega progressiva</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Binary Authorization / supply chain</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>SLO / error budget</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Monitoring / Logging / Trace / Profiler</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>OpenTelemetry / Prometheus</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>GKE (autoscaling, fleets, Config Sync)</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Terraform / Infrastructure Manager</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>IAM e governança</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>FinOps</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Observabilidade de agentes de IA</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<ol type="1">
+<li><strong>Semanas 1–2 — Base:</strong> Docker, Git, IAM, VPC, gcloud; Cloud Run e GKE básico.</li>
+<li><strong>Semanas 3–4 — CI/CD:</strong> Cloud Build, Artifact Registry, triggers, Cloud Deploy (Projeto A parcial).</li>
+<li><strong>Semanas 5–6 — SRE e observabilidade:</strong> SLI/SLO, Monitoring, Logging, Trace, Profiler, Prometheus gerenciado.</li>
+<li><strong>Semanas 7–8 — Segurança e IaC:</strong> Binary Authorization, Artifact Analysis, Secret Manager, Terraform/Infrastructure Manager, Config Connector.</li>
+<li><strong>Semanas 9–10 — Plataforma e custo:</strong> fleets, NAP, DWS, Active Assist, CUD.</li>
+<li><strong>Semana 11 — Agentes de IA:</strong> ADK, MCP, telemetria OTel.</li>
+</ol>
+<h2 id="referências-oficiais-consultar-versão-atual">Referências oficiais (consultar versão atual)</h2>
+<ul>
+<li>Cloud Build, Cloud Deploy, Binary Authorization, Artifact Analysis: cloud.google.com/docs</li>
+<li>Google SRE Book / Workbook: sre.google</li>
+<li>Cloud Monitoring (SLOs), Trace, Profiler, Managed Service for Prometheus</li>
+<li>GKE: fleets, autoscaling, Config Sync, Config Connector</li>
+<li>OpenTelemetry: opentelemetry.io</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-cloud-developer.html"><small>← Anterior</small><strong>Professional Cloud Developer</strong></a><a class="next" href="gcp-cloud-security-engineer.html"><small>Próximo →</small><strong>Professional Cloud Security Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

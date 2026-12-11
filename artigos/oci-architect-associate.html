@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fundamentos de arquitetura no OCI: identidade (IAM), redes, computação e armazenamento em bloco, arquivo e objeto.">
+  <title>OCI Certified Architect Associate | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Oracle Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/OCI-certified-architect-associate.png" alt="Selo OCI Certified Architect Associate" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Oracle Cloud · OCI Certified Architect Associate</p>
+        <h1>OCI Certified Architect Associate</h1>
+        <p class="art-desc">Fundamentos de arquitetura no OCI: identidade (IAM), redes, computação e armazenamento em bloco, arquivo e objeto.</p>
+        <div class="art-meta"><span>4 min de leitura</span><span>5 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=EF20488A65124CB10218F6F710A7382C64D60414FD9C0C431DB438E0560F5881" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#fundamentos-técnicos-por-domínio">Fundamentos Técnicos por Domínio</a></li><li class="l3"><a href="#iam-e-identidade">IAM e Identidade</a></li><li class="l3"><a href="#networking">Networking</a></li><li class="l3"><a href="#compute">Compute</a></li><li class="l3"><a href="#block-volume">Block Volume</a></li><li class="l3"><a href="#file-storage">File Storage</a></li><li class="l3"><a href="#object-storage">Object Storage</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de Competências</a></li><li class="l2"><a href="#casos-de-uso-portfólio">Casos de Uso (Portfólio)</a></li><li class="l2"><a href="#glossário">Glossário</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#fundamentos-técnicos-por-domínio">Fundamentos Técnicos por Domínio</a><ul><li><a href="#iam-e-identidade">IAM e Identidade</a></li><li><a href="#networking">Networking</a></li><li><a href="#compute">Compute</a></li><li><a href="#block-volume">Block Volume</a></li><li><a href="#file-storage">File Storage</a></li><li><a href="#object-storage">Object Storage</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#matriz-de-competências">Matriz de Competências</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#casos-de-uso-portfólio">Casos de Uso (Portfólio)</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário">Glossário</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="fundamentos-técnicos-por-domínio">Fundamentos Técnicos por Domínio</h2>
+<h3 id="iam-e-identidade">IAM e Identidade</h3>
+<p><strong>Compartments</strong> — Agrupamento lógico de recursos. Um recurso pertence a <strong>um</strong> compartment por vez e pode ser movido entre compartments da mesma tenancy. Policies podem ser anexadas no root <strong>ou</strong> em sub-compartments, e são herdadas descendente. Mover um recurso para fora do escopo de uma policy remove o acesso.</p>
+<p><strong>Identity Domain Types</strong> — Free, Premium, External User (clientes/consumidores: social sign-in, self-service, escala de milhões), Oracle Apps.</p>
+<p><strong>Administrator roles</strong> — User/Security/Application Administrator permitem delegar sem conceder superusuário.</p>
+<p><strong>Dynamic Groups + Instance Principals</strong> — Instâncias autenticam via instance principal (sem armazenar credenciais). Requer: matching rules corretas no dynamic group <strong>+ policy</strong> concedendo permissões ao grupo. Instance principals <strong>não</strong> usam auth tokens.</p>
+<p><strong>Auth tokens</strong> — Strings geradas pela Oracle para autenticar em APIs de terceiros que não suportam signature-based auth; máximo 2 ativos por usuário.</p>
+<p><strong>request.networkSource.name</strong> — Restringe acesso por network source (lista de IPs permitidos).</p>
+<h3 id="networking">Networking</h3>
+<p><strong>CIDR do VCN</strong> — Deve ser RFC 1918 e tamanho /16 a /30. Ex. válido: <code>172.16.0.0/16</code>.</p>
+<p><strong>DRG</strong> — Hub de roteamento. Aceita attachments: VCN, <strong>Remote Peering Connections, Virtual Circuits (FastConnect), IPSec Tunnels</strong>.</p>
+<p><strong>Redundância híbrida</strong> — Sem single point of failure: FastConnect em duas regiões distintas; ou dois circuitos FastConnect terminando em hardware diverso on-premises.</p>
+<p><strong>Site-to-Site VPN</strong> — Requer objeto <strong>CPE</strong> no OCI representando o roteador on-premises.</p>
+<p><strong>Service Gateway</strong> — Acesso privado a serviços Oracle (ex. Object Storage) sem internet e sem appliances.</p>
+<p><strong>NSG vs Security List</strong> — Avaliados em conjunto (união das regras). Uma regra permissiva num NSG mantém acesso mesmo removendo a porta da Security List.</p>
+<p><strong>Traffic Steering (DNS)</strong> — Geolocation Steering roteia por localização geográfica do usuário.</p>
+<p><strong>Ferramentas de diagnóstico:</strong></p>
+<ul>
+<li><em>Network Path Analyzer</em> — envia tráfego real entre source/destination para diagnosticar.</li>
+<li><em>Network Visualizer</em> — topologia de todas as VCNs de uma região/tenancy em visão única.</li>
+<li><em>VTAP</em> — espelha tráfego de uma VNIC; target = NLB com UDP listener na porta 4789, mesma VCN.</li>
+<li><em>Web Application Acceleration</em> — acelera LB L7 via caching e compressão.</li>
+</ul>
+<h3 id="compute">Compute</h3>
+<p><strong>Custom images</strong> — Captura de instância existente como template (reprovisionamento rápido).</p>
+<p><strong>Capacity Reservations</strong> — Uma reserva pode cobrir múltiplas ADs, mas cada shape distinto precisa de reserva. HA em 2 ADs → mínimo 2 reservations.</p>
+<p><strong>Shielded Instances</strong> — Secure Boot (impede bootloaders/SO não autorizados) + Measured Boot (mede e verifica componentes de boot entre reinícios).</p>
+<p><strong>Oracle Cloud Agent plugins</strong> — Válidos: OS Management Hub Agent, Compute Instance Run Command, Bastion. (<strong>"Instance Reboot Manager" não existe.</strong>)</p>
+<p><strong>Manutenção</strong> — Instância que não pode ser live-migrated: OCI envia nova notificação pedindo reboot em até 14 dias.</p>
+<p><strong>Instance configurations/pools</strong> — Config não pode ser deletada se associada a um pool; a mesma config pode ser reusada em vários pools.</p>
+<h3 id="block-volume">Block Volume</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Operação</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clone</td>
+<td>Pode aumentar tamanho durante a clonagem; sem detach obrigatório</td>
+</tr>
+<tr class="even">
+<td>Attach cross-AD</td>
+<td><strong>Inválido</strong> — volume e instância na mesma AD</td>
+</tr>
+<tr class="odd">
+<td>Cross-region replication</td>
+<td>Réplica precisa ser <strong>ativada/convertida</strong> antes de anexar</td>
+</tr>
+<tr class="even">
+<td>Auto-tune (detached)</td>
+<td>Performance cai para <strong>Lower Cost (0 VPUs/GB)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="file-storage">File Storage</h3>
+<ul>
+<li><strong>NFS export options</strong> — Controlam acesso por IP/CIDR e nível de acesso.</li>
+<li><strong>UNIX Security</strong> — Se IP e IAM estão OK mas não monta, verificar permissões POSIX.</li>
+<li><strong>Snapshots</strong> — Acessíveis em <code>.snapshot/name</code> sob a raiz do FS.</li>
+<li><strong>Replication target</strong> — FS já exportado via mount target é <strong>inelegível</strong> como target.</li>
+<li><strong>df vs du</strong> — <code>df</code> reflete <code>meteredBytes</code> (uso relevante, inclui snapshots/clones); use <code>df</code>.</li>
+</ul>
+<h3 id="object-storage">Object Storage</h3>
+<ul>
+<li><strong>Retention rule (time-bound)</strong> — Protege todos os objetos pelo período a partir da criação da regra, independente do Last Modified.</li>
+<li><strong>Auto-Tiering</strong> — Coexiste com lifecycle policy existente sem conflito.</li>
+<li><strong>Replication encadeada</strong> — Destination bucket também pode ser source → chained replication multi-região.</li>
+<li><strong>Multipart uploads órfãos</strong> — Lifecycle policy rule deleta uploads incompletos/falhos após N dias.</li>
+<li><strong>PAR (pre-authenticated request)</strong> — Atualizar expiração/objetos editando o PAR.</li>
+</ul>
+<h2 id="matriz-de-competências">Matriz de Competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fundamentos</td>
+<td>Tenancy, compartments, VCN/subnets, CIDR, IAM básico</td>
+</tr>
+<tr class="even">
+<td>Intermediário</td>
+<td>Policies e herança, Block/File/Object Storage, gateways</td>
+</tr>
+<tr class="odd">
+<td>Avançado</td>
+<td>DRG/peering, FastConnect, VPN, NSG, dynamic groups, instance principals</td>
+</tr>
+<tr class="even">
+<td>Especialista</td>
+<td>HA multi-AD/região, Capacity Reservations, Shielded Instances, replicação encadeada, troubleshooting de rede</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="casos-de-uso-portfólio">Casos de Uso (Portfólio)</h2>
+<ol type="1">
+<li><strong>Conectividade híbrida resiliente</strong> — DRG + 2× FastConnect em hardware diverso, VPN de backup via CPE.</li>
+<li><strong>Acesso privado a Object Storage</strong> — Service Gateway + batch noturno em subnet privada.</li>
+<li><strong>HA de aplicação crítica</strong> — Instance pools + Capacity Reservations em 2 ADs.</li>
+<li><strong>Segurança de boot</strong> — Shielded Instances (Secure + Measured Boot) para workload financeiro.</li>
+</ol>
+<h2 id="glossário">Glossário</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>EN</th>
+<th>PT</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Compartment</td>
+<td>Compartimento</td>
+<td>Agrupamento lógico de recursos para isolamento e governança</td>
+</tr>
+<tr class="even">
+<td>DRG</td>
+<td>Dynamic Routing Gateway</td>
+<td>Roteador virtual para conectividade VCN↔︎on-prem↔︎regiões</td>
+</tr>
+<tr class="odd">
+<td>CPE</td>
+<td>Customer Premises Equipment</td>
+<td>Objeto OCI que representa o roteador on-premises no VPN</td>
+</tr>
+<tr class="even">
+<td>NSG</td>
+<td>Network Security Group</td>
+<td>Conjunto de regras de firewall por VNIC</td>
+</tr>
+<tr class="odd">
+<td>PAR</td>
+<td>Pre-authenticated Request</td>
+<td>URL de acesso temporário a bucket/objeto</td>
+</tr>
+<tr class="even">
+<td>VTAP</td>
+<td>Virtual Test Access Point</td>
+<td>Espelhamento de tráfego de VNIC</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>OCI Documentation: IAM, Networking, Compute, Storage Services</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-cloud-network-engineer.html"><small>← Anterior</small><strong>Professional Cloud Network Engineer</strong></a><a class="next" href="airflow-dag-authoring.html"><small>Próximo →</small><strong>DAG Authoring for Apache Airflow 3</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

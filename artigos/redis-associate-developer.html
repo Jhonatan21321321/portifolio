@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estruturas de dados, TTL, pipelines, persistência e redis-py para aplicações Python.">
+  <title>Redis Associate Developer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Redis</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/redis%20associate%20developer.png" alt="Selo Redis Associate Developer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Redis · Redis Associate Developer</p>
+        <h1>Redis Associate Developer</h1>
+        <p class="art-desc">Estruturas de dados, TTL, pipelines, persistência e redis-py para aplicações Python.</p>
+        <div class="art-meta"><span>17 min de leitura</span><span>15 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credential.net/ff7e8a75-53b3-4910-8bf1-bdd77b09373a" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#fundamentos-o-modelo-mental-do-redis">Fundamentos: o modelo mental do Redis</a></li><li class="l2"><a href="#strings-contadores-e-atomicidade">Strings, contadores e atomicidade</a></li><li class="l3"><a href="#operações-atômicas-de-servidor">Operações atômicas de servidor</a></li><li class="l3"><a href="#por-que-não-basta-envolver-em-transação">Por que não basta envolver em transação</a></li><li class="l2"><a href="#hashes-e-redisjson">Hashes e RedisJSON</a></li><li class="l3"><a href="#hashes">Hashes</a></li><li class="l3"><a href="#redisjson-e-jsonpath">RedisJSON e JSONPath</a></li><li class="l3"><a href="#introspecção-de-memória">Introspecção de memória</a></li><li class="l2"><a href="#lists--feeds-e-filas-limitadas">Lists — feeds e filas limitadas</a></li><li class="l3"><a href="#direção-importa">Direção importa</a></li><li class="l3"><a href="#lrange-e-índices">LRANGE e índices</a></li><li class="l3"><a href="#padrão-feed-limitado">Padrão feed limitado</a></li><li class="l3"><a href="#a-armadilha-de-concorrência">A armadilha de concorrência</a></li><li class="l2"><a href="#sets--unicidade-e-álgebra-de-conjuntos">Sets — unicidade e álgebra de conjuntos</a></li><li class="l3"><a href="#por-que-o-set-encaixa">Por que o Set encaixa</a></li><li class="l3"><a href="#operações-de-conjunto-no-servidor">Operações de conjunto no servidor</a></li><li class="l3"><a href="#contagem-semanal-sem-trazer-ids">Contagem semanal sem trazer IDs</a></li><li class="l3"><a href="#limpeza-com-race-condition">Limpeza com race condition</a></li><li class="l2"><a href="#sorted-sets--ranking-por-score">Sorted Sets — ranking por score</a></li><li class="l3"><a href="#modelar-o-score-corretamente">Modelar o score corretamente</a></li><li class="l3"><a href="#escrita-zadd-vs-zincrby">Escrita: ZADD vs ZINCRBY</a></li><li class="l3"><a href="#leitura-e-posição">Leitura e posição</a></li><li class="l3"><a href="#por-que-não-uma-list-aqui">Por que não uma List aqui</a></li><li class="l2"><a href="#keyspace-ttl-e-expiração">Keyspace, TTL e expiração</a></li><li class="l3"><a href="#ttl-e-seus-códigos">TTL e seus códigos</a></li><li class="l3"><a href="#info-keyspace">INFO keyspace</a></li><li class="l3"><a href="#exists-variádico-e-a-armadilha-das-duplicatas">EXISTS variádico e a armadilha das duplicatas</a></li><li class="l3"><a href="#expiração-ativa-vs-passiva">Expiração ativa vs passiva</a></li><li class="l2"><a href="#operações-seguras-em-produção">Operações seguras em produção</a></li><li class="l3"><a href="#scan-vs-keys">SCAN vs KEYS</a></li><li class="l3"><a href="#del-vs-unlink">DEL vs UNLINK</a></li><li class="l3"><a href="#deleção-eficiente-de-várias-chaves">Deleção eficiente de várias chaves</a></li><li class="l2"><a href="#pipelines-e-transações">Pipelines e transações</a></li><li class="l3"><a href="#pipeline">Pipeline</a></li><li class="l3"><a href="#transações-multi--exec">Transações: MULTI / EXEC</a></li><li class="l3"><a href="#watch--lock-otimista">WATCH — lock otimista</a></li><li class="l3"><a href="#qual-escolher">Qual escolher</a></li><li class="l2"><a href="#persistência-rdb-vs-aof">Persistência: RDB vs AOF</a></li><li class="l3"><a href="#a-política-do-aof">A política do AOF</a></li><li class="l3"><a href="#boas-práticas">Boas práticas</a></li><li class="l2"><a href="#redis-py-comportamento-do-cliente">redis-py: comportamento do cliente</a></li><li class="l3"><a href="#chaves-ausentes-não-são-erro">Chaves ausentes não são erro</a></li><li class="l3"><a href="#decode-e-tipos">Decode e tipos</a></li><li class="l3"><a href="#boas-práticas-de-cliente">Boas práticas de cliente</a></li><li class="l2"><a href="#matriz-de-competências-hard-skills">Matriz de competências (hard skills)</a></li><li class="l3"><a href="#competências-por-atividade">Competências por atividade</a></li><li class="l2"><a href="#casos-de-uso-e-projetos-de-portfólio">Casos de uso e projetos de portfólio</a></li><li class="l3"><a href="#projeto-1--estoque-e-carrinho-sem-overselling">Projeto 1 — Estoque e carrinho sem overselling</a></li><li class="l3"><a href="#projeto-2--feed-de-pedidos-recentes">Projeto 2 — Feed de pedidos recentes</a></li><li class="l3"><a href="#projeto-3--clientes-únicos-e-cross-promotion">Projeto 3 — Clientes únicos e cross-promotion</a></li><li class="l3"><a href="#projeto-4--ranking-de-pratos-em-alta-tempo-real">Projeto 4 — Ranking de pratos em alta (tempo real)</a></li><li class="l3"><a href="#projeto-5--menu-como-documento-json-consultável">Projeto 5 — Menu como documento JSON consultável</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l3"><a href="#referências-oficiais">Referências oficiais</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#fundamentos-o-modelo-mental-do-redis">Fundamentos: o modelo mental do Redis</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#strings-contadores-e-atomicidade">Strings, contadores e atomicidade</a><ul><li><a href="#operações-atômicas-de-servidor">Operações atômicas de servidor</a></li><li><a href="#por-que-não-basta-envolver-em-transação">Por que não basta envolver em transação</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#hashes-e-redisjson">Hashes e RedisJSON</a><ul><li><a href="#hashes">Hashes</a></li><li><a href="#redisjson-e-jsonpath">RedisJSON e JSONPath</a></li><li><a href="#introspecção-de-memória">Introspecção de memória</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#lists--feeds-e-filas-limitadas">Lists — feeds e filas limitadas</a><ul><li><a href="#direção-importa">Direção importa</a></li><li><a href="#lrange-e-índices">LRANGE e índices</a></li><li><a href="#padrão-feed-limitado">Padrão feed limitado</a></li><li><a href="#a-armadilha-de-concorrência">A armadilha de concorrência</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#sets--unicidade-e-álgebra-de-conjuntos">Sets — unicidade e álgebra de conjuntos</a><ul><li><a href="#por-que-o-set-encaixa">Por que o Set encaixa</a></li><li><a href="#operações-de-conjunto-no-servidor">Operações de conjunto no servidor</a></li><li><a href="#contagem-semanal-sem-trazer-ids">Contagem semanal sem trazer IDs</a></li><li><a href="#limpeza-com-race-condition">Limpeza com race condition</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#sorted-sets--ranking-por-score">Sorted Sets — ranking por score</a><ul><li><a href="#modelar-o-score-corretamente">Modelar o score corretamente</a></li><li><a href="#escrita-zadd-vs-zincrby">Escrita: ZADD vs ZINCRBY</a></li><li><a href="#leitura-e-posição">Leitura e posição</a></li><li><a href="#por-que-não-uma-list-aqui">Por que não uma List aqui</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#keyspace-ttl-e-expiração">Keyspace, TTL e expiração</a><ul><li><a href="#ttl-e-seus-códigos">TTL e seus códigos</a></li><li><a href="#info-keyspace">INFO keyspace</a></li><li><a href="#exists-variádico-e-a-armadilha-das-duplicatas">EXISTS variádico e a armadilha das duplicatas</a></li><li><a href="#expiração-ativa-vs-passiva">Expiração ativa vs passiva</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#operações-seguras-em-produção">Operações seguras em produção</a><ul><li><a href="#scan-vs-keys">SCAN vs KEYS</a></li><li><a href="#del-vs-unlink">DEL vs UNLINK</a></li><li><a href="#deleção-eficiente-de-várias-chaves">Deleção eficiente de várias chaves</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#pipelines-e-transações">Pipelines e transações</a><ul><li><a href="#pipeline">Pipeline</a></li><li><a href="#transações-multi--exec">Transações: MULTI / EXEC</a></li><li><a href="#watch--lock-otimista">WATCH — lock otimista</a></li><li><a href="#qual-escolher">Qual escolher</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">10</span><a class="t" href="#persistência-rdb-vs-aof">Persistência: RDB vs AOF</a><ul><li><a href="#a-política-do-aof">A política do AOF</a></li><li><a href="#boas-práticas">Boas práticas</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">11</span><a class="t" href="#redis-py-comportamento-do-cliente">redis-py: comportamento do cliente</a><ul><li><a href="#chaves-ausentes-não-são-erro">Chaves ausentes não são erro</a></li><li><a href="#decode-e-tipos">Decode e tipos</a></li><li><a href="#boas-práticas-de-cliente">Boas práticas de cliente</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">12</span><a class="t" href="#matriz-de-competências-hard-skills">Matriz de competências (hard skills)</a><ul><li><a href="#competências-por-atividade">Competências por atividade</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">13</span><a class="t" href="#casos-de-uso-e-projetos-de-portfólio">Casos de uso e projetos de portfólio</a><ul><li><a href="#projeto-1--estoque-e-carrinho-sem-overselling">Projeto 1 — Estoque e carrinho sem overselling</a></li><li><a href="#projeto-2--feed-de-pedidos-recentes">Projeto 2 — Feed de pedidos recentes</a></li><li><a href="#projeto-3--clientes-únicos-e-cross-promotion">Projeto 3 — Clientes únicos e cross-promotion</a></li><li><a href="#projeto-4--ranking-de-pratos-em-alta-tempo-real">Projeto 4 — Ranking de pratos em alta (tempo real)</a></li><li><a href="#projeto-5--menu-como-documento-json-consultável">Projeto 5 — Menu como documento JSON consultável</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">14</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">15</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a><ul><li><a href="#referências-oficiais">Referências oficiais</a></li></ul></div>
+</div>
+        <h2 id="fundamentos-o-modelo-mental-do-redis">Fundamentos: o modelo mental do Redis</h2>
+<ol start="3" type="1">
+<li><strong>Chave → valor tipado.</strong> O Redis não é só string→string. A chave aponta para um <strong>valor de um tipo específico</strong>, e o tipo define quais comandos valem. Escolher o tipo certo <em>é</em> a modelagem.</li>
+</ol>
+<h2 id="strings-contadores-e-atomicidade">Strings, contadores e atomicidade</h2>
+<p>O tema mais relevante em termos de <em>debugging</em> é a diferença entre um comando atômico e uma sequência de comandos que só parece atômica.</p>
+<h3 id="operações-atômicas-de-servidor">Operações atômicas de servidor</h3>
+<p><code>INCR</code>, <code>INCRBY</code>, <code>DECR</code> e <code>HINCRBY</code> leem, alteram e gravam <strong>dentro de um único comando</strong>, executado sem interrupção pelo thread único do Redis. O valor retornado já é o novo valor. São a forma correta de ajustar contadores sob concorrência.</p>
+<pre class="python"><code># correto: decremento atômico; o novo valor volta na hora
+novo = r.hincrby(f&#39;product:{pid}&#39;, &#39;stock&#39;, -1)
+if novo &lt; 0:
+    r.hincrby(f&#39;product:{pid}&#39;, &#39;stock&#39;, 1)   # compensa
+    raise OutOfStock()</code></pre>
+<h3 id="por-que-não-basta-envolver-em-transação">Por que não basta envolver em transação</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Estratégia</th>
+<th>Resolve a race?</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Operação única atômica (<code>HINCRBY</code>, <code>INCR</code>)</td>
+<td>Sim</td>
+<td>Contadores, estoque — primeira escolha</td>
+</tr>
+<tr class="even">
+<td><code>WATCH</code> + <code>MULTI</code>/<code>EXEC</code></td>
+<td>Sim (retry otimista)</td>
+<td>Decisão depende de ler vários valores antes</td>
+</tr>
+<tr class="odd">
+<td><code>MULTI</code>/<code>EXEC</code> sem <code>WATCH</code></td>
+<td>Não para read-then-write</td>
+<td>Só agrupar escritas independentes</td>
+</tr>
+<tr class="even">
+<td>Lua script / <code>FCALL</code></td>
+<td>Sim</td>
+<td>Lógica condicional complexa, tudo no servidor</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hashes-e-redisjson">Hashes e RedisJSON</h2>
+<h3 id="hashes">Hashes</h3>
+<p>Um Hash guarda um objeto como um conjunto de campo→valor sob uma só chave (<code>product:5</code> → <code>{stock, price, available}</code>). É ideal quando você quer atualizar um campo sem reescrever o objeto inteiro. <code>HINCRBY</code> ajusta um campo numérico atomicamente — a base do controle de estoque.</p>
+<h3 id="redisjson-e-jsonpath">RedisJSON e JSONPath</h3>
+<p>O módulo RedisJSON armazena <strong>documentos aninhados</strong> e permite ler/alterar partes deles por caminho JSONPath, sem trazer o documento todo. Três operações apareceram:</p>
+<ul>
+<li><strong><code>JSON.GET</code> com wildcard</strong>: <code>$.categories[*].items[*].price</code> percorre <em>todas</em> as categorias e <em>todos</em> os itens. O <code>[*]</code> é o que faz a travessia; índices fixos (<code>[0]</code>) pegariam só o primeiro.</li>
+<li><strong><code>JSON.SET</code> com filtro</strong>: <code>$.categories[*].items[?(@.dish=="Edamame")].price</code> localiza o item pelo <strong>conteúdo</strong> (nome do prato), não pela posição. Robusto quando a ordem pode mudar mas o nome é único. Passar <code>$</code> como caminho substituiria o documento inteiro — erro clássico.</li>
+<li><strong><code>JSON.MERGE</code></strong>: aplica um <em>JSON Merge Patch</em> (RFC 7386). Num só comando: campo existente é <strong>atualizado</strong>, campo novo é <strong>adicionado</strong>, e campo definido como <code>null</code>/<code>None</code> é <strong>removido</strong>. É assim que se apaga um campo via merge — <code>''</code> (string vazia) <strong>não</strong> remove.</li>
+</ul>
+<pre class="python"><code># atualiza phone, adiciona website, remove fax — uma chamada
+r.json().merge(&#39;menu:rest:5&#39;, &#39;$&#39;,
+    {&#39;phone&#39;: &#39;555-0200&#39;, &#39;website&#39;: &#39;sakurasushi.com&#39;, &#39;fax&#39;: None})</code></pre>
+<h3 id="introspecção-de-memória">Introspecção de memória</h3>
+<p><code>MEMORY USAGE chave</code> estima os <strong>bytes</strong> da chave incluindo overhead do objeto Redis. Para tipos agregados (Hash, List, Set, Sorted Set) ele <strong>amostra</strong> poucos elementos aninhados por padrão (<code>SAMPLES 5</code>) e extrapola. Para medição exata do valor completo, use <code>SAMPLES 0</code> (varre todos). Não confundir com <code>DUMP</code> (tamanho do payload serializado) nem com <code>STRLEN</code>.</p>
+<h2 id="lists--feeds-e-filas-limitadas">Lists — feeds e filas limitadas</h2>
+<h3 id="direção-importa">Direção importa</h3>
+<ul>
+<li><code>LPUSH</code> insere no <strong>início</strong> (esquerda, índice 0). Após <code>LPUSH A</code>, <code>LPUSH B</code>, <code>LPUSH C</code>, a lista é <code>[C, B, A]</code> — o mais recente primeiro.</li>
+<li><code>RPUSH</code> insere no fim. Escolher entre os dois define se o índice 0 é o mais novo ou o mais velho.</li>
+</ul>
+<h3 id="lrange-e-índices">LRANGE e índices</h3>
+<p><code>LRANGE key 0 2</code> retorna os índices 0 a 2 (inclusive). <code>LRANGE key 0 -1</code> retorna a lista inteira (<code>-1</code> = último). Em chave <strong>inexistente</strong>, <code>LRANGE</code> retorna uma <strong>lista vazia</strong> <code>[]</code>, não erro nem <code>None</code> — o Redis trata chave ausente como coleção vazia.</p>
+<h3 id="padrão-feed-limitado">Padrão feed limitado</h3>
+<pre class="python"><code>r.lpush(key, json.dumps(order))  # novo pedido no topo
+r.ltrim(key, 0, 49)              # mantém só os 50 mais recentes
+feed = r.lrange(key, 0, 49)      # lê do mais novo ao mais antigo</code></pre>
+<p><code>LTRIM key 0 49</code> <strong>mantém</strong> os índices 0–49 e descarta o resto; não remove um por chamada nem bloqueia futuros <code>LPUSH</code>. É o par natural de LPUSH para um feed com teto. A List é preferível ao Sorted Set aqui porque os pedidos já chegam em ordem e não há necessidade de ranking por score.</p>
+<h3 id="a-armadilha-de-concorrência">A armadilha de concorrência</h3>
+<p><code>LPUSH</code> e <code>LTRIM</code> são <strong>dois comandos</strong>. Sob requisições concorrentes a sequência pode ser <code>push → push → trim → trim</code>, e entre os pushes a lista tem 51–52 itens. Uma leitura do dashboard nesse instante vê a lista inflada. Observação-chave: <code>LPUSH</code> retorna o comprimento <strong>depois</strong> da inserção (o teste <code>length &gt; 50</code> está certo), e <code>LTRIM</code> é <strong>síncrono</strong> — o problema é só a falta de atomicidade entre os dois. Para eliminar a janela, agrupe ambos num <code>MULTI/EXEC</code>, pipeline ou script Lua.</p>
+<h2 id="sets--unicidade-e-álgebra-de-conjuntos">Sets — unicidade e álgebra de conjuntos</h2>
+<p>Um Set é uma coleção <strong>não ordenada</strong> de membros <strong>únicos</strong>. No cenário, modela os <em>clientes únicos que pediram de um restaurante num dia</em>.</p>
+<h3 id="por-que-o-set-encaixa">Por que o Set encaixa</h3>
+<ul>
+<li>Adicionar o mesmo membro várias vezes <strong>não</strong> cria duplicata: a unicidade é garantida pelo Redis, sem checagem na aplicação.</li>
+<li><code>SCARD</code> devolve a cardinalidade em <strong>O</strong> — contagem de únicos instantânea, sem varrer membros.</li>
+<li><code>SADD</code> retorna o número de membros <strong>novos</strong> adicionados. Primeiro add de <code>cust:42</code> → <code>1</code>; adds repetidos → <code>0</code>. Não é a cardinalidade total (isso é <code>SCARD</code>), e o <code>redis-py</code> devolve inteiros, não booleanos.</li>
+<li><strong>Não</strong> mantém ordem de inserção e <strong>não</strong> expira membros individuais — o TTL é por chave inteira. Para "clientes de ontem" use uma chave por dia (<code>customers:unique:rest:5:2025-03-25</code>) com TTL na chave.</li>
+</ul>
+<h3 id="operações-de-conjunto-no-servidor">Operações de conjunto no servidor</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Comando</th>
+<th>Retorna</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SINTER a b</code></td>
+<td>interseção</td>
+<td>quem pediu de <strong>ambos</strong> (cross-promo,</td>
+</tr>
+<tr class="even">
+<td><code>SUNION a b</code></td>
+<td>união</td>
+<td>quem pediu de <strong>qualquer</strong> um</td>
+</tr>
+<tr class="odd">
+<td><code>SDIFF a b</code></td>
+<td>diferença</td>
+<td>em <code>a</code> mas <strong>não</strong> em <code>b</code></td>
+</tr>
+<tr class="even">
+<td><code>SUNIONSTORE dest a b…</code></td>
+<td>cardinalidade do destino</td>
+<td>une no servidor e <strong>armazena</strong>; retorna só o inteiro</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="contagem-semanal-sem-trazer-ids">Contagem semanal sem trazer IDs</h3>
+<p>Para "clientes únicos da semana" a partir de 7 Sets diários, <code>SUNIONSTORE semana dia1 … dia7</code> calcula a união no servidor e retorna a contagem — <strong>nenhum ID trafega</strong> para a aplicação. Somar os sete <code>SCARD</code> estaria <strong>errado</strong> (conta quem pediu em vários dias mais de uma vez); <code>SINTER</code> daria quem pediu <em>todos</em> os dias, não os únicos.</p>
+<h3 id="limpeza-com-race-condition">Limpeza com race condition</h3>
+<p>Ler e apagar (<code>SMEMBERS</code> depois <code>DELETE</code>) abre janela: um <code>SADD</code> concorrente no meio perde o cliente. A correção canônica é <code>RENAME</code> — atômico e O: renomeia a chave para um namespace de arquivo numa operação, e adds posteriores caem numa chave nova. Depois você lê o Set arquivado com calma.</p>
+<h2 id="sorted-sets--ranking-por-score">Sorted Sets — ranking por score</h2>
+<p>Um Sorted Set guarda membros únicos, cada um com um <strong>score</strong> numérico que define a ordem. Modela os <strong>pratos em alta</strong> (<em>trending</em>).</p>
+<h3 id="modelar-o-score-corretamente">Modelar o score corretamente</h3>
+<p>Para "mais pedidos", o score deve ser a <strong>contagem de pedidos</strong>: <code>ZINCRBY key 1 dish</code> a cada pedido. Preço rankearia o mais caro; avaliação mediria satisfação; timestamp mostraria só o mais recente — nenhum mede popularidade.</p>
+<h3 id="escrita-zadd-vs-zincrby">Escrita: ZADD vs ZINCRBY</h3>
+<ul>
+<li><strong><code>ZADD</code> substitui</strong> o score (faz <em>set</em>, não soma). Retorna o número de membros <strong>novos</strong> adicionados — atualizar o score de um membro existente retorna <code>0</code>, mas o score <strong>é</strong> sobrescrito. A flag <code>CH</code> faz contar também os alterados; <code>NX</code>/<code>XX</code> condicionam a escrita.</li>
+<li><strong><code>ZINCRBY</code> soma</strong> ao score. Em membro inexistente, assume base <code>0</code>, aplica o incremento e <strong>cria</strong> o membro, retornando o novo score como float. Não exige que o membro já exista.</li>
+</ul>
+<h3 id="leitura-e-posição">Leitura e posição</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Comando</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ZRANGE key 0 2</code></td>
+<td>3 primeiros, ordem <strong>crescente</strong> de score</td>
+</tr>
+<tr class="even">
+<td><code>ZRANGE key 0 2 REV WITHSCORES</code></td>
+<td>3 maiores, com os scores</td>
+</tr>
+<tr class="odd">
+<td><code>ZREVRANGE key 0 2</code></td>
+<td>equivalente decrescente (API antiga)</td>
+</tr>
+<tr class="even">
+<td><code>ZRANK key m</code></td>
+<td>posição base <strong>0</strong>, ordem <strong>crescente</strong></td>
+</tr>
+<tr class="odd">
+<td><code>ZREVRANK key m</code></td>
+<td>posição base 0, decrescente</td>
+</tr>
+<tr class="even">
+<td><code>ZSCORE key m</code></td>
+<td>o score do membro (não a posição)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No <code>redis-py</code>, os top 3 por score saem com <code>r.zrange(key, 0, 2, desc=True, withscores=True)</code>. Usar <code>-3, -1</code> pegaria os <strong>menores</strong>; omitir <code>desc</code> ordenaria do menor para o maior. <code>ZRANK</code> de Pizza (score 25) num conjunto {12,18,25,31,42} é <code>2</code> — terceiro na ordem crescente, contado a partir de 0.</p>
+<h3 id="por-que-não-uma-list-aqui">Por que não uma List aqui</h3>
+<p>Trending exige reordenar por um valor que muda a cada pedido. O Sorted Set mantém a ordem por score automaticamente; uma List exigiria reordenar na aplicação. Inversamente, para um feed que já chega em ordem (seção 6) a List é mais simples e barata — a escolha entre os dois é um tema recorrente.</p>
+<h2 id="keyspace-ttl-e-expiração">Keyspace, TTL e expiração</h2>
+<h3 id="ttl-e-seus-códigos">TTL e seus códigos</h3>
+<p><code>TTL key</code> retorna o tempo de vida restante em segundos, com dois códigos especiais:</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Retorno</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-1</code></td>
+<td>a chave <strong>existe</strong> mas <strong>não</strong> tem expiração (persistente)</td>
+</tr>
+<tr class="even">
+<td><code>-2</code></td>
+<td>a chave <strong>não existe</strong></td>
+</tr>
+<tr class="odd">
+<td><code>≥ 0</code></td>
+<td>segundos até expirar</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PTTL</code> dá o mesmo em milissegundos. <code>EXPIRE key s</code> define o TTL; <code>PERSIST key</code> o remove. A expiração é por <strong>chave inteira</strong>, nunca por elemento de um Hash/Set/List.</p>
+<h3 id="info-keyspace">INFO keyspace</h3>
+<p>O relatório <code>INFO keyspace</code> mostra, por banco, uma linha como <code>db0:keys=25,expires=11,avg_ttl=285000</code>:</p>
+<ul>
+<li><code>keys</code> = total de chaves no banco;</li>
+<li><code>expires</code> = <strong>quantas têm TTL definido</strong> (11 das 25; as outras 14 são permanentes);</li>
+<li><code>avg_ttl</code> = TTL médio em ms.</li>
+</ul>
+<p><code>expires=11</code> <strong>não</strong> significa chaves expiradas, nem evicção por falta de memória.</p>
+<h3 id="exists-variádico-e-a-armadilha-das-duplicatas">EXISTS variádico e a armadilha das duplicatas</h3>
+<p>Desde o Redis 3.0.3, <code>EXISTS</code> aceita múltiplos argumentos e <strong>conta cada ocorrência</strong>, inclusive duplicatas. <code>EXISTS a a b</code> com apenas <code>a</code> existente retorna <code>2</code>. Verificar uma lista de chaves comparando o retorno ao tamanho da lista é inseguro: uma chave repetida é contada mais de uma vez e o teste pode passar mesmo faltando uma chave distinta. Para validar presença de chaves distintas, remova duplicatas antes ou cheque uma a uma.</p>
+<h3 id="expiração-ativa-vs-passiva">Expiração ativa vs passiva</h3>
+<p>O Redis remove chaves expiradas de dois jeitos: <strong>passivo</strong> (ao acessar a chave) e <strong>ativo</strong> (um ciclo em segundo plano amostra chaves com TTL). Por isso uma chave pode estar logicamente expirada antes de ser fisicamente removida — relevante para medir memória e contar chaves.</p>
+<h2 id="operações-seguras-em-produção">Operações seguras em produção</h2>
+<p>O thread único do Redis é o que torna certos comandos perigosos em bases grandes: enquanto um comando roda, nenhum outro cliente é atendido.</p>
+<h3 id="scan-vs-keys">SCAN vs KEYS</h3>
+<p><code>KEYS pattern</code> percorre <strong>todo</strong> o keyspace de uma vez e <strong>bloqueia</strong> o servidor — inaceitável com milhões de chaves. <code>SCAN</code> itera de forma <strong>incremental</strong> por cursor:</p>
+<pre class="python"><code>cursor = 0
+while True:
+    cursor, batch = r.scan(cursor, match=&#39;menu:rest:*&#39;, count=1000)
+    processa(batch)
+    if cursor == 0:   # fim da iteração
+        break</code></pre>
+<ul>
+<li><code>SCAN 0</code> é apenas o <strong>primeiro passo</strong>; é preciso continuar até o cursor voltar a <code>0</code>.</li>
+<li><code>COUNT 1000</code> é uma <strong>dica</strong> de quantas chaves examinar por iteração, não uma garantia de quantas voltam (em geral vêm menos).</li>
+<li>O ganho do <code>SCAN</code> é <strong>não bloquear</strong>; o preço é ser incremental e poder ver uma chave mais de uma vez.</li>
+<li>Existem variantes por tipo: <code>HSCAN</code>, <code>SSCAN</code>, <code>ZSCAN</code>.</li>
+</ul>
+<h3 id="del-vs-unlink">DEL vs UNLINK</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Comando</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DEL key</code></td>
+<td>libera a memória <strong>sincronamente</strong> na thread principal — bloqueia em chaves grandes</td>
+</tr>
+<tr class="even">
+<td><code>UNLINK key</code></td>
+<td>desvincula a chave em O e <strong>libera a memória em segundo plano</strong> — não bloqueia</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para apagar um Sorted Set com ~100 mil membros minimizando impacto, use <code>UNLINK</code>. <code>ZREMRANGEBYRANK 0 -1</code> removeria membro a membro (bloqueante); <code>EXPIRE 1</code> só adia e ainda pode bloquear na expiração.</p>
+<h3 id="deleção-eficiente-de-várias-chaves">Deleção eficiente de várias chaves</h3>
+<p><code>DEL</code> aceita <strong>múltiplas chaves</strong> num só comando. No <code>redis-py</code>, <code>r.delete(*keys)</code> apaga as 500 num único round-trip e retorna quantas removeu. Passar <code>' '.join(keys)</code> seria uma única string (nome de chave inexistente → <code>0</code>); um loop com um <code>DEL</code> por chave faz 500 round-trips. Para chaves grandes, prefira <code>UNLINK</code> variádico pela mesma razão de não bloquear.</p>
+<h2 id="pipelines-e-transações">Pipelines e transações</h2>
+<h3 id="pipeline">Pipeline</h3>
+<p>Um pipeline <strong>agrupa vários comandos num único round-trip</strong>, reduzindo latência de rede. Por padrão no <code>redis-py</code>, <code>pipeline.execute()</code> retorna uma <strong>lista</strong> com o resultado de cada comando, na ordem em que foram enfileirados:</p>
+<pre class="python"><code>pipe = r.pipeline()
+pipe.hincrby(f&#39;product:{pid}&#39;, &#39;stock&#39;, -1)  # → novo estoque, ex. 9
+pipe.sadd(f&#39;cart:{cid}&#39;, pid)                # → 1 (membro novo)
+results = pipe.execute()                      # → [9, 1]</code></pre>
+<p>Pipeline <strong>não</strong> é, por si só, uma transação: por padrão o <code>redis-py</code> envolve o pipeline em <code>MULTI/EXEC</code> (atômico), mas <code>pipeline(transaction=False)</code> desliga isso. O valor principal do pipeline é throughput.</p>
+<h3 id="transações-multi--exec">Transações: MULTI / EXEC</h3>
+<p><code>MULTI</code> inicia uma transação; os comandos seguintes são <strong>enfileirados</strong> e executados juntos no <code>EXEC</code>, sem intercalar comandos de outros clientes. É atômico no sentido de <em>isolamento</em>, mas <strong>não</strong> há rollback por erro lógico como em SQL.</p>
+<h3 id="watch--lock-otimista">WATCH — lock otimista</h3>
+<p><code>WATCH key</code> marca chaves; se qualquer uma mudar antes do <code>EXEC</code>, a transação <strong>aborta</strong> (retorna <code>nil</code>) e o cliente faz retry. É a peça que falta no antipadrão read-then-write: permite condicionar a escrita a um valor lido, detectando alteração concorrente.</p>
+<pre class="python"><code>with r.pipeline() as pipe:
+    while True:
+        try:
+            pipe.watch(key)
+            atual = int(pipe.get(key))
+            if atual &lt;= 0:
+                pipe.unwatch(); break
+            pipe.multi()
+            pipe.decr(key)
+            pipe.execute()        # aborta se key mudou → retry
+            break
+        except redis.WatchError:
+            continue</code></pre>
+<h3 id="qual-escolher">Qual escolher</h3>
+<ul>
+<li>Só acelerar várias escritas independentes → <strong>pipeline</strong>.</li>
+<li>Garantir que um grupo rode junto → <strong>MULTI/EXEC</strong>.</li>
+<li>Escrita que depende de leitura → <strong>WATCH</strong> ou, mais simples, uma operação atômica única (<code>INCR</code>, <code>HINCRBY</code>). Lógica mais pesada → <strong>script Lua</strong>, que roda inteiro de forma atômica no servidor.</li>
+</ul>
+<h2 id="persistência-rdb-vs-aof">Persistência: RDB vs AOF</h2>
+<p>Como os dados vivem na RAM, uma falha perde o que não foi para o disco. O Redis oferece dois mecanismos, combináveis.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>RDB (snapshot)</th>
+<th>AOF (append-only file)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O que grava</td>
+<td><em>fork</em> periódico do dataset inteiro</td>
+<td>cada comando de escrita, em log</td>
+</tr>
+<tr class="even">
+<td>Recuperação</td>
+<td>rápida (carrega o snapshot)</td>
+<td>reexecuta o log</td>
+</tr>
+<tr class="odd">
+<td>Janela de perda</td>
+<td>até o intervalo do snapshot (ex.: 5 min)</td>
+<td>conforme <code>appendfsync</code></td>
+</tr>
+<tr class="even">
+<td>Tamanho/custo</td>
+<td>compacto; fork custa CPU/memória</td>
+<td>arquivo maior; reescrito periodicamente</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-política-do-aof">A política do AOF</h3>
+<p>O <code>appendfsync</code> controla com que frequência o log é sincronizado ao disco:</p>
+<ul>
+<li><code>always</code> — fsync a cada escrita: perda mínima, mas desempenho severamente afetado (cada write espera o disco). "Zero perda garantida" é exagero.</li>
+<li><code>everysec</code> — fsync uma vez por segundo: limita a perda a <strong>~1 segundo</strong> com impacto aceitável. <strong>Recomendado</strong> para dados em tempo real.</li>
+<li><code>no</code> — deixa o SO decidir: mais rápido, perda imprevisível.</li>
+</ul>
+<p>Para um sistema de pedidos que perdeu os últimos ~3 minutos com RDB a cada 5 min, a correção é <strong>AOF com <code>everysec</code></strong>: reduz a janela de minutos para ~1 segundo. Aumentar a frequência do RDB (ex.: 60s) ainda deixa uma janela muito maior e snapshots são mais custosos.</p>
+<h3 id="boas-práticas">Boas práticas</h3>
+<ul>
+<li>Em produção, muitos times usam <strong>RDB + AOF juntos</strong>: AOF para durabilidade fina, RDB para restart rápido e backup.</li>
+<li>Snapshots RDB fazem <em>fork</em> — dimensione memória para o copy-on-write.</li>
+<li>Durabilidade "forte" ainda não é absoluta: falhas de disco/hardware e replicação assíncrona têm janelas próprias. Para garantias mais fortes, combine persistência com replicação e, quando disponível, <code>WAIT</code>.</li>
+</ul>
+<h2 id="redis-py-comportamento-do-cliente">redis-py: comportamento do cliente</h2>
+<h3 id="chaves-ausentes-não-são-erro">Chaves ausentes não são erro</h3>
+<p>O Redis trata uma chave inexistente como <strong>coleção/valor vazio</strong>, e o <code>redis-py</code> reflete isso:</p>
+<ul>
+<li><code>r.lrange(chave_ausente, 0, -1)</code> → <code>[]</code>. Iterar sobre <code>[]</code> é seguro.</li>
+<li><code>r.hget(chave, campo_ausente)</code> → <code>None</code>.</li>
+<li><code>r.smembers(chave_ausente)</code> → <code>set()</code> vazio.</li>
+<li><code>r.get(chave_ausente)</code> → <code>None</code>.</li>
+</ul>
+<p>Não há <code>KeyError</code>, <code>ResponseError</code> ou exceção de lookup por chave faltando — esse é um erro de resposta recorrente nas alternativas.</p>
+<h3 id="decode-e-tipos">Decode e tipos</h3>
+<p>Por padrão o <code>redis-py</code> devolve <strong>bytes</strong>. Use <code>decode_responses=True</code> no cliente para receber <code>str</code>. Valores numéricos guardados como string precisam de <code>int()</code>/<code>float()</code> ao ler com <code>GET</code>/<code>HGET</code> — mas comandos como <code>INCR</code>/<code>ZINCRBY</code> já devolvem o número tipado. Confundir isso leva a comparar string com int ou a aplicar aritmética em bytes.</p>
+<h3 id="boas-práticas-de-cliente">Boas práticas de cliente</h3>
+<ul>
+<li>Reutilize um pool de conexões (o cliente <code>Redis()</code> já usa um).</li>
+<li>Prefira o método específico (<code>r.hincrby</code>) ao <code>r.execute_command</code>.</li>
+<li>Trate <code>WatchError</code> em loops otimistas; capture <code>ConnectionError</code> para retries de rede.</li>
+</ul>
+<h2 id="matriz-de-competências-hard-skills">Matriz de competências (hard skills)</h2>
+<h3 id="competências-por-atividade">Competências por atividade</h3>
+<ul>
+<li><strong>Projetar</strong> — modelagem de dados por acesso, não por entidade; escolher o tipo que torna a query O/O(log n); desenhar namespaces hierárquicos.</li>
+<li><strong>Implementar</strong> — código idiomático em <code>redis-py</code>; operações atômicas; pipelines; tratamento de chaves ausentes e tipos de retorno.</li>
+<li><strong>Administrar</strong> — persistência, backup, monitoramento via <code>INFO</code>, políticas de expiração e eviction.</li>
+<li><strong>Otimizar</strong> — reduzir round-trips, medir memória, evitar comandos bloqueantes, escolher a estrutura mais barata.</li>
+<li><strong>Depurar</strong> — reproduzir e eliminar condições de corrida, ler métricas de keyspace, entender por que um comando bloqueia.</li>
+</ul>
+<h2 id="casos-de-uso-e-projetos-de-portfólio">Casos de uso e projetos de portfólio</h2>
+<h3 id="projeto-1--estoque-e-carrinho-sem-overselling">Projeto 1 — Estoque e carrinho sem overselling</h3>
+<ul>
+<li><strong>Problema</strong> — decrementar estoque e adicionar ao carrinho atomicamente, sem vender além do disponível.</li>
+<li><strong>Estruturas</strong> — Hash (<code>product:{id}</code> com <code>stock</code>), Set (<code>cart:{user}</code>).</li>
+<li><strong>Núcleo técnico</strong> — <code>HINCRBY -1</code> com checagem de resultado negativo e compensação; alternativa com <code>WATCH</code>/<code>MULTI</code> ou script Lua.</li>
+<li><strong>Critério de sucesso</strong> — teste de carga com estoque 1 e N clientes simultâneos nunca vende 2.</li>
+</ul>
+<h3 id="projeto-2--feed-de-pedidos-recentes">Projeto 2 — Feed de pedidos recentes</h3>
+<ul>
+<li><strong>Problema</strong> — mostrar os 50 pedidos mais recentes por restaurante.</li>
+<li><strong>Estruturas</strong> — List (<code>orders:recent:{rest}</code>).</li>
+<li><strong>Núcleo técnico</strong> — <code>LPUSH</code> + <code>LTRIM 0 49</code> agrupados em transação para evitar a janela de 51–52 itens; leitura com <code>LRANGE 0 49</code>.</li>
+<li><strong>Critério</strong> — a lista nunca excede 50, mesmo sob concorrência.</li>
+</ul>
+<h3 id="projeto-3--clientes-únicos-e-cross-promotion">Projeto 3 — Clientes únicos e cross-promotion</h3>
+<ul>
+<li><strong>Problema</strong> — contar clientes únicos por dia e cruzar restaurantes.</li>
+<li><strong>Estruturas</strong> — Set por dia (<code>customers:unique:{rest}:{data}</code>) com TTL.</li>
+<li><strong>Núcleo técnico</strong> — <code>SADD</code> idempotente; <code>SCARD</code> para contagem; <code>SINTER</code> para cross-promo; <code>SUNIONSTORE</code> para agregado semanal sem trafegar IDs; <code>RENAME</code> na limpeza.</li>
+<li><strong>Critério</strong> — contagem semanal correta (sem dupla contagem) e limpeza sem perder clientes.</li>
+</ul>
+<h3 id="projeto-4--ranking-de-pratos-em-alta-tempo-real">Projeto 4 — Ranking de pratos em alta (tempo real)</h3>
+<ul>
+<li><strong>Problema</strong> — pratos mais pedidos na última hora, todos os restaurantes.</li>
+<li><strong>Estruturas</strong> — Sorted Set (<code>trending:dishes</code>).</li>
+<li><strong>Núcleo técnico</strong> — <code>ZINCRBY 1</code> por pedido; <code>ZRANGE... REV WITHSCORES</code> para o top N; janela temporal via chave por período + expiração.</li>
+<li><strong>Critério</strong> — top N reflete contagem real e atualiza em tempo real.</li>
+</ul>
+<h3 id="projeto-5--menu-como-documento-json-consultável">Projeto 5 — Menu como documento JSON consultável</h3>
+<ul>
+<li><strong>Problema</strong> — guardar e editar menus aninhados sem reescrever o documento.</li>
+<li><strong>Estruturas</strong> — RedisJSON (<code>menu:rest:{id}</code>).</li>
+<li><strong>Núcleo técnico</strong> — <code>JSON.GET</code> com wildcards; <code>JSON.SET</code> com filtro por nome; <code>JSON.MERGE</code> para update/add/remove atômico de campos.</li>
+<li><strong>Critério</strong> — atualização de preço de um item sem tocar no resto do documento.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição e exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atomic operation</td>
+<td>Operação atômica</td>
+<td>Executa sem interrupção; <code>HINCRBY</code> lê+altera+grava num só passo</td>
+</tr>
+<tr class="even">
+<td>Race condition</td>
+<td>Condição de corrida</td>
+<td>Resultado depende da ordem de operações concorrentes; dois read-then-write vendendo o mesmo item</td>
+</tr>
+<tr class="odd">
+<td>Pipeline</td>
+<td>Pipeline</td>
+<td>Vários comandos num round-trip; <code>pipe.execute()</code> retorna lista de resultados</td>
+</tr>
+<tr class="even">
+<td>Transaction (MULTI/EXEC)</td>
+<td>Transação</td>
+<td>Comandos enfileirados e executados juntos, sem intercalar outros clientes</td>
+</tr>
+<tr class="odd">
+<td>Optimistic lock (WATCH)</td>
+<td>Trava otimista</td>
+<td><code>WATCH</code> aborta o <code>EXEC</code> se a chave mudou; cliente faz retry</td>
+</tr>
+<tr class="even">
+<td>Keyspace</td>
+<td>Espaço de chaves</td>
+<td>Conjunto de todas as chaves de um banco; <code>INFO keyspace</code> resume</td>
+</tr>
+<tr class="odd">
+<td>TTL (time to live)</td>
+<td>Tempo de vida</td>
+<td>Segundos até expirar; <code>-1</code> = sem expiração, <code>-2</code> = chave ausente</td>
+</tr>
+<tr class="even">
+<td>Eviction</td>
+<td>Despejo</td>
+<td>Remoção de chaves quando a memória enche, segundo a política configurada</td>
+</tr>
+<tr class="odd">
+<td>Cursor (SCAN)</td>
+<td>Cursor</td>
+<td>Marcador de progresso da iteração incremental; termina em <code>0</code></td>
+</tr>
+<tr class="even">
+<td>Cardinality (SCARD)</td>
+<td>Cardinalidade</td>
+<td>Número de membros de um Set, em O</td>
+</tr>
+<tr class="odd">
+<td>Sorted Set / ZSET</td>
+<td>Conjunto ordenado</td>
+<td>Membros únicos ordenados por score numérico</td>
+</tr>
+<tr class="even">
+<td>Score</td>
+<td>Score / pontuação</td>
+<td>Número que ordena um membro no Sorted Set</td>
+</tr>
+<tr class="odd">
+<td>Rank</td>
+<td>Posição</td>
+<td>Índice ordinal (base 0) de um membro por score</td>
+</tr>
+<tr class="even">
+<td>JSONPath</td>
+<td>Caminho JSON</td>
+<td>Expressão para navegar documentos JSON; <code>$.a[*].b</code>, filtro <code>?(@.x==1)</code></td>
+</tr>
+<tr class="odd">
+<td>Merge patch (RFC 7386)</td>
+<td>Patch de mesclagem</td>
+<td>Regra do <code>JSON.MERGE</code>: <code>null</code> remove, campo novo adiciona</td>
+</tr>
+<tr class="even">
+<td>Snapshot (RDB)</td>
+<td>Instantâneo</td>
+<td>Cópia periódica do dataset em disco</td>
+</tr>
+<tr class="odd">
+<td>AOF (append-only file)</td>
+<td>Log de anexação</td>
+<td>Registro de cada escrita; <code>appendfsync</code> define o fsync</td>
+</tr>
+<tr class="even">
+<td>appendfsync</td>
+<td>—</td>
+<td>Política de sincronização do AOF: <code>always</code>/<code>everysec</code>/<code>no</code></td>
+</tr>
+<tr class="odd">
+<td>Blocking command</td>
+<td>Comando bloqueante</td>
+<td>Monopoliza o thread único; <code>KEYS</code>, <code>DEL</code> em chave grande</td>
+</tr>
+<tr class="even">
+<td>Non-blocking delete</td>
+<td>Deleção não bloqueante</td>
+<td><code>UNLINK</code> libera memória em segundo plano</td>
+</tr>
+<tr class="odd">
+<td>Variadic command</td>
+<td>Comando variádico</td>
+<td>Aceita múltiplos argumentos; <code>DEL k1 k2</code>, <code>EXISTS</code> conta duplicatas</td>
+</tr>
+<tr class="even">
+<td>Idempotency</td>
+<td>Idempotência</td>
+<td>Repetir a operação não muda o resultado; <code>SADD</code> do mesmo membro</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<h3 id="trilha-de-aprendizado-1">Trilha de aprendizado</h3>
+<ol type="1">
+<li><strong>Fundamentos (1–2 semanas)</strong> — tipos de dado e comandos básicos; TTL/<code>EXPIRE</code>; operar o <code>redis-py</code> com <code>decode_responses</code>. Pratique no <code>redis-cli</code> e no Redis Insight.</li>
+<li><strong>Modelagem e estruturas (2 semanas)</strong> — quando usar cada tipo; key namespacing; operações de conjunto; Sorted Sets para ranking; RedisJSON e JSONPath.</li>
+<li><strong>Concorrência e performance (1–2 semanas)</strong> — atomicidade, pipeline, <code>MULTI</code>/<code>WATCH</code>, scripts Lua; <code>SCAN</code> vs <code>KEYS</code>; <code>UNLINK</code>; <code>MEMORY USAGE</code>.</li>
+</ol>
+<h3 id="referências-oficiais">Referências oficiais</h3>
+<ul>
+<li><a href="https://redis.io/certifications">Redis Certifications — visão geral</a> e <a href="https://redis.io/certifications/developer/">trilha Developer</a> (linguagens, formato, validade)</li>
+<li><a href="https://redis.io/legal/redis-certification-program-terms-and-conditions/">Termos do Programa de Certificação</a> (lista de certificações Associate, entrega via Kryterion)</li>
+<li><a href="https://redis.io/blog/redis-developer-certification-is-here/">Blog: relançamento da certificação (2026)</a></li>
+<li>Redis University — trilha <em>Develop with Redis</em> / <em>Get Started with Redis</em> (preparo gratuito)</li>
+<li>Documentação oficial de comandos: <code>redis.io/commands</code> — a referência canônica por comando</li>
+<li><code>redis-py</code> — documentação do cliente Python</li>
+<li>Redis Insight — GUI para inspecionar chaves, memória e executar comandos</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="airflow-ai-orchestration.html"><small>← Anterior</small><strong>AI Orchestration Fundamentals</strong></a><a class="next" href="redis-cloud-operator.html"><small>Próximo →</small><strong>Redis Cloud Operator</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

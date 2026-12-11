@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detecção, investigação e resposta com Google SecOps: SIEM, SOAR, regras YARA-L e inteligência de ameaças.">
+  <title>Professional Security Operations Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-security-operations-engineer.png" alt="Selo Professional Security Operations Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Security Operations Engineer</p>
+        <h1>Professional Security Operations Engineer</h1>
+        <p class="art-desc">Detecção, investigação e resposta com Google SecOps: SIEM, SOAR, regras YARA-L e inteligência de ameaças.</p>
+        <div class="art-meta"><span>11 min de leitura</span><span>9 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/a2295f86-17ea-4622-9b35-d428e1c3b4a0/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de domínios</a></li><li class="l3"><a href="#platform-operations">Platform operations</a></li><li class="l3"><a href="#data-management">Data management</a></li><li class="l3"><a href="#threat-hunting">Threat hunting</a></li><li class="l3"><a href="#detection-engineering">Detection engineering</a></li><li class="l3"><a href="#incident-response">Incident response</a></li><li class="l3"><a href="#observability">Observability</a></li><li class="l2"><a href="#aprofundamento-técnico">Aprofundamento técnico</a></li><li class="l3"><a href="#google-security-operations-secops">Google Security Operations (SecOps)</a></li><li class="l3"><a href="#soar-dentro-do-secops">SOAR (dentro do SecOps)</a></li><li class="l3"><a href="#security-command-center-scc">Security Command Center (SCC)</a></li><li class="l3"><a href="#google-threat-intelligence-gti">Google Threat Intelligence (GTI)</a></li><li class="l3"><a href="#identidade-e-acesso">Identidade e acesso</a></li><li class="l3"><a href="#observabilidade-da-plataforma">Observabilidade da plataforma</a></li><li class="l2"><a href="#hard-skills-e-matriz-de-competências">Hard skills e matriz de competências</a></li><li class="l2"><a href="#projetos-de-portfólio-roteiro-mental">Projetos de portfólio (roteiro mental)</a></li><li class="l3"><a href="#projeto-a--observabilidade-de-ingestão-do-soc">Projeto A — Observabilidade de ingestão do SOC</a></li><li class="l3"><a href="#projeto-b--biblioteca-de-detecção-como-código">Projeto B — Biblioteca de detecção como código</a></li><li class="l3"><a href="#projeto-c--playbook-de-contenção-de-identidade">Projeto C — Playbook de contenção de identidade</a></li><li class="l3"><a href="#projeto-d--hunting-guiado-por-inteligência">Projeto D — Hunting guiado por inteligência</a></li><li class="l3"><a href="#projeto-e--soc-pós-aquisição">Projeto E — SOC pós-aquisição</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#riscos-e-limitações-comuns">Riscos e limitações comuns</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de domínios</a><ul><li><a href="#platform-operations">Platform operations</a></li><li><a href="#data-management">Data management</a></li><li><a href="#threat-hunting">Threat hunting</a></li><li><a href="#detection-engineering">Detection engineering</a></li><li><a href="#incident-response">Incident response</a></li><li><a href="#observability">Observability</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#aprofundamento-técnico">Aprofundamento técnico</a><ul><li><a href="#google-security-operations-secops">Google Security Operations (SecOps)</a></li><li><a href="#soar-dentro-do-secops">SOAR (dentro do SecOps)</a></li><li><a href="#security-command-center-scc">Security Command Center (SCC)</a></li><li><a href="#google-threat-intelligence-gti">Google Threat Intelligence (GTI)</a></li><li><a href="#identidade-e-acesso">Identidade e acesso</a></li><li><a href="#observabilidade-da-plataforma">Observabilidade da plataforma</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#hard-skills-e-matriz-de-competências">Hard skills e matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#projetos-de-portfólio-roteiro-mental">Projetos de portfólio (roteiro mental)</a><ul><li><a href="#projeto-a--observabilidade-de-ingestão-do-soc">Projeto A — Observabilidade de ingestão do SOC</a></li><li><a href="#projeto-b--biblioteca-de-detecção-como-código">Projeto B — Biblioteca de detecção como código</a></li><li><a href="#projeto-c--playbook-de-contenção-de-identidade">Projeto C — Playbook de contenção de identidade</a></li><li><a href="#projeto-d--hunting-guiado-por-inteligência">Projeto D — Hunting guiado por inteligência</a></li><li><a href="#projeto-e--soc-pós-aquisição">Projeto E — SOC pós-aquisição</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#riscos-e-limitações-comuns">Riscos e limitações comuns</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de domínios</h2>
+<h3 id="platform-operations">Platform operations</h3>
+<ul>
+<li>Provisionamento de identidades com Workforce Identity Federation</li>
+<li>Papéis IAM do SecOps e de SCC, menor privilégio</li>
+<li>Ambientes e multi-tenancy no SOAR</li>
+<li>Priorização de fontes de telemetria</li>
+<li>Configuração de capacidades do GTI: LiveHunt, DTM</li>
+<li>RBAC/SOC roles, escopos de dados, SSO</li>
+</ul>
+<h3 id="data-management">Data management</h3>
+<ul>
+<li>Coletores e feeds: Bindplane/Syslog, Pub/Sub, GCS</li>
+<li>Parsers e parser extensions</li>
+<li>Namespaces e ingestion labels</li>
+<li>Ingestão de logs do Google Cloud por filtro</li>
+<li>Feeds de contexto/entidades</li>
+<li>Reference lists e data tables como fonte de contexto</li>
+<li>Retenção, custo de ingestão, cobertura de log sources</li>
+</ul>
+<h3 id="threat-hunting">Threat hunting</h3>
+<ul>
+<li>UDM Search, IOC Matches, baixa prevalência</li>
+<li>Hunting orientado por TTP/MITRE, DTM, Private Scanning</li>
+<li>Raw Log Scan, LiveHunt, Gemini para hunting</li>
+</ul>
+<h3 id="detection-engineering">Detection engineering</h3>
+<ul>
+<li>YARA-L 2.0: single-event vs. multi-event, match window, condition</li>
+<li>Data tables com TTL, exclusões, curated detections, risk score/IC-Score</li>
+<li>Watchlists, Fusion Feed</li>
+<li>Rules Editor com Gemini, outcome variables, risk scoring de regras</li>
+</ul>
+<h3 id="incident-response">Incident response</h3>
+<ul>
+<li>Playbooks: triggers, prioridade, ações manuais, expression builder</li>
+<li>Conectores: Cron Scheduled Connector</li>
+<li>Tags e casos, contenção de identidade</li>
+<li>Findings do SCC e automação de remediação</li>
+<li>Jobs, integrações marketplace, SLAs de caso, relatórios de caso</li>
+</ul>
+<h3 id="observability">Observability</h3>
+<ul>
+<li>Dashboards do SecOps, Risk Analytics</li>
+<li>Alertas de falha de ingestão, relatórios exportados</li>
+<li>Métricas de saúde de ingestão e de regras no Cloud Monitoring</li>
+</ul>
+<h2 id="aprofundamento-técnico">Aprofundamento técnico</h2>
+<h3 id="google-security-operations-secops">Google Security Operations (SecOps)</h3>
+<p><strong>Definição.</strong> Plataforma de operações de segurança em nuvem com SIEM (ingestão, normalização, busca, detecção) e SOAR (casos, playbooks, automação), enriquecida com inteligência de ameaças.</p>
+<p><strong>Por que existe.</strong> SOCs tradicionais pagam caro para indexar tudo e perdem tempo em triagem manual. O SecOps separa o armazenamento escalável (retenção longa) da detecção e adiciona automação de resposta.</p>
+<p><strong>Arquitetura (alto nível).</strong></p>
+<pre><code>Fontes (EDR, firewall, IdP, nuvem)
+   → Coleta (Bindplane, feeds, ingestão direta GCP)
+   → Parsing → UDM (modelo unificado)
+   → Entity Context Graph (contexto: usuários, ativos, TI)
+   → Detecção (YARA-L, curated, TI) → Alertas
+   → SOAR (casos, playbooks, ações) → Resposta
+   → Dashboards, relatórios, Risk Analytics</code></pre>
+<h4 id="udm-unified-data-model">UDM (Unified Data Model)</h4>
+<ul>
+<li>Esquema comum para eventos de qualquer fonte. Campos organizados em <em>nouns</em> (principal, src, target, observer, intermediary) e metadados (<code>metadata.event_type</code>).</li>
+<li>Boa prática: escreva regras em UDM, nunca em campos brutos do log.</li>
+</ul>
+<h4 id="entity-context-graph">Entity Context Graph</h4>
+<ul>
+<li>Camada de contexto (entidades) separada dos eventos: usuários, ativos, domínios com WHOIS, IOCs.</li>
+<li><code>metadata.entity_type</code> define o tipo (ex.: <code>DOMAIN_NAME</code>, <code>USER</code>, <code>ASSET</code>).</li>
+<li>Limitação: o contexto depende de feeds de entidade ou enriquecimento ativos.</li>
+</ul>
+<h4 id="ingestão">Ingestão</h4>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Mecanismo</th>
+<th>Quando usar</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bindplane agent / forwarder</td>
+<td>Syslog, arquivos, Windows, on-prem</td>
+<td>Agente local recebe e encaminha</td>
+</tr>
+<tr class="even">
+<td>Feed (GCS, Pub/Sub, API, S3 etc.)</td>
+<td>Dados que já estão armazenados/publicados</td>
+<td>(NAS), (Pub/Sub push)</td>
+</tr>
+<tr class="odd">
+<td>Ingestão direta do Google Cloud</td>
+<td>Logs GCP (audit, NAT, etc.)</td>
+<td>Filtro define o que entra</td>
+</tr>
+<tr class="even">
+<td>Feed de entidades</td>
+<td>Contexto de usuário/ativo do IdP</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Namespace:</strong> separa espaços de endereçamento (ex.: IPs privados sobrepostos em locais diferentes) para evitar enriquecimento errado.</li>
+<li><strong>Ingestion label:</strong> metadado de classificação do log; <strong>não</strong> resolve conflito de IP.</li>
+<li><strong>Pub/Sub push feed:</strong> o SecOps gera uma URL; na assinatura push do projeto de origem você aponta para ela; o service agent do SecOps precisa de permissão no tópico.</li>
+</ul>
+<h4 id="parsers">Parsers</h4>
+<ul>
+<li>Parser padrão do Google por tipo de log. Quando o fornecedor muda o formato, há três caminhos: aguardar atualização, <strong>parser extension</strong> (mapeia só os campos novos para UDM, sem copiar o parser) ou parser customizado completo (mais manutenção).</li>
+<li>Boa prática: prefira a extension para minimizar gestão de mudanças.</li>
+</ul>
+<h4 id="yara-l-20">YARA-L 2.0</h4>
+<p>Estrutura de uma regra:</p>
+<pre class="yara-l"><code>rule ioc_domain_c2 {
+  meta:
+    author = &quot;SOC&quot;
+    description = &quot;DNS para domínio C2 conhecido&quot;
+  events:
+    $dns.metadata.event_type = &quot;NETWORK_DNS&quot;
+    $dns.network.dns.questions.name = $dns_query
+    $ioc.graph.metadata.entity_type = &quot;DOMAIN_NAME&quot;
+    $ioc.graph.entity.hostname = $dns_query
+  match:
+    $dns_query over 5m
+  condition:
+    $dns and $ioc
+}</code></pre>
+<ul>
+<li><strong>Single-event</strong>: dispara por evento (simples, barato).</li>
+<li><strong>Multi-event</strong>: correlaciona eventos em janela <code>match</code>.</li>
+<li>Variáveis de placeholder (<code>$dns_query</code>) unem eventos e entidades.</li>
+<li><strong>Retrohunt</strong>: roda a regra sobre dados históricos sem gerar alertas de produção; usado para testar.</li>
+<li>Boa prática: exclua a conta de automação confiável na própria condição (<code>principal.user.email != "..."</code>), em vez de reduzir severidade.</li>
+<li>Risco: janelas longas e junções amplas aumentam custo e ruído.</li>
+</ul>
+<h4 id="data-tables-e-reference-lists">Data tables e reference lists</h4>
+<ul>
+<li>Reference lists: listas simples. <strong>Data tables:</strong> tabelas com colunas tipadas, TTL por linha e comparação por linha.</li>
+<li>Caso de uso: usuários "restritos" por 5 dias; o TTL expira a restrição sozinho.</li>
+<li>Alternativas piores: editar a regra a cada mudança; redeploy via SOAR.</li>
+</ul>
+<h4 id="detecções-gerenciadas">Detecções gerenciadas</h4>
+<ul>
+<li><strong>Curated detections:</strong> conteúdo mantido pelo Google. Maior cobertura rápida, sem escrever regras.</li>
+<li><strong>Applied Threat Intelligence / Fusion Feed:</strong> correlaciona automaticamente IOCs do GTI com seus eventos. O IC-Score (indicator confidence score) e o risk score ajudam a reduzir falsos positivos.</li>
+<li><strong>Watchlists:</strong> marcam entidades para escrutínio elevado.</li>
+<li><strong>Risk Analytics:</strong> pontuação de risco de entidades; permite ordenar por mudança normalizada e janela de cálculo.</li>
+</ul>
+<h4 id="udm-search-raw-log-scan-rules-editor">UDM Search, Raw Log Scan, Rules Editor</h4>
+<ul>
+<li><strong>UDM Search:</strong> busca estruturada e eficiente para hunting.</li>
+<li><strong>Raw Log Scan:</strong> texto livre sobre logs brutos; útil quando o campo não está parseado, menos eficiente.</li>
+<li><strong>Rules Editor:</strong> autoria e teste de regras; suporta Gemini para ajudar na escrita.</li>
+</ul>
+<h4 id="dashboards-e-relatórios">Dashboards e relatórios</h4>
+<ul>
+<li>Dashboards nativos podem ter filtros personalizados (tags de ativo, etc.).</li>
+<li>Métricas de ingestão ficam disponíveis para dashboards e para alertas no Cloud Monitoring.</li>
+<li>Relatórios agendados exportados ao BigQuery exigem permissão de escrita da conta de serviço.</li>
+</ul>
+<h3 id="soar-dentro-do-secops">SOAR (dentro do SecOps)</h3>
+<p><strong>Boas práticas</strong></p>
+<ul>
+<li>Playbook genérico ("All") com prioridade <strong>numericamente maior</strong> que os específicos, para só rodar se nenhum específico casar.</li>
+<li>Contenção de identidade (revogar tokens, suspender sessões) por risco da entidade.</li>
+</ul>
+<p><strong>Limitações/riscos:</strong> playbooks sem tratamento de erro; automação de contenção que causa indisponibilidade; ambientes que não herdam playbooks automaticamente.</p>
+<h3 id="security-command-center-scc">Security Command Center (SCC)</h3>
+<ul>
+<li><strong>Função:</strong> visibilidade de postura e ameaças em Google Cloud: findings de vulnerabilidade, configuração incorreta e ameaças.</li>
+<li><strong>Event Threat Detection (ETD):</strong> analisa logs para detectar malware, conexões suspeitas, persistência.</li>
+<li><strong>Container Threat Detection:</strong> detecta binário adicionado e executado, shell reverso etc. em contêineres.</li>
+<li><strong>Security Posture:</strong> políticas e postura.</li>
+<li><strong>Findings de persistência:</strong> ex.: chave de conta de serviço criada para conta inativa.</li>
+<li><strong>Integração com SOAR:</strong> a conta de serviço precisa de permissão de leitura e, para atualizar estados, de permissão de escrita específica.</li>
+</ul>
+<p><strong>Padrão de automação</strong></p>
+<pre><code>Finding SCC → notificação Pub/Sub → Cloud Run function → ação (ex.: remover chave)
+                              └→ ou SecOps SOAR (caso + playbook)</code></pre>
+<p>Boa prática: automatize remoção de credenciais e exposição pública; exija revisão para ações que afetam produção.</p>
+<h3 id="google-threat-intelligence-gti">Google Threat Intelligence (GTI)</h3>
+<p><strong>Princípio central:</strong> IOCs envelhecem rápido (infraestrutura por campanha), <strong>TTPs</strong> envelhecem devagar. Prefira detecção por comportamento quando o ator troca de infraestrutura.</p>
+<h3 id="identidade-e-acesso">Identidade e acesso</h3>
+<ul>
+<li>Cloud Identity como IdP: Google Group + papel no projeto do SecOps.</li>
+<li><strong>Workforce Identity Federation:</strong> usuários de um IdP externo (ex.: MSP) acessam sem criar contas no seu diretório. Workload Identity é para cargas de trabalho, não pessoas.</li>
+<li><strong>Menor privilégio:</strong> papel no menor escopo (dataset, não projeto).</li>
+</ul>
+<h3 id="observabilidade-da-plataforma">Observabilidade da plataforma</h3>
+<ul>
+<li>Perda de ingestão é um risco de segurança (ponto cego). Monitore ingestão por fonte e alerte em ausência.</li>
+<li>Opções vistas: heartbeat via agente, política de alerta no Cloud Monitoring.</li>
+</ul>
+<h2 id="hard-skills-e-matriz-de-competências">Hard skills e matriz de competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competência</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Modelo de ameaças, MITRE ATT&amp;CK, logs (syslog, audit, DNS, NetFlow), IAM, noções de SIEM/SOAR, JSON</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>UDM e buscas, ingestão (feeds, agentes), parsers, YARA-L básico, playbooks simples, SCC e seus findings</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>YARA-L multi-evento e data tables, extensões de parser, SOAR com ambientes/conectores, integração GTI, Workforce Identity</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Engenharia de detecção em escala (testes, retrohunt, curadoria), arquitetura multi-tenant, otimização de custo, automação de contenção com governança</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Atividade</th>
+<th>Competências necessárias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projetar</td>
+<td>Arquitetura de ingestão, modelo de dados, IAM, multi-tenancy</td>
+</tr>
+<tr class="even">
+<td>Implementar</td>
+<td>Bindplane, feeds, parsers, regras, playbooks</td>
+</tr>
+<tr class="odd">
+<td>Administrar</td>
+<td>Papéis, ambientes, ciclo de vida de regras, saúde da ingestão</td>
+</tr>
+<tr class="even">
+<td>Otimizar</td>
+<td>Redução de falso positivo, custo de ingestão, janelas de match</td>
+</tr>
+<tr class="odd">
+<td>Solucionar problemas</td>
+<td>Ausência de dados, conflito de enriquecimento, permissões, falha de playbook</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="projetos-de-portfólio-roteiro-mental">Projetos de portfólio (roteiro mental)</h2>
+<h3 id="projeto-a--observabilidade-de-ingestão-do-soc">Projeto A — Observabilidade de ingestão do SOC</h3>
+<ul>
+<li><strong>Problema:</strong> logs críticos param sem ninguém notar.</li>
+<li><strong>Arquitetura:</strong> Bindplane → SecOps → métricas de ingestão → Cloud Monitoring → alerta.</li>
+<li><strong>Implementação:</strong> heartbeat do agente; política de ausência de dados; dashboard por fonte.</li>
+<li><strong>Segurança/custo:</strong> permissões mínimas; sem custo de Looker.</li>
+<li><strong>Sucesso:</strong> alerta em menos de 30 min de silêncio; zero fontes críticas sem monitor.</li>
+</ul>
+<h3 id="projeto-b--biblioteca-de-detecção-como-código">Projeto B — Biblioteca de detecção como código</h3>
+<ul>
+<li><strong>Problema:</strong> regras sem teste nem revisão.</li>
+<li><strong>Arquitetura:</strong> repositório Git → CI → Rules Editor/API → retrohunt → promoção.</li>
+<li><strong>Implementação:</strong> regras YARA-L versionadas, exclusões documentadas, data tables para contexto.</li>
+<li><strong>Sucesso:</strong> taxa de falso positivo medida; toda regra tem retrohunt antes de produção.</li>
+</ul>
+<h3 id="projeto-c--playbook-de-contenção-de-identidade">Projeto C — Playbook de contenção de identidade</h3>
+<ul>
+<li><strong>Problema:</strong> contas de serviço seguem ativas após incidente.</li>
+<li><strong>Arquitetura:</strong> alerta → caso SOAR → enriquecimento GTI → decisão por risco → revogação de tokens/sessões.</li>
+<li><strong>Sucesso:</strong> menor tempo de permanência; sem contenção indevida.</li>
+</ul>
+<h3 id="projeto-d--hunting-guiado-por-inteligência">Projeto D — Hunting guiado por inteligência</h3>
+<ul>
+<li><strong>Problema:</strong> hunting ad hoc.</li>
+<li><strong>Implementação:</strong> perfil do ator no GTI → TTPs → consultas UDM → regras multi-evento → watchlists.</li>
+<li><strong>Sucesso:</strong> hipóteses documentadas, detecções promovidas a produção.</li>
+</ul>
+<h3 id="projeto-e--soc-pós-aquisição">Projeto E — SOC pós-aquisição</h3>
+<ul>
+<li><strong>Problema:</strong> empresa adquirida com ferramentas próprias.</li>
+<li><strong>Arquitetura:</strong> ambiente SOAR separado, papéis dedicados, playbooks reaproveitados.</li>
+<li><strong>Sucesso:</strong> analistas isolados dos dados da empresa-mãe e produtivos em semanas.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição curta</th>
+<th>Exemplo / contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unified Data Model (UDM)</td>
+<td>Modelo Unificado de Dados</td>
+<td>Esquema comum de eventos</td>
+<td><code>metadata.event_type</code></td>
+</tr>
+<tr class="even">
+<td>YARA-L 2.0</td>
+<td>—</td>
+<td>Linguagem de regras do SecOps</td>
+<td><code>events</code>, <code>match</code>, <code>condition</code></td>
+</tr>
+<tr class="odd">
+<td>Match window</td>
+<td>Janela de correspondência</td>
+<td>Período em que eventos são correlacionados</td>
+<td><code>over 5m</code></td>
+</tr>
+<tr class="even">
+<td>Retrohunt</td>
+<td>Caça retroativa</td>
+<td>Roda regra sobre dados históricos</td>
+<td>Testar sem alertas</td>
+</tr>
+<tr class="odd">
+<td>Data table</td>
+<td>Tabela de dados</td>
+<td>Tabela tipada com TTL</td>
+<td>Usuários restritos</td>
+</tr>
+<tr class="even">
+<td>Reference list</td>
+<td>Lista de referência</td>
+<td>Lista simples para regras</td>
+<td>IPs permitidos</td>
+</tr>
+<tr class="odd">
+<td>Entity Context Graph</td>
+<td>Grafo de contexto de entidades</td>
+<td>Contexto de ativos, usuários, TI</td>
+<td>Join de IOC com evento</td>
+</tr>
+<tr class="even">
+<td>Fusion Feed</td>
+<td>—</td>
+<td>Feed de inteligência aplicada (GTI)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Applied Threat Intelligence</td>
+<td>Inteligência de ameaças aplicada</td>
+<td>Correlação automática de IOCs</td>
+<td>IOC Matches</td>
+</tr>
+<tr class="even">
+<td>IC-Score</td>
+<td>Pontuação de confiança do indicador</td>
+<td>Confiança de um IOC</td>
+<td>Filtrar ≥ 60%</td>
+</tr>
+<tr class="odd">
+<td>Curated detection</td>
+<td>Detecção curada</td>
+<td>Regras mantidas pelo Google</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Watchlist</td>
+<td>Lista de observação</td>
+<td>Marca entidades para monitoramento</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Risk Analytics</td>
+<td>Análise de risco</td>
+<td>Pontuação de risco por entidade</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Namespace</td>
+<td>Namespace</td>
+<td>Separa espaços de IP</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Ingestion label</td>
+<td>Rótulo de ingestão</td>
+<td>Classifica logs</td>
+<td>Filtros</td>
+</tr>
+<tr class="even">
+<td>Parser extension</td>
+<td>Extensão de parser</td>
+<td>Mapeia campos extras sem copiar o parser</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Feed</td>
+<td>Feed</td>
+<td>Mecanismo de ingestão por fonte armazenada</td>
+<td>Pub/Sub, GCS</td>
+</tr>
+<tr class="even">
+<td>Bindplane agent</td>
+<td>Agente Bindplane</td>
+<td>Coletor local de logs</td>
+<td>Syslog on-prem</td>
+</tr>
+<tr class="odd">
+<td>SOAR</td>
+<td>Orquestração e resposta</td>
+<td>Automação de resposta</td>
+<td>Playbooks</td>
+</tr>
+<tr class="even">
+<td>Playbook</td>
+<td>Playbook</td>
+<td>Fluxo automatizado</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Trigger</td>
+<td>Gatilho</td>
+<td>Condição de início do playbook</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Connector</td>
+<td>Conector</td>
+<td>Importa alertas/casos</td>
+<td>Cron Scheduled Connector</td>
+</tr>
+<tr class="odd">
+<td>Environment</td>
+<td>Ambiente</td>
+<td>Isolamento lógico no SOAR</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Expression Builder</td>
+<td>Construtor de expressões</td>
+<td>Monta valores/listas</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Case tag</td>
+<td>Tag de caso</td>
+<td>Classifica casos</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Pending Actions widget</td>
+<td>Widget de ações pendentes</td>
+<td>Lista ações manuais</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Event Threat Detection (ETD)</td>
+<td>Detecção de ameaças por eventos</td>
+<td>Análise de logs no SCC</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Container Threat Detection</td>
+<td>Detecção de ameaças em contêineres</td>
+<td>Detecta binários/shells suspeitos</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Security Posture</td>
+<td>Postura de segurança</td>
+<td>Políticas de configuração</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Workforce Identity Federation</td>
+<td>Federação de identidade de força de trabalho</td>
+<td>Acesso de pessoas via IdP externo</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Digital Threat Monitoring (DTM)</td>
+<td>Monitoramento de ameaças digitais</td>
+<td>Vazamentos e menções externas</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Private Scanning</td>
+<td>Escaneamento privado</td>
+<td>Análise sem divulgar a amostra</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>TTP</td>
+<td>Táticas, técnicas e procedimentos</td>
+<td>Comportamento do adversário</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>IOC</td>
+<td>Indicador de comprometimento</td>
+<td>Hash, IP, domínio</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>NDR</td>
+<td>Detecção e resposta de rede</td>
+<td>Análise de tráfego</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>NAS</td>
+<td>Armazenamento em rede</td>
+<td>Origem dos logs</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<ol type="1">
+<li>Escolha o recurso <strong>nativo</strong> antes de construir código ou infraestrutura própria.</li>
+<li><strong>Menor privilégio</strong>, no menor escopo possível.</li>
+<li>Teste toda regra com <strong>retrohunt</strong> antes de promover.</li>
+<li>Reduza falso positivo com <strong>contexto</strong> (score, WHOIS, TTL, exclusão específica), não só severidade.</li>
+<li>Detecte por <strong>comportamento</strong> quando o ator muda de infraestrutura.</li>
+<li>Monitore a <strong>ingestão</strong>: perda de logs é ponto cego.</li>
+<li>Separe organizações com <strong>ambientes</strong> e <strong>namespaces</strong>.</li>
+<li>Automatize enriquecimento; mantenha <strong>humano no loop</strong> para contenção de alto impacto.</li>
+<li>Documente exclusões e exceções nas <code>meta</code> das regras.</li>
+<li>Revise custo de ingestão e janelas de <code>match</code> periodicamente.</li>
+</ol>
+<h2 id="riscos-e-limitações-comuns">Riscos e limitações comuns</h2>
+<ul>
+<li>Exclusões amplas criam pontos cegos.</li>
+<li>Janelas de match longas elevam custo e ruído.</li>
+<li>Automação de contenção sem governança pode causar indisponibilidade.</li>
+<li>Dependência de hash/IOC falha com telemetria inconsistente ou ator que rotaciona infraestrutura.</li>
+<li>Permissões amplas na conta de serviço de integração ampliam o impacto de uma credencial vazada.</li>
+</ul>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Foco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 (fundamentos)</td>
+<td>Logs, ATT&amp;CK, IAM, UDM</td>
+<td>Mapa de fontes de log da sua empresa</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ingestão e parsing</td>
+<td>Pipeline com Bindplane + feed + namespace</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>YARA-L</td>
+<td>10 regras single e multi-evento testadas com retrohunt</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>SOAR</td>
+<td>3 playbooks (enriquecimento, cron, contenção)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>SCC + GTI</td>
+<td>Automação de finding e perfil de ator</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Observabilidade e escala</td>
+<td>Dashboards, alertas de ingestão, custos</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Especialização</td>
+<td>Detecção como código, multi-tenancy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Página oficial da certificação: <a href="https://cloud.google.com/learn/certification/security-operations-engineer">https://cloud.google.com/learn/certification/security-operations-engineer</a></li>
+<li>Documentação: Google SecOps, Security Command Center e Google Threat Intelligence (docs.cloud.google.com).</li>
+</ul>
+<blockquote>
+<p>Itens marcados não foram confirmados na documentação nesta rodada.</p>
+</blockquote>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-cloud-database-engineer.html"><small>← Anterior</small><strong>Professional Cloud Database Engineer</strong></a><a class="next" href="gcp-cloud-network-engineer.html"><small>Próximo →</small><strong>Professional Cloud Network Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

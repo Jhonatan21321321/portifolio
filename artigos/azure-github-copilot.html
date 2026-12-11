@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Como o Copilot funciona, engenharia de prompts, uso responsável, privacidade e produtividade no ciclo de desenvolvimento.">
+  <title>GitHub Copilot | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Microsoft Azure</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/azure%20copilot.png" alt="Selo GitHub Copilot" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Microsoft Azure · GitHub Copilot</p>
+        <h1>GitHub Copilot</h1>
+        <p class="art-desc">Como o Copilot funciona, engenharia de prompts, uso responsável, privacidade e produtividade no ciclo de desenvolvimento.</p>
+        <div class="art-meta"><span>9 min de leitura</span><span>9 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/6ED3A70B8BB72D8E?sharingId=59611202CFB0D1C8" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de domínios</a></li><li class="l2"><a href="#deep-technical-knowledge">Deep Technical Knowledge</a></li><li class="l3"><a href="#ia-responsável">IA responsável</a></li><li class="l3"><a href="#como-o-copilot-funciona-dados-e-arquitetura">Como o Copilot funciona (dados e arquitetura)</a></li><li class="l3"><a href="#engenharia-de-prompt-e-contexto">Engenharia de prompt e contexto</a></li><li class="l3"><a href="#copilot-no-ide">Copilot no IDE</a></li><li class="l3"><a href="#copilot-cli">Copilot CLI</a></li><li class="l3"><a href="#modo-agente-e-mcp">Modo agente e MCP</a></li><li class="l3"><a href="#privacidade-exclusões-e-segurança">Privacidade, exclusões e segurança</a></li><li class="l3"><a href="#casos-de-uso-por-fase-do-sdlc">Casos de uso por fase do SDLC</a></li><li class="l2"><a href="#hard-skills">Hard skills</a></li><li class="l2"><a href="#projetos-e-cenários-para-portfólio">Projetos e cenários (para portfólio)</a></li><li class="l3"><a href="#projeto-a--programa-de-adoção-responsável-do-copilot-em-uma-empresa">Projeto A — Programa de adoção responsável do Copilot em uma empresa</a></li><li class="l3"><a href="#projeto-b--agente-com-mcp-para-padronização-de-etiquetasregras-externas">Projeto B — Agente com MCP para padronização de etiquetas/regras externas</a></li><li class="l3"><a href="#projeto-c--biblioteca-de-prompts-few-shot-do-time">Projeto C — Biblioteca de prompts few-shot do time</a></li><li class="l3"><a href="#projeto-d--fluxo-de-trabalho-na-cli">Projeto D — Fluxo de trabalho na CLI</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas (consolidadas)</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de domínios</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#deep-technical-knowledge">Deep Technical Knowledge</a><ul><li><a href="#ia-responsável">IA responsável</a></li><li><a href="#como-o-copilot-funciona-dados-e-arquitetura">Como o Copilot funciona (dados e arquitetura)</a></li><li><a href="#engenharia-de-prompt-e-contexto">Engenharia de prompt e contexto</a></li><li><a href="#copilot-no-ide">Copilot no IDE</a></li><li><a href="#copilot-cli">Copilot CLI</a></li><li><a href="#modo-agente-e-mcp">Modo agente e MCP</a></li><li class="mais">+2 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#hard-skills">Hard skills</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#projetos-e-cenários-para-portfólio">Projetos e cenários (para portfólio)</a><ul><li><a href="#projeto-a--programa-de-adoção-responsável-do-copilot-em-uma-empresa">Projeto A — Programa de adoção responsável do Copilot em uma empresa</a></li><li><a href="#projeto-b--agente-com-mcp-para-padronização-de-etiquetasregras-externas">Projeto B — Agente com MCP para padronização de etiquetas/regras externas</a></li><li><a href="#projeto-c--biblioteca-de-prompts-few-shot-do-time">Projeto C — Biblioteca de prompts few-shot do time</a></li><li><a href="#projeto-d--fluxo-de-trabalho-na-cli">Projeto D — Fluxo de trabalho na CLI</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas (consolidadas)</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de domínios</h2>
+<pre><code>GH-300
+├── D1 Usar o Copilot com responsabilidade
+│   ├── Princípios de IA responsável (fairness, transparência, confiabilidade, privacidade, inclusão)
+│   ├── Vieses e mitigação
+│   └── Validação humana da saída
+├── D2 Usar recursos do Copilot
+│   ├── IDE: completions, chat, slash commands, variáveis, participantes
+│   ├── CLI: sessões, diretórios, modelos, prompts
+│   ├── Modo agente e MCP
+│   ├── Ciclo SDLC: requisitos, código, testes, refatoração, PR
+│   └── Salvaguardas e troubleshooting (exclusões, duplicação, segurança)
+├── D3 Dados e arquitetura
+│   ├── Ciclo de vida da sugestão
+│   ├── Contexto e limites do modelo
+│   └── Privacidade, retenção, planos
+└── D4 Prompt engineering e contexto
+    ├── Zero/few-shot, role, orientado por tarefa
+    └── Fontes de contexto (arquivos, workspace, instruções do repositório, MCP)</code></pre>
+<h2 id="deep-technical-knowledge">Deep Technical Knowledge</h2>
+<h3 id="ia-responsável">IA responsável</h3>
+<ul>
+<li><strong>Definição:</strong> conjunto de princípios para desenvolver e usar IA de forma ética. A Microsoft descreve seis: imparcialidade (fairness), confiabilidade e segurança, privacidade e segurança, inclusão, transparência e responsabilização.</li>
+<li><strong>Por que existe:</strong> modelos aprendem com dados reais, que carregam vieses, e erram com confiança.</li>
+<li><strong>Funcionamento:</strong> vieses entram por dados de treinamento enviesados ou não representativos; saem como sugestões que favorecem certos padrões.</li>
+<li><strong>Mitigações (evidenciadas):</strong> dados diversos, métricas de imparcialidade, supervisão humana, <strong>monitoramento regular</strong> do desempenho. <em>Treinar uma vez não basta.</em></li>
+<li><strong>Transparência:</strong> explicar quais tipos de conteúdo a IA foi projetada para filtrar e como chega às decisões.</li>
+<li><strong>Boas práticas:</strong> revisar e validar saídas quanto à precisão e integridade; tratar sugestões como rascunho.</li>
+<li><strong>Limitações:</strong> o Copilot pode sugerir sintaxe ou recursos <strong>obsoletos</strong> presentes nos dados de treinamento; nem sempre gera código otimizado ou nas práticas recomendadas.</li>
+<li><strong>Riscos:</strong> alucinação, código inseguro, vazamento de segredos, problemas de licença.</li>
+<li><strong>Alternativas/complementos:</strong> revisão de código humana, SAST, testes automatizados.</li>
+</ul>
+<h3 id="como-o-copilot-funciona-dados-e-arquitetura">Como o Copilot funciona (dados e arquitetura)</h3>
+<ul>
+<li><strong>Ciclo de vida de uma sugestão (resumo):</strong> captura do contexto do usuário (arquivo atual, vizinhos, prompt) → envio ao modelo → geração da sugestão → filtros (duplicação, segurança) → exibição.</li>
+<li><strong>Contexto:</strong> vem do <strong>arquivo aberto e de arquivos vizinhos/relacionados</strong>, não de commits, frequência de commits nem realce de sintaxe.</li>
+<li><strong>Histórico de chat:</strong> fornece contexto à conversa, melhorando relevância e precisão; <strong>não</strong> treina o modelo em tempo real.</li>
+<li><strong>Componentes:</strong> extensão no IDE, serviço de proxy/autenticação, LLM, filtros de segurança e IP.</li>
+</ul>
+<h3 id="engenharia-de-prompt-e-contexto">Engenharia de prompt e contexto</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Técnica</th>
+<th>Definição</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Zero-shot</strong></td>
+<td>Pergunta/instrução <strong>sem exemplos</strong></td>
+<td>Tarefas simples e comuns</td>
+</tr>
+<tr class="even">
+<td><strong>Few-shot</strong></td>
+<td>Dar exemplos de entrada/saída esperados</td>
+<td>Formato específico, padrões do projeto</td>
+</tr>
+<tr class="odd">
+<td><strong>Role prompting</strong></td>
+<td>Descrever seu papel/perfil para ajustar a resposta</td>
+<td>Adequar profundidade e vocabulário</td>
+</tr>
+<tr class="even">
+<td><strong>Orientado por tarefa</strong></td>
+<td>Prompt focado em uma tarefa clara</td>
+<td>Melhorar clareza e qualidade da saída</td>
+</tr>
+<tr class="odd">
+<td><strong>Restrições</strong></td>
+<td>Especificar formato, comprimento, estilo</td>
+<td>Respostas previsíveis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Boas práticas: ser específico, quebrar problemas grandes, fornecer exemplos, iterar, evitar prompts ambíguos e <strong>não depender do Copilot para inferir detalhes ausentes</strong>.</p>
+<p><strong>Fontes de contexto no chat:</strong> <code>#file</code>, <code>#editor</code>, <code>@workspace</code> (e participantes de chat); instruções personalizadas do repositório; servidores <strong>MCP</strong> para dados externos.</p>
+<h3 id="copilot-no-ide">Copilot no IDE</h3>
+<ul>
+<li><strong>Completions em linha</strong> e <strong>comentários como prompt</strong> (gerar várias sugestões descrevendo-as em comentários).</li>
+<li><strong>Painel de conclusões:</strong> exibe várias sugestões lado a lado.</li>
+<li><strong>Chat:</strong> perguntas, explicações, <code>/fix</code> (propõe correção de erros de sintaxe e programação), <code>/explain</code>, <code>/tests</code> <em>(esses dois últimos não apareceram; (a verificar))</em>.</li>
+<li><strong>Feedback:</strong> botão de compartilhar feedback no painel do chat.</li>
+<li><strong>Habilitar:</strong> no Visual Studio 2022 17.10+, o Copilot é integrado; basta entrar com a conta GitHub que tenha plano ativo.</li>
+<li><strong>Redução de troca de contexto:</strong> permanecer no IDE.</li>
+<li><strong>Boilerplate e reutilização:</strong> sugere trechos reutilizáveis.</li>
+<li><strong>Testes:</strong> identifica seu padrão de escrita de testes e sugere padrões semelhantes.</li>
+<li><strong>Otimização:</strong> analisa o código e sugere algoritmos ou estruturas de dados mais eficientes.</li>
+<li><strong>Refatoração:</strong> útil, mas nem sempre otimizada.</li>
+<li><strong>Dados de amostra:</strong> pode gerar dados fictícios a partir de padrões e usar documentação de API do repositório como base.</li>
+</ul>
+<h3 id="copilot-cli">Copilot CLI</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Necessidade</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adicionar diretório confiável sem reiniciar</td>
+<td><code>/add-dir &lt;caminho&gt;</code> (ex.: <code>/add-dir /repo/tests</code>)</td>
+</tr>
+<tr class="even">
+<td>Listar sessões salvas e escolher</td>
+<td><code>copilot --resume</code></td>
+</tr>
+<tr class="odd">
+<td>Retomar a sessão mais recente</td>
+<td><code>copilot --continue</code></td>
+</tr>
+<tr class="even">
+<td>Definir modelo</td>
+<td><code>copilot --model</code></td>
+</tr>
+<tr class="odd">
+<td>Executar prompt direto</td>
+<td><code>copilot --prompt</code></td>
+</tr>
+<tr class="even">
+<td>Pré-autorizar diretório ao iniciar</td>
+<td><code>copilot --add-dir</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(a verificar: sintaxe exata em versões novas)</em></p>
+<h3 id="modo-agente-e-mcp">Modo agente e MCP</h3>
+<ul>
+<li><strong>Modo agente:</strong> executa ações em várias etapas, inspeciona o repositório, altera vários arquivos e propõe edições finais.</li>
+<li><strong>MCP (Model Context Protocol):</strong> protocolo para conectar o assistente a fontes externas. Útil quando regras estão <strong>fora do repositório</strong>.</li>
+<li><strong>Alternativas de contexto:</strong> instruções personalizadas do repositório (padrões estáticos) e indexação do repositório.</li>
+<li><strong>Modos de edição/planejamento:</strong> usados para escopos mais restritos ou para planejar sem executar.</li>
+<li><strong>Riscos:</strong> autonomia excessiva; revisar sempre as alterações.</li>
+</ul>
+<h3 id="privacidade-exclusões-e-segurança">Privacidade, exclusões e segurança</h3>
+<p><strong>Content Exclusion</strong></p>
+<ul>
+<li>Configura-se nas configurações do <strong>repositório/organização</strong> no GitHub. Não há <code>copilot.ignore</code> nem <code>.gitignore</code> que controle o Copilot.</li>
+<li>Validação: o ícone do Copilot na barra de status do editor sinaliza arquivo excluído.</li>
+<li>Se não funciona: verificar se o usuário está em uma organização com exclusões configuradas e se a configuração foi alterada <strong>há menos de ~30 minutos</strong> (propagação).</li>
+<li>Dica prática: tratar como proteção em camadas, não como garantia absoluta.</li>
+</ul>
+<p><strong>Filtro de código público (detecção de duplicação)</strong></p>
+<ul>
+<li>Bloqueia sugestões que correspondem a código público; configurável no nível de usuário e <strong>organização</strong> (Policies).</li>
+<li><strong>Referência de código:</strong> identifica sugestões não originais para preenchimento.</li>
+</ul>
+<p><strong>Secret Scanning e push protection</strong></p>
+<ul>
+<li>Evita que segredos sejam commitados. Configurar a proteção contra push no repositório.</li>
+<li><strong>Detecção genérica de segredos:</strong> sinaliza segredos sem padrão de provedor, como senhas em código. Mover o segredo de arquivo não elimina o risco.</li>
+</ul>
+<p><strong>Auditoria e métricas</strong></p>
+<ul>
+<li><strong>Logs de auditoria:</strong> monitoram atividades e ações de administradores; acessados nas configurações da organização.</li>
+<li><strong>API REST:</strong> adicionar/remover equipes ou usuários da assinatura Business.</li>
+<li><strong>API de métricas:</strong> aceitação de sugestões, uso por linguagem, métricas do Copilot Chat; apoia avaliação de eficácia.</li>
+</ul>
+<h3 id="casos-de-uso-por-fase-do-sdlc">Casos de uso por fase do SDLC</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Uso do Copilot</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Requisitos</td>
+<td>Modelos e trechos que ajudam a documentar</td>
+<td>Não gerencia reuniões nem gera documentos completos sozinho</td>
+</tr>
+<tr class="even">
+<td>Desenvolvimento</td>
+<td>Completions, chat, agente</td>
+<td>Revisão humana</td>
+</tr>
+<tr class="odd">
+<td>Teste</td>
+<td>Gerar e manter padrão de testes</td>
+<td>Validar cobertura</td>
+</tr>
+<tr class="even">
+<td>Revisão</td>
+<td>Resumo de PR e perguntas sobre alterações</td>
+<td>Não faz merge automático</td>
+</tr>
+<tr class="odd">
+<td>Manutenção</td>
+<td><code>/fix</code>, refatoração</td>
+<td>Sem garantia de ótimo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hard-skills">Hard skills</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Instalar/habilitar Copilot, aceitar/rejeitar sugestões, prompts simples, princípios de IA responsável</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Chat com <code>#file</code>/<code>@workspace</code>, few-shot, CLI com sessões, content exclusion básica, revisão de PR</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Modo agente, MCP, instruções do repositório, políticas de organização, API de métricas, auditoria</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Governança em escala, estratégia de adoção e ROI, integração com Secret Scanning/SAST, mitigação de risco de IP e privacidade</td>
+</tr>
+</tbody>
+</table></div>
+<p>Competências por atividade: <strong>projetar</strong> (políticas, escopos), <strong>implementar</strong> (extensões, exclusões), <strong>administrar</strong> (assinaturas, auditoria), <strong>otimizar</strong> (métricas, prompts), <strong>solucionar</strong> (exclusões que não funcionam, sugestões ausentes).</p>
+<h2 id="projetos-e-cenários-para-portfólio">Projetos e cenários (para portfólio)</h2>
+<h3 id="projeto-a--programa-de-adoção-responsável-do-copilot-em-uma-empresa">Projeto A — Programa de adoção responsável do Copilot em uma empresa</h3>
+<ul>
+<li><strong>Problema:</strong> time de 200 devs quer produtividade sem risco de vazamento ou de IP.</li>
+<li><strong>Arquitetura:</strong> organização GitHub com Copilot Business → políticas (filtro de código público) → content exclusion em repos sensíveis → Secret Scanning + push protection → auditoria.</li>
+<li><strong>Implementação:</strong> política de organização; exclusões em repos de segredos e credenciais; treinamento em prompts; painel mensal com API de métricas.</li>
+<li><strong>Integrações:</strong> SSO, SIEM para logs de auditoria <em>(a verificar suporte de exportação)</em>.</li>
+<li><strong>Segurança:</strong> push protection; revisão humana obrigatória.</li>
+<li><strong>Monitoramento:</strong> métricas de aceitação, uso por linguagem.</li>
+<li><strong>Custos:</strong> licenças por usuário; acompanhar utilização para remover inativos.</li>
+<li><strong>Escalabilidade:</strong> gestão por equipes via API REST.</li>
+<li><strong>Critérios de sucesso:</strong> taxa de aceitação, tempo de PR, zero segredos em commits, auditoria sem achados.</li>
+</ul>
+<h3 id="projeto-b--agente-com-mcp-para-padronização-de-etiquetasregras-externas">Projeto B — Agente com MCP para padronização de etiquetas/regras externas</h3>
+<ul>
+<li><strong>Problema:</strong> serviço precisa aplicar regras armazenadas fora do repo.</li>
+<li><strong>Arquitetura:</strong> IDE em <strong>modo agente</strong> + servidor <strong>MCP</strong> que expõe as regras.</li>
+<li><strong>Implementação:</strong> servidor MCP read-only → agente inspeciona o repo, recupera regras, altera arquivos coordenados, propõe edições finais.</li>
+<li><strong>Segurança:</strong> MCP com escopo mínimo e somente leitura.</li>
+<li><strong>Critérios:</strong> PR revisável, testes passando, sem regras fixas no código.</li>
+</ul>
+<h3 id="projeto-c--biblioteca-de-prompts-few-shot-do-time">Projeto C — Biblioteca de prompts few-shot do time</h3>
+<ul>
+<li><strong>Problema:</strong> resultados inconsistentes entre devs.</li>
+<li><strong>Implementação:</strong> repositório com templates (zero/few-shot, role, restrições), instruções personalizadas do repo.</li>
+<li><strong>Critérios:</strong> menor retrabalho em PR, padrão de testes consistente.</li>
+</ul>
+<h3 id="projeto-d--fluxo-de-trabalho-na-cli">Projeto D — Fluxo de trabalho na CLI</h3>
+<ul>
+<li>Script mental: <code>copilot --continue</code> para retomar o dia anterior; <code>copilot --resume</code> para escolher uma sessão antiga; <code>/add-dir /repo/tests</code> para liberar a pasta de testes sem reiniciar.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição</th>
+<th>Exemplo / contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fairness</td>
+<td>Imparcialidade</td>
+<td>Tratar pessoas de forma justa</td>
+<td>Métricas de imparcialidade em modelos</td>
+</tr>
+<tr class="even">
+<td>Transparency</td>
+<td>Transparência</td>
+<td>Explicar o que a IA faz e como decide</td>
+<td>Documentar filtros</td>
+</tr>
+<tr class="odd">
+<td>Bias</td>
+<td>Viés</td>
+<td>Distorção sistemática nos resultados</td>
+<td>Dados de treino pouco diversos</td>
+</tr>
+<tr class="even">
+<td>Few-shot prompting</td>
+<td>Prompt com poucos exemplos</td>
+<td>Incluir exemplos no prompt</td>
+<td>Mostrar 2 testes e pedir o 3º</td>
+</tr>
+<tr class="odd">
+<td>Zero-shot prompting</td>
+<td>Prompt sem exemplos</td>
+<td>Apenas a pergunta</td>
+<td>"Escreva uma função de ordenação"</td>
+</tr>
+<tr class="even">
+<td>Role prompting</td>
+<td>Prompt de papel</td>
+<td>Dizer ao modelo quem você é</td>
+<td>"Sou dev júnior…"</td>
+</tr>
+<tr class="odd">
+<td>Content exclusion</td>
+<td>Exclusão de conteúdo</td>
+<td>Impedir que o Copilot use certos arquivos</td>
+<td>Repo com credenciais</td>
+</tr>
+<tr class="even">
+<td>Duplication detection / public code filter</td>
+<td>Detecção de duplicação / filtro de código público</td>
+<td>Bloqueia sugestões iguais a código público</td>
+<td>Política de organização</td>
+</tr>
+<tr class="odd">
+<td>Code referencing</td>
+<td>Referência de código</td>
+<td>Identifica correspondências com código público</td>
+<td>Revisar licença</td>
+</tr>
+<tr class="even">
+<td>Secret Scanning</td>
+<td>Varredura de segredos</td>
+<td>Detecta credenciais expostas</td>
+<td>Alerta em PR</td>
+</tr>
+<tr class="odd">
+<td>Push protection</td>
+<td>Proteção contra push</td>
+<td>Bloqueia push com segredos</td>
+<td>Evita vazamento</td>
+</tr>
+<tr class="even">
+<td>Audit log</td>
+<td>Log de auditoria</td>
+<td>Registro de ações administrativas</td>
+<td>Conformidade</td>
+</tr>
+<tr class="odd">
+<td>Metrics API</td>
+<td>API de métricas</td>
+<td>Dados de uso/aceitação</td>
+<td>Dashboard de ROI</td>
+</tr>
+<tr class="even">
+<td>Agent mode</td>
+<td>Modo agente</td>
+<td>Execução autônoma em várias etapas</td>
+<td>Refatoração em vários arquivos</td>
+</tr>
+<tr class="odd">
+<td>MCP</td>
+<td>Protocolo de Contexto de Modelo</td>
+<td>Padrão para conectar IA a fontes externas</td>
+<td>Regras fora do repo</td>
+</tr>
+<tr class="even">
+<td>Chat variable (<code>#file</code>)</td>
+<td>Variável de chat</td>
+<td>Ancora o contexto em um item</td>
+<td><code>#file:app.py</code></td>
+</tr>
+<tr class="odd">
+<td>Chat participant (<code>@workspace</code>)</td>
+<td>Participante do chat</td>
+<td>Especialista de contexto</td>
+<td><code>@workspace</code></td>
+</tr>
+<tr class="even">
+<td>Slash command</td>
+<td>Comando de barra</td>
+<td>Atalho de ação</td>
+<td><code>/fix</code></td>
+</tr>
+<tr class="odd">
+<td>Completions panel</td>
+<td>Painel de conclusões</td>
+<td>Lista várias sugestões</td>
+<td>Comparar alternativas</td>
+</tr>
+<tr class="even">
+<td>Boilerplate</td>
+<td>Código repetitivo</td>
+<td>Estrutura padrão</td>
+<td>Getters/setters</td>
+</tr>
+<tr class="odd">
+<td>SDLC</td>
+<td>Ciclo de vida do software</td>
+<td>Fases de desenvolvimento</td>
+<td>Requisitos → manutenção</td>
+</tr>
+<tr class="even">
+<td>Context switching</td>
+<td>Troca de contexto</td>
+<td>Sair do foco para outra ferramenta</td>
+<td>Reduzida ao ficar no IDE</td>
+</tr>
+<tr class="odd">
+<td>Hallucination</td>
+<td>Alucinação</td>
+<td>Resposta plausível, mas falsa</td>
+<td>API inexistente</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas (consolidadas)</h2>
+<ol type="1">
+<li>Tratar toda sugestão como rascunho; revisar, testar e refatorar.</li>
+<li>Escrever prompts específicos, com exemplos e restrições.</li>
+<li>Usar contexto explícito (<code>#file</code>, <code>@workspace</code>).</li>
+<li>Ativar filtro de código público e referência de código.</li>
+<li>Usar content exclusion + Secret Scanning em camadas.</li>
+<li>Monitorar métricas e auditar.</li>
+<li>Dar autonomia ao agente só com revisão posterior.</li>
+<li>Reavaliar vieses periodicamente.</li>
+</ol>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th style="text-align: center;">Fund.</th>
+<th style="text-align: center;">Interm.</th>
+<th style="text-align: center;">Avanç.</th>
+<th style="text-align: center;">Esp.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IA responsável</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Prompt engineering</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>IDE/Chat</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>CLI</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Exclusões e salvaguardas</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Agente e MCP</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Governança (API, auditoria, métricas)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Estratégia de adoção</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Semana</th>
+<th>Foco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>IA responsável e arquitetura</td>
+<td>Resumo + mapa mental</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>IDE: completions, chat, comandos</td>
+<td>Repositório de prompts</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>CLI e sessões</td>
+<td>Cheatsheet de comandos</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Privacidade: exclusões, filtro, segredos</td>
+<td>Laboratório com repo de teste</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Governança: API, métricas, auditoria</td>
+<td>Dashboard simples</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Agente + MCP</td>
+<td>Mini projeto (Projeto B)</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Portfólio</td>
+<td>Publicar Projetos A–D</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Study guide GH-300 — <a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300">https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300</a></li>
+<li>Certificação GitHub Copilot — <a href="https://learn.microsoft.com/credentials/certifications/github-copilot">https://learn.microsoft.com/credentials/certifications/github-copilot</a></li>
+<li>GitHub Docs: Copilot (planos, content exclusion, code referencing, CLI, métricas) — <a href="https://docs.github.com/copilot">https://docs.github.com/copilot</a></li>
+<li>Microsoft Responsible AI — <a href="https://www.microsoft.com/ai/responsible-ai">https://www.microsoft.com/ai/responsible-ai</a></li>
+</ul>
+<blockquote>
+<p><strong>Aviso:</strong> pontos marcados com <em>(a verificar)</em> e valores de retenção devem ser confirmados na documentação oficial vigente, pois recursos do Copilot mudam com frequência.</p>
+</blockquote>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="azure-fabric-data-engineer.html"><small>← Anterior</small><strong>Fabric Data Engineer Associate</strong></a><a class="next" href="gcp-data-engineer.html"><small>Próximo →</small><strong>Professional Data Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

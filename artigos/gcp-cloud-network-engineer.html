@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VPC, conectividade híbrida, balanceamento de carga, DNS, GKE networking, firewall e observabilidade de rede.">
+  <title>Professional Cloud Network Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-network-engineer.png" alt="Selo Professional Cloud Network Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Cloud Network Engineer</p>
+        <h1>Professional Cloud Network Engineer</h1>
+        <p class="art-desc">VPC, conectividade híbrida, balanceamento de carga, DNS, GKE networking, firewall e observabilidade de rede.</p>
+        <div class="art-meta"><span>11 min de leitura</span><span>9 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/b2f4816f-a2dd-490e-a051-f8783c8bb33b/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de domínios</a></li><li class="l2"><a href="#aprofundamento-técnico-por-assunto">Aprofundamento técnico por assunto</a></li><li class="l3"><a href="#vpc-sub-redes-e-shared-vpc">VPC, sub-redes e Shared VPC</a></li><li class="l3"><a href="#conectividade-entre-vpcs-peering-psc-e-network-connectivity-center">Conectividade entre VPCs: Peering, PSC e Network Connectivity Center</a></li><li class="l3"><a href="#cloud-vpn-cloud-router-e-bgp">Cloud VPN, Cloud Router e BGP</a></li><li class="l3"><a href="#cloud-interconnect">Cloud Interconnect</a></li><li class="l3"><a href="#balanceamento-de-carga-e-roteamento-de-tráfego">Balanceamento de carga e roteamento de tráfego</a></li><li class="l3"><a href="#redes-no-gke">Redes no GKE</a></li><li class="l3"><a href="#firewall-perímetro-e-segurança-de-rede">Firewall, perímetro e segurança de rede</a></li><li class="l3"><a href="#cloud-nat">Cloud NAT</a></li><li class="l2"><a href="#hard-skills-e-matriz-de-competências">Hard skills e matriz de competências</a></li><li class="l2"><a href="#arquiteturas-e-casos-de-uso">Arquiteturas e casos de uso</a></li><li class="l2"><a href="#projetos-de-portfólio">Projetos de portfólio</a></li><li class="l3"><a href="#projeto-a-landing-zone-de-rede-com-shared-vpc-e-ncc">Projeto A: landing zone de rede com Shared VPC e NCC</a></li><li class="l3"><a href="#projeto-b-híbrido-de-missão-crítica-com-interconnect-e-vpn-de-contingência">Projeto B: híbrido de missão crítica com Interconnect e VPN de contingência</a></li><li class="l3"><a href="#projeto-c-plataforma-gke-privada-para-microsserviços">Projeto C: plataforma GKE privada para microsserviços</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas">Boas práticas</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de domínios</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#aprofundamento-técnico-por-assunto">Aprofundamento técnico por assunto</a><ul><li><a href="#vpc-sub-redes-e-shared-vpc">VPC, sub-redes e Shared VPC</a></li><li><a href="#conectividade-entre-vpcs-peering-psc-e-network-connectivity-center">Conectividade entre VPCs: Peering, PSC e Network Connectivity Center</a></li><li><a href="#cloud-vpn-cloud-router-e-bgp">Cloud VPN, Cloud Router e BGP</a></li><li><a href="#cloud-interconnect">Cloud Interconnect</a></li><li><a href="#balanceamento-de-carga-e-roteamento-de-tráfego">Balanceamento de carga e roteamento de tráfego</a></li><li><a href="#redes-no-gke">Redes no GKE</a></li><li class="mais">+2 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#hard-skills-e-matriz-de-competências">Hard skills e matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#arquiteturas-e-casos-de-uso">Arquiteturas e casos de uso</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#projetos-de-portfólio">Projetos de portfólio</a><ul><li><a href="#projeto-a-landing-zone-de-rede-com-shared-vpc-e-ncc">Projeto A: landing zone de rede com Shared VPC e NCC</a></li><li><a href="#projeto-b-híbrido-de-missão-crítica-com-interconnect-e-vpn-de-contingência">Projeto B: híbrido de missão crítica com Interconnect e VPN de contingência</a></li><li><a href="#projeto-c-plataforma-gke-privada-para-microsserviços">Projeto C: plataforma GKE privada para microsserviços</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#boas-práticas">Boas práticas</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de domínios</h2>
+<p><strong>Fundamentos</strong> que sustentam todas as respostas: endereçamento CIDR, roteamento (rotas estáticas, dinâmicas e de política), DNS, TLS, NAT e modelo de recursos (organização, pasta, projeto).</p>
+<p><strong>Conceitos avançados relevantes:</strong> hashing simétrico em appliances stateful, tráfego fora de perímetro em VPC Service Controls, avaliação de políticas de firewall em camadas, atributos BGP.</p>
+<h2 id="aprofundamento-técnico-por-assunto">Aprofundamento técnico por assunto</h2>
+<h3 id="vpc-sub-redes-e-shared-vpc">VPC, sub-redes e Shared VPC</h3>
+<p><strong>Por que existe.</strong> A VPC é a rede virtual definida por software que isola e conecta recursos. No Google Cloud ela é um recurso global, com sub-redes regionais, o que permite uma única rede privada abrangendo várias regiões.</p>
+<p><strong>Como funciona.</strong></p>
+<ul>
+<li>Modo custom: você define as sub-redes e os ranges. O modo auto cria uma sub-rede por região e serve para testes.</li>
+</ul>
+<p><strong>Boas práticas.</strong> Planejar o espaço de endereços de toda a organização antes de criar sub-redes (sem sobreposição com on-premises), separar ambientes em hosts distintos e conceder permissão de uso por sub-rede.</p>
+<p><strong>Limitações.</strong> Sobreposição de CIDR impede peering e roteamento híbrido; um projeto de serviço pertence a um único host por vez.</p>
+<h3 id="conectividade-entre-vpcs-peering-psc-e-network-connectivity-center">Conectividade entre VPCs: Peering, PSC e Network Connectivity Center</h3>
+<p><strong>Private Service Connect (PSC)</strong> publica ou consome um serviço por um endpoint privado, sem expor a rede inteira. É a escolha quando só um serviço precisa ser acessado (produtor e consumidor com IPs sobrepostos, por exemplo).</p>
+<p><strong>Escolha rápida:</strong> duas VPCs, tráfego irrestrito entre elas: Peering. Um serviço específico: PSC. Muitas VPCs ou trechos híbridos com política de conectividade: NCC. Criptografia obrigatória entre VPCs ou entre nuvens: HA VPN.</p>
+<h3 id="cloud-vpn-cloud-router-e-bgp">Cloud VPN, Cloud Router e BGP</h3>
+<p><strong>Por que existe.</strong> Conectar a rede on-premises ou outra nuvem pela internet com criptografia IPsec, sem linha dedicada.</p>
+<p><strong>Como funciona.</strong></p>
+<h3 id="cloud-interconnect">Cloud Interconnect</h3>
+<p><strong>Por que existe.</strong> Dar à carga híbrida banda previsível, latência baixa e fora da internet pública, com SLA.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Quando usar</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dedicated Interconnect</td>
+<td>Você tem presença em um colocation do Google</td>
+<td>Conexões físicas de 10 ou 100 Gbps</td>
+</tr>
+<tr class="even">
+<td>Partner Interconnect</td>
+<td>Sem acesso ao colocation; usa um provedor de serviço</td>
+<td>Banda menor, SLA depende da topologia</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Criptografia.</strong> MACsec protege o enlace físico (Dedicated e Cross-Cloud). Quando o requisito é IPsec ponta a ponta, usa-se HA VPN sobre Interconnect (4.3).</p>
+<p><strong>Limitações.</strong> Prazo de provisionamento, custo fixo por porta e necessidade de dimensionar a redundância desde o início. VPN é a alternativa rápida e barata quando 99,99% e alta banda não são exigidos.</p>
+<h3 id="balanceamento-de-carga-e-roteamento-de-tráfego">Balanceamento de carga e roteamento de tráfego</h3>
+<p><strong>Como escolher.</strong> Duas perguntas decidem: o tráfego é HTTP(S) (camada 7) ou TCP/UDP (camada 4), e é externo ou interno, global ou regional.</p>
+<p><strong>Pontos de atenção.</strong></p>
+<ul>
+<li><p>O balanceador passthrough preserva o IP de origem e o hashing por fluxo, o que mantém a mesma sessão no mesmo appliance nos dois sentidos. LB de aplicação é proxy e não serve como next hop de rota.</p></li>
+<li><p>LBs regionais baseados em Envoy precisam de uma sub-rede somente-proxy (proxy-only subnet); o tráfego do LB até o backend sai dela, por isso o firewall deve permiti-la.</p></li>
+</ul>
+<h3 id="redes-no-gke">Redes no GKE</h3>
+<ul>
+<li><p>Balanceamento nativo de container usa NEGs do tipo GCE_VM_IP_PORT, que enviam o tráfego direto ao IP do Pod, sem salto extra pelo nó.</p></li>
+<li><p>Referenciar a porta pelo nome (por exemplo http-api) em vez do número torna a configuração independente da porta real.</p></li>
+<li><p>Para um app interno com afinidade de sessão por cookie, o GKE Gateway com Application LB interno atende; serviços do tipo LoadBalancer TCP/UDP são de camada 4 e não dão afinidade por cookie.</p></li>
+</ul>
+<h3 id="firewall-perímetro-e-segurança-de-rede">Firewall, perímetro e segurança de rede</h3>
+<p><strong>Camadas de firewall.</strong></p>
+<ul>
+<li><p>Regras de firewall da VPC (clássicas), stateful, com permissão implícita de saída e negação implícita de entrada.</p></li>
+<li><p>Políticas de firewall hierárquicas, na organização ou em pastas, que podem permitir, negar ou delegar com goto_next.</p></li>
+<li><p>Políticas de firewall de rede (globais ou regionais), com suporte a FQDN e inspeção de geolocalização.</p></li>
+</ul>
+<h3 id="cloud-nat">Cloud NAT</h3>
+<p><strong>Por que existe.</strong> Dar saída para a internet a VMs sem IP público, de forma gerenciada.</p>
+<p><strong>Como funciona.</strong> O NAT é regional e atua por Cloud Router. Cada VM recebe um número mínimo de portas por destino. As opções de IP são automática (o Google aloca e escala) ou manual (IPs reservados por você). As de porta são estática ou dinâmica (a dinâmica ajusta entre mínimo e máximo conforme a demanda).</p>
+<ul>
+<li><p>Terceiros que exigem allowlist de IP de origem: IPs manuais.</p></li>
+<li><p>Carga em picos sem desperdiçar portas: alocação dinâmica de portas.</p></li>
+<li><p>Erros intermitentes de TCP, em horários repetitivos, com ICMP normal: suspeitar de esgotamento de portas e ativar o logging do Cloud NAT, filtrando pelo IP do destino.</p></li>
+</ul>
+<h2 id="hard-skills-e-matriz-de-competências">Hard skills e matriz de competências</h2>
+<p><strong>Mapa por atividade profissional:</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Atividade</th>
+<th>Competências exigidas</th>
+<th>Domínios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projetar</td>
+<td>Escolher VPC e conectividade conforme requisito (Peering, PSC, NCC, VPN, Interconnect), planejar CIDR, definir SLA</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Implementar</td>
+<td>Criar e expandir sub-redes, configurar GKE, balanceadores, DNS, NAT, sessões BGP e túneis</td>
+<td>2, 3, 4</td>
+</tr>
+<tr class="odd">
+<td>Administrar</td>
+<td>Rotas, firewall em camadas, certificados e chaves (DNSSEC), mudanças sem interrupção</td>
+<td>3, 6</td>
+</tr>
+<tr class="even">
+<td>Otimizar</td>
+<td>Tiers, CDN, alocação de portas, limpeza de regras sombreadas, custo de egress entre regiões</td>
+<td>1, 3, 5</td>
+</tr>
+<tr class="odd">
+<td>Solucionar</td>
+<td>Connectivity Tests, Flow Analyzer, logs de NAT e firewall, alertas de Interconnect</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os números de domínio seguem a ordem das seis competências oficiais da seção 3: 1 projetar a VPC, 2 implementar a VPC, 3 serviços gerenciados, 4 híbrido, 5 operar e diagnosticar, 6 segurança.</p>
+<h2 id="arquiteturas-e-casos-de-uso">Arquiteturas e casos de uso</h2>
+<img src="media/image1.png" style="width:6in;height:2.55357in" alt="arquitetura híbrida de referência · on-premises, Interconnect, NCC em estrela e duas VPCs" />
+
+<p>arquitetura híbrida de referência · on-premises, Interconnect, NCC em estrela e duas VPCs</p>
+<p>O tráfego híbrido entra pelo Interconnect e chega ao hub do NCC. Cada VPC edge troca rotas só com o center, então prod e nonprod não se alcançam.</p>
+<h2 id="projetos-de-portfólio">Projetos de portfólio</h2>
+<p>Três projetos práticos, cada um com roteiro mental para contar em entrevista ou no portfólio: problema, decisão, evidência de que funcionou. Todos podem ser prototipados em um projeto de laboratório, com valores de exemplo e sem dados reais.</p>
+<h3 id="projeto-a-landing-zone-de-rede-com-shared-vpc-e-ncc">Projeto A: landing zone de rede com Shared VPC e NCC</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Problema de negócio</td>
+<td>Dezenas de times precisam de ambientes próprios, mas a rede, o firewall e o endereçamento devem ficar sob controle central</td>
+</tr>
+<tr class="even">
+<td>Arquitetura</td>
+<td>Um projeto host de Shared VPC por ambiente (dev, staging, prod), projetos de serviço por time, NCC em estrela para conectar ambientes ao hub de serviços compartilhados</td>
+</tr>
+<tr class="odd">
+<td>Tecnologias</td>
+<td>VPC custom, Shared VPC, NCC, Cloud DNS privado, políticas de firewall hierárquicas</td>
+</tr>
+<tr class="even">
+<td>Implementação</td>
+<td>1. Plano de CIDR sem sobreposição. 2. Habilitar Shared VPC no host e anexar projetos de serviço. 3. Conceder permissão de uso por sub-rede. 4. Criar hub NCC com grupos center e edge. 5. Aplicar política hierárquica base</td>
+</tr>
+<tr class="odd">
+<td>Integrações</td>
+<td>Terraform, IAM, Cloud Logging</td>
+</tr>
+<tr class="even">
+<td>Segurança</td>
+<td>Deny por padrão na política da organização, allows por service account, isolamento entre ambientes</td>
+</tr>
+<tr class="odd">
+<td>Monitoramento</td>
+<td>Firewall Insights para regras sombreadas, Connectivity Tests nas mudanças</td>
+</tr>
+<tr class="even">
+<td>Custos</td>
+<td>Menos gateways por ambiente; controle do egress entre regiões</td>
+</tr>
+<tr class="odd">
+<td>Escalabilidade</td>
+<td>Novos times entram como projeto de serviço sem mudar a rede</td>
+</tr>
+<tr class="even">
+<td>Critérios de sucesso</td>
+<td>Time novo com rede pronta em minutos, nenhum conflito de CIDR, auditoria de regras sem sobras</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="projeto-b-híbrido-de-missão-crítica-com-interconnect-e-vpn-de-contingência">Projeto B: híbrido de missão crítica com Interconnect e VPN de contingência</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Problema de negócio</td>
+<td>Sistema de pagamentos que exige disponibilidade de 99,99% entre o data center e o Google Cloud</td>
+</tr>
+<tr class="even">
+<td>Arquitetura</td>
+<td>4 conexões Dedicated Interconnect em 2 áreas metropolitanas, Cloud Router com BGP, roteamento dinâmico global, HA VPN como caminho de contingência criptografado</td>
+</tr>
+<tr class="odd">
+<td>Tecnologias</td>
+<td>Dedicated Interconnect, MACsec, Cloud Router, HA VPN, Cloud Monitoring</td>
+</tr>
+<tr class="even">
+<td>Implementação</td>
+<td>1. Pedir as conexões em domínios de borda distintos. 2. Criar VLAN attachments e sessões BGP. 3. Definir MED para ativo/passivo. 4. Ativar MACsec. 5. Criar HA VPN com TWO_IPS_REDUNDANCY como backup</td>
+</tr>
+<tr class="odd">
+<td>Integrações</td>
+<td>DNS híbrido (inbound e outbound policies), incident management</td>
+</tr>
+<tr class="even">
+<td>Segurança</td>
+<td>MACsec no enlace; IPsec na VPN; firewall on-premises liberando DNS</td>
+</tr>
+<tr class="odd">
+<td>Monitoramento</td>
+<td>Alertas de nível óptico e de estado BGP no Cloud Monitoring</td>
+</tr>
+<tr class="even">
+<td>Custos</td>
+<td>Portas e parceiros são custo fixo; VPN como fallback evita sobreprovisionamento</td>
+</tr>
+<tr class="odd">
+<td>Escalabilidade</td>
+<td>Novos attachments e regiões sem refazer o desenho</td>
+</tr>
+<tr class="even">
+<td>Critérios de sucesso</td>
+<td>Failover testado sem perda de sessão, alertas disparando antes do cliente perceber</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Roteiro mental:</strong> o requisito era o SLA, então o desenho começou pela topologia oficial de redundância; o teste de falha (desligar um attachment) foi a evidência.</p>
+<h3 id="projeto-c-plataforma-gke-privada-para-microsserviços">Projeto C: plataforma GKE privada para microsserviços</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Problema de negócio</td>
+<td>Dezenas de microsserviços com dados sensíveis, com crescimento rápido de Pods e acesso interno apenas</td>
+</tr>
+<tr class="even">
+<td>Arquitetura</td>
+<td>Cluster privado VPC-native com ranges secundários amplos, node pools por perfil de carga, Gateway interno, NetworkPolicy por namespace</td>
+</tr>
+<tr class="odd">
+<td>Tecnologias</td>
+<td>GKE, alias IP, NEG, Gateway API, Cloud DNS, Cloud NAT, VPC Service Controls</td>
+</tr>
+<tr class="even">
+<td>Implementação</td>
+<td>1. Dimensionar os ranges de Pods e Services. 2. Criar o cluster privado sem endpoint público. 3. Criar node pools. 4. Publicar o serviço via Gateway interno. 5. Aplicar NetworkPolicy deny por padrão e abrir fluxos necessários</td>
+</tr>
+<tr class="odd">
+<td>Integrações</td>
+<td>CI/CD fora do perímetro por ingress rule do VPC Service Controls; DNS corporativo</td>
+</tr>
+<tr class="even">
+<td>Segurança</td>
+<td>Sem IP público, firewall por service account, NetworkPolicy, perímetro de serviço</td>
+</tr>
+<tr class="odd">
+<td>Monitoramento</td>
+<td>Flow logs com Flow Analyzer, logs do Cloud NAT para exaustão de portas</td>
+</tr>
+<tr class="even">
+<td>Custos</td>
+<td>Node pools menores por carga; NAT com portas dinâmicas</td>
+</tr>
+<tr class="odd">
+<td>Escalabilidade</td>
+<td>Ranges secundários planejados para o crescimento, autoscaling por pool</td>
+</tr>
+<tr class="even">
+<td>Critérios de sucesso</td>
+<td>Pods alcançados só por quem deve, deploy do pipeline funcionando sem abrir o perímetro, sem falta de IPs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição e explicação técnica</th>
+<th>Exemplo e contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VPC network</td>
+<td>Rede VPC</td>
+<td>Rede virtual global; as sub-redes são regionais</td>
+<td>Uma VPC com sub-redes em duas regiões</td>
+</tr>
+<tr class="even">
+<td>Alias IP</td>
+<td>IP alias</td>
+<td>Range de IP atribuído a uma interface de VM e usado por Pods</td>
+<td>GKE VPC-native</td>
+</tr>
+<tr class="odd">
+<td>Shared VPC</td>
+<td>VPC compartilhada</td>
+<td>Rede no projeto host usada por projetos de serviço</td>
+<td>Landing zone por ambiente</td>
+</tr>
+<tr class="even">
+<td>VPC Network Peering</td>
+<td>Peering de VPC</td>
+<td>Liga duas VPCs de forma privada; não é transitivo</td>
+<td>Hub-and-spoke com peering</td>
+</tr>
+<tr class="odd">
+<td>Private Service Connect</td>
+<td>Private Service Connect</td>
+<td>Endpoint privado para consumir ou publicar um serviço</td>
+<td>Acesso ao control plane do GKE</td>
+</tr>
+<tr class="even">
+<td>Network Connectivity Center (NCC)</td>
+<td>Centro de conectividade de rede</td>
+<td>Hub que conecta spokes de VPC, híbrido e appliances</td>
+<td>Topologia mesh ou estrela</td>
+</tr>
+<tr class="odd">
+<td>Center and edge groups</td>
+<td>Grupos center e edge</td>
+<td>Na estrela, o center alcança os edges e os edges não se alcançam</td>
+<td>Isolamento prod e nonprod</td>
+</tr>
+<tr class="even">
+<td>Cloud Router</td>
+<td>Cloud Router</td>
+<td>Serviço gerenciado que fala BGP com a rede remota</td>
+<td>VPN e Interconnect dinâmicos</td>
+</tr>
+<tr class="odd">
+<td>ASN</td>
+<td>Número de sistema autônomo</td>
+<td>Identificador de cada lado da sessão BGP</td>
+<td>Peer ASN 64515</td>
+</tr>
+<tr class="even">
+<td>Peer VPN gateway redundancy type</td>
+<td>Tipo de redundância do gateway peer</td>
+<td>Declara quantos IPs o outro lado possui</td>
+<td>TWO_IPS_REDUNDANCY</td>
+</tr>
+<tr class="odd">
+<td>Partner Interconnect</td>
+<td>Interconnect via parceiro</td>
+<td>Conexão por um provedor de serviço</td>
+<td>Sem acesso ao colocation</td>
+</tr>
+<tr class="even">
+<td>VLAN attachment</td>
+<td>Anexo de VLAN</td>
+<td>Liga o Interconnect à VPC por meio de um Cloud Router</td>
+<td>Sessão BGP por attachment</td>
+</tr>
+<tr class="odd">
+<td>MACsec</td>
+<td>MACsec</td>
+<td>Criptografia na camada de enlace de uma conexão física</td>
+<td>Interconnect criptografado</td>
+</tr>
+<tr class="even">
+<td>Edge availability domain</td>
+<td>Domínio de disponibilidade de borda</td>
+<td>Falha independente dentro de uma área metropolitana</td>
+<td>Base do SLA</td>
+</tr>
+<tr class="odd">
+<td>Cloud NAT</td>
+<td>Cloud NAT</td>
+<td>NAT gerenciado para VMs sem IP público</td>
+<td>Saída para parceiros</td>
+</tr>
+<tr class="even">
+<td>NEG (network endpoint group)</td>
+<td>Grupo de endpoints de rede</td>
+<td>Conjunto de endpoints usado como backend</td>
+<td>Container, serverless, híbrido</td>
+</tr>
+<tr class="odd">
+<td>Proxy-only subnet</td>
+<td>Sub-rede somente-proxy</td>
+<td>Origem do tráfego dos LBs regionais baseados em proxy</td>
+<td>Firewall precisa liberá-la</td>
+</tr>
+<tr class="even">
+<td>URL map</td>
+<td>Mapa de URL</td>
+<td>Regras de roteamento de um Application LB</td>
+<td>Canary com pesos</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas">Boas práticas</h2>
+<p><strong>Endereçamento e topologia</strong></p>
+<ul>
+<li><p>Planeje o espaço de IPs da organização inteira antes do primeiro projeto; sobreposição impede peering e roteamento híbrido.</p></li>
+<li><p>Use VPC custom, nunca auto mode, em produção. Dimensione ranges secundários do GKE para o crescimento esperado.</p></li>
+<li><p>Centralize a rede com Shared VPC e separe ambientes em hosts distintos.</p></li>
+<li><p>Prefira NCC quando houver muitas VPCs ou isolamento por grupo; não monte malha de peerings.</p></li>
+</ul>
+<p><strong>Conectividade híbrida</strong></p>
+<ul>
+<li><p>Projete a redundância pela topologia oficial do SLA desejado, não por intuição.</p></li>
+<li><p>Use BGP e Cloud Router em vez de rotas estáticas; defina MED e prioridades explicitamente em ativo/passivo.</p></li>
+<li><p>Monitore nível óptico e estado BGP; teste o failover antes de ir para produção.</p></li>
+<li><p>Para criptografia, escolha entre MACsec (enlace) e HA VPN sobre Interconnect (IPsec) conforme o requisito.</p></li>
+</ul>
+<p><strong>Segurança</strong></p>
+<ul>
+<li><p>Negue por padrão; permita por service account em vez de por IP quando possível (dentro da mesma VPC).</p></li>
+<li><p>Use políticas hierárquicas para guardrails globais e delegue o resto com goto_next.</p></li>
+<li><p>Revise regras periodicamente com Firewall Insights; remova as sombreadas.</p></li>
+<li><p>Proteja APIs de dados com VPC Service Controls e use regras de ingress e egress mínimas.</p></li>
+<li><p>Ative DNSSEC em zonas públicas e registre o DS no registrar.</p></li>
+</ul>
+<p><strong>Serviços gerenciados</strong></p>
+<ul>
+<li><p>Escolha o balanceador por camada, escopo e exposição; use passthrough para appliances stateful.</p></li>
+<li><p>Mude rotas sem downtime: crie a nova rota com prioridade melhor, valide e depois remova a antiga.</p></li>
+<li><p>No Cloud NAT, ative logging e use IPs manuais só quando há allowlist de terceiros.</p></li>
+<li><p>No GKE, use cluster privado, VPC-native, NetworkPolicy e balanceamento nativo de container.</p></li>
+</ul>
+<p><strong>Operação</strong></p>
+<ul>
+<li><p>Comece o diagnóstico pelo Connectivity Tests e depois vá aos logs.</p></li>
+<li><p>Mantenha infraestrutura como código para rede e revise mudanças de firewall como código.</p></li>
+</ul>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<img src="media/image2.png" style="width:6in;height:2.16964in" alt="roteiro de estudo · 4 fases e 3 marcos" />
+
+<p>roteiro de estudo · 4 fases e 3 marcos</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>O que praticar</th>
+<th>Marco de saída</th>
+<th>Seções deste doc</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Fundamentos</td>
+<td>Planejar CIDR, criar VPC custom, regras de firewall, expandir sub-rede, Shared VPC</td>
+<td>Lab com host e dois projetos de serviço funcionando</td>
+<td>4.1, 4.2</td>
+</tr>
+<tr class="even">
+<td>2 Serviços</td>
+<td>Application LB externo e interno, serverless NEG, Cloud CDN, Cloud DNS (split, inbound), Cloud NAT, cluster GKE VPC-native e privado</td>
+<td>Aplicação em Cloud Run e GKE acessível por DNS interno</td>
+<td>4.5 a 4.8, 4.10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li><a href="https://cloud.google.com/learn/certification/cloud-network-engineer?authuser=0&amp;hl=en">Página oficial da certificação Professional Cloud Network Engineer</a>: competências avaliadas, duração e formato.</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-security-operations-engineer.html"><small>← Anterior</small><strong>Professional Security Operations Engineer</strong></a><a class="next" href="oci-architect-associate.html"><small>Próximo →</small><strong>OCI Certified Architect Associate</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

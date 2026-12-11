@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projeto, ingestão, processamento, armazenamento e governança de dados no Google Cloud.">
+  <title>Professional Data Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-data-engineer.png" alt="Selo Professional Data Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Data Engineer</p>
+        <h1>Professional Data Engineer</h1>
+        <p class="art-desc">Projeto, ingestão, processamento, armazenamento e governança de dados no Google Cloud.</p>
+        <div class="art-meta"><span>24 min de leitura</span><span>8 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/85a81cec-0140-4675-a088-59b7e5ddff5c/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#aprofundamento-técnico">Aprofundamento técnico</a></li><li class="l3"><a href="#dataflow-e-apache-beam">Dataflow e Apache Beam</a></li><li class="l3"><a href="#pubsub">Pub/Sub</a></li><li class="l3"><a href="#bigquery--arquitetura-e-modelagem">BigQuery — arquitetura e modelagem</a></li><li class="l3"><a href="#bigquery--capacidade-quotas-e-workload-management">BigQuery — capacidade, quotas e workload management</a></li><li class="l3"><a href="#bigquery-e-ia-generativa">BigQuery e IA generativa</a></li><li class="l3"><a href="#ingestão-e-migração">Ingestão e migração</a></li><li class="l3"><a href="#orquestração-e-transformação">Orquestração e transformação</a></li><li class="l3"><a href="#armazenamento-escolhendo-o-serviço-certo">Armazenamento: escolhendo o serviço certo</a></li><li class="l3"><a href="#governança-de-dados">Governança de dados</a></li><li class="l3"><a href="#privacidade-e-proteção-de-dados">Privacidade e proteção de dados</a></li><li class="l3"><a href="#observabilidade-e-resiliência">Observabilidade e resiliência</a></li><li class="l3"><a href="#machine-learning-aplicado-a-dados">Machine learning aplicado a dados</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a></li><li class="l3"><a href="#projeto-a--plataforma-de-analytics-de-clickstream-em-tempo-real">Projeto A — Plataforma de analytics de clickstream em tempo real</a></li><li class="l3"><a href="#projeto-b--lakehouse-governado-com-data-mesh">Projeto B — Lakehouse governado com data mesh</a></li><li class="l3"><a href="#projeto-c--migração-de-banco-on-premises-para-bigquery-com-cdc">Projeto C — Migração de banco on-premises para BigQuery com CDC</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#aprofundamento-técnico">Aprofundamento técnico</a><ul><li><a href="#dataflow-e-apache-beam">Dataflow e Apache Beam</a></li><li><a href="#pubsub">Pub/Sub</a></li><li><a href="#bigquery--arquitetura-e-modelagem">BigQuery — arquitetura e modelagem</a></li><li><a href="#bigquery--capacidade-quotas-e-workload-management">BigQuery — capacidade, quotas e workload management</a></li><li><a href="#bigquery-e-ia-generativa">BigQuery e IA generativa</a></li><li><a href="#ingestão-e-migração">Ingestão e migração</a></li><li class="mais">+6 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a><ul><li><a href="#projeto-a--plataforma-de-analytics-de-clickstream-em-tempo-real">Projeto A — Plataforma de analytics de clickstream em tempo real</a></li><li><a href="#projeto-b--lakehouse-governado-com-data-mesh">Projeto B — Lakehouse governado com data mesh</a></li><li><a href="#projeto-c--migração-de-banco-on-premises-para-bigquery-com-cdc">Projeto C — Migração de banco on-premises para BigQuery com CDC</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="aprofundamento-técnico">Aprofundamento técnico</h2>
+<blockquote>
+<p>Cada tópico traz: o que é e por quê, como funciona, componentes, quando usar, boas práticas, limitações/riscos, alternativas e um exemplo. Os itens de "integrações" e "casos empresariais" aparecem condensados dentro de "Quando usar" e "Exemplo".</p>
+</blockquote>
+<h3 id="dataflow-e-apache-beam">Dataflow e Apache Beam</h3>
+<p><strong>Definição.</strong> Dataflow é o serviço gerenciado do Google Cloud para executar pipelines Apache Beam, em batch e streaming, com o mesmo modelo de programação.</p>
+<p><strong>Por que existe.</strong> Escrever processamento distribuído (Spark/Flink) exige operar cluster. O Dataflow oferece autoscaling, balanceamento dinâmico de trabalho e operação gerenciada.</p>
+<p><strong>Funcionamento interno.</strong></p>
+<ul>
+<li>O pipeline é um grafo de <code>PCollection</code>s e <code>PTransform</code>s. O serviço <strong>otimiza o grafo</strong> e pode <strong>fundir (fusion)</strong> etapas consecutivas no mesmo worker para evitar I/O intermediário.</li>
+<li><strong>Streaming Engine</strong> move o estado e o shuffle de streaming para fora das VMs de worker, para um backend gerenciado.</li>
+<li><strong>Horizontal autoscaling</strong> muda o número de workers; <strong>Vertical Autoscaling</strong> (Dataflow Prime) ajusta memória por worker; <strong>Right fitting</strong> adapta recursos por etapa.</li>
+<li><strong>Fusion e paralelismo:</strong> se uma etapa gera muitos elementos a partir de poucos (ex.: um arquivo CSV vira milhões de linhas), a fusão pode manter tudo no mesmo worker. O <strong><code>Reshuffle</code></strong> quebra a fusão e redistribui os elementos, liberando o autoscaler.</li>
+</ul>
+<p><strong>Semântica de tempo.</strong></p>
+<ul>
+<li><em>Event time</em> vs <em>processing time</em>.</li>
+<li><strong>Janelas:</strong> fixed/tumbling (sem sobreposição), sliding/hopping (com sobreposição), <strong>session</strong> (agrupa atividade separada por um <em>gap</em> de inatividade) e global. "Visita = atividade seguida de 30 minutos de inatividade" é a definição de <strong>session window com gap de 30 minutos</strong>.</li>
+<li><strong>Watermark:</strong> estimativa do sistema de até que ponto no tempo do evento os dados já chegaram. Dado que chega após o watermark é <em>late data</em>.</li>
+<li><strong>Triggers</strong> controlam <em>quando</em> emitir resultados; <strong>allowed lateness</strong> define até quando dados atrasados ainda são aceitos na janela; o modo de <strong>acumulação</strong> define se os disparos acumulam ou descartam.</li>
+</ul>
+<p><strong>Tratamento de erros.</strong> Dentro de um <code>DoFn</code>, capture exceções e emita o elemento problemático para uma <strong>saída lateral (side output / tagged output)</strong>, depois encaminhe-a para um tópico/tabela de <em>dead-letter</em>. Isso é necessário quando o ack do Pub/Sub já ocorreu, pois o <em>dead letter</em> do Pub/Sub só enxerga mensagens que <strong>não foram confirmadas</strong>.</p>
+<p><strong>Rede e segurança.</strong></p>
+<ul>
+<li>Em <strong>Shared VPC</strong>, o projeto de serviço usa uma sub-rede do projeto host. A conta de serviço do Dataflow (service agent) e a conta de serviço dos workers precisam do papel <code>roles/compute.networkUser</code> na sub-rede/host.</li>
+<li><strong>Sem IP público:</strong> workers só com IP interno exigem <strong>Private Google Access</strong> na sub-rede para alcançar APIs do Google (Cloud Storage, BigQuery).</li>
+<li><strong>Firewall:</strong> workers se comunicam entre si em portas <strong>TCP 12345 (batch) e 12346 (streaming)</strong>, geralmente liberadas por <strong>network tag</strong> <code>dataflow</code>. Sem essa regra, os workers não conversam.</li>
+<li><strong>Regional vs zonal:</strong> informe <code>--region</code>; o serviço escolhe a zona. Fixar uma única zona remove a resiliência a falha zonal.</li>
+</ul>
+<p><strong>Componentes e ferramentas.</strong> Beam SDKs (Java, Python, Go), Flex Templates, Dataflow Prime, Streaming Engine, snapshots (streaming), Cloud Monitoring, Dataflow UI/job graph.</p>
+<p><strong>Boas práticas.</strong></p>
+<ul>
+<li>Idempotência nos sinks; use identificadores estáveis para deduplicação.</li>
+<li>Evite estado e chaves quentes (<em>hot keys</em>); use <code>CombinePerKey</code> e <em>combiners</em>.</li>
+<li>Separe saídas de erro em dead-letter.</li>
+<li>Use templates e CI/CD para implantar.</li>
+<li>Prefira regional + contas de serviço dedicadas com privilégio mínimo.</li>
+</ul>
+<p><strong>Limitações e riscos.</strong> Custo de workers ociosos; fusion mal compreendida limita escala; janelas e watermarks mal configurados geram resultados incorretos ou perda de dados atrasados; estado grande aumenta custo e latência.</p>
+<p><strong>Alternativas.</strong> Dataproc/Spark, Flink, Spark Structured Streaming, BigQuery SQL contínuo (para casos simples), Dataform (transformação em SQL), subscriptions "BigQuery" do Pub/Sub (gravação direta sem transformação).</p>
+<p><strong>Exemplo (Python, streaming com janela de sessão e dead-letter).</strong></p>
+<pre class="python"><code>import json
+import apache_beam as beam
+from apache_beam import window
+from apache_beam.io.gcp.pubsub import ReadFromPubSub, WriteToPubSub
+from apache_beam.options.pipeline_options import PipelineOptions
+
+class ParseClick(beam.DoFn):
+    DEAD = &quot;dead&quot;
+
+    def process(self, raw: bytes):
+        try:
+            event = json.loads(raw.decode(&quot;utf-8&quot;))
+            yield (event[&quot;user_id&quot;], 1)
+        except Exception:
+            # Falha de lógica de negócio: manda para a saída lateral.
+            yield beam.pvalue.TaggedOutput(self.DEAD, raw)
+
+opts = PipelineOptions(streaming=True)  # + project, region, network, etc.
+
+with beam.Pipeline(options=opts) as p:
+    results = (
+        p
+        | &quot;Read&quot; &gt;&gt; ReadFromPubSub(subscription=&quot;projects/PROJ/subscriptions/clicks-sub&quot;)
+        | &quot;Parse&quot; &gt;&gt; beam.ParDo(ParseClick()).with_outputs(ParseClick.DEAD, main=&quot;ok&quot;)
+    )
+
+    (results.ok
+     | &quot;SessionWindow&quot; &gt;&gt; beam.WindowInto(window.Sessions(30 * 60))  # gap de 30 min
+     | &quot;CountClicks&quot; &gt;&gt; beam.CombinePerKey(sum)
+     | &quot;ToRow&quot; &gt;&gt; beam.Map(lambda kv: {&quot;user_id&quot;: kv[0], &quot;clicks&quot;: kv[1]})
+     | &quot;Write&quot; &gt;&gt; beam.io.WriteToBigQuery(
+           &quot;PROJ:analytics.clicks_per_visit&quot;,
+           schema=&quot;user_id:STRING, clicks:INTEGER&quot;,
+           write_disposition=beam.io.BigQueryDisposition.WRITE_APPEND))
+
+    (results.dead
+     | &quot;DeadLetter&quot; &gt;&gt; WriteToPubSub(topic=&quot;projects/PROJ/topics/clicks-dlq&quot;))</code></pre>
+<h3 id="pubsub">Pub/Sub</h3>
+<p><strong>Definição.</strong> Serviço global e gerenciado de mensageria assíncrona (publish/subscribe).</p>
+<p><strong>Por que existe.</strong> Desacoplar produtores e consumidores, absorver picos e permitir múltiplos consumidores independentes.</p>
+<p><strong>Funcionamento.</strong></p>
+<ul>
+<li><strong>Topic</strong> recebe publicações; <strong>subscriptions</strong> entregam as mensagens. Tipos: <em>pull</em>, <em>push</em> e <em>BigQuery subscription</em> (grava direto no BigQuery); também há Cloud Storage subscription.</li>
+<li><strong>Ack deadline:</strong> prazo para o consumidor confirmar; sem ack, a mensagem é reentregue.</li>
+<li><strong>Retry policy:</strong> <em>redelivery imediato</em> ou <em>exponential backoff</em>. Backoff reduz sobrecarga do consumidor ao espaçar as tentativas.</li>
+<li><strong>Dead-letter topic:</strong> após N tentativas de entrega (máximo configurável), a mensagem vai para outro tópico para inspeção.</li>
+<li><strong>Exactly-once delivery:</strong> em subscriptions <em>pull</em>, evita reentrega após ack bem-sucedido, reduzindo duplicatas no consumidor. Tem limitações (por exemplo, escopo regional) — consulte a documentação.</li>
+<li><strong>Ordering keys</strong> garantem ordem por chave; <strong>snapshots/seek</strong> permitem reprocessar.</li>
+</ul>
+<p><strong>Métricas úteis.</strong> <code>subscription/num_undelivered_messages</code>, <code>subscription/oldest_unacked_message_age</code>, <code>subscription/dead_letter_message_count</code>, <code>topic/num_unacked_messages_by_region</code>.</p>
+<p><strong>Boas práticas.</strong> Consumidores idempotentes; DLQ com alerta; monitorar idade da mensagem mais antiga; retenção adequada; um subscription por consumidor lógico.</p>
+<p><strong>Limitações e riscos.</strong> Entrega é <em>at-least-once</em> por padrão; ordenação reduz throughput; mensagens "venenosas" sem DLQ travam o consumo.</p>
+<p><strong>Alternativas.</strong> Apache Kafka (Managed Service for Apache Kafka), Cloud Tasks (filas de tarefas), Eventarc.</p>
+<p><strong>Integração on-premises.</strong> Para ler Kafka em datacenter via link dedicado (Interconnect), um pipeline Dataflow com conector Kafka lê direto e grava no BigQuery, sem intermediários extras.</p>
+<h3 id="bigquery--arquitetura-e-modelagem">BigQuery — arquitetura e modelagem</h3>
+<p><strong>Definição.</strong> Data warehouse serverless e colunar do Google Cloud, com armazenamento e computação separados.</p>
+<p><strong>Por que existe.</strong> Análise SQL em escala de petabytes sem gerenciar infraestrutura.</p>
+<p><strong>Funcionamento.</strong></p>
+<ul>
+<li>Armazenamento colunar (Capacitor), computação em <strong>slots</strong> (unidade de capacidade), shuffle em memória distribuída.</li>
+<li><strong>Particionamento</strong> (coluna de tempo/data, ingestion time, ou intervalo inteiro) reduz bytes lidos; <strong>clustering</strong> ordena dentro das partições.</li>
+<li><strong>Expiração de partição</strong>: <code>partition_expiration_days</code> remove partições antigas automaticamente, sem queries de deleção.</li>
+<li><strong>Modelagem desnormalizada:</strong> <code>STRUCT</code> e <code>ARRAY</code> (<strong>nested e repeated fields</strong>) mantêm cabeçalho e linhas no mesmo registro, evitando joins caros entre tabelas fortemente acopladas.</li>
+<li><strong>Dados de alta frequência:</strong> modelar métricas como linhas append-only (<code>INSERT</code>) numa tabela particionada, com chave para a entidade, costuma ser mais barato do que <code>UPDATE</code> frequente.</li>
+<li><strong>Materialized views:</strong> resultados pré-computados e atualizados incrementalmente; melhoram custo/latência de agregações repetidas. Têm restrições de SQL (por exemplo, sem funções não determinísticas na definição). Consulte a documentação para a lista atual.</li>
+<li><strong>Tabelas externas, BigLake e Omni:</strong> consultar dados em Cloud Storage, e (via <strong>BigQuery Omni</strong>) em AWS S3 e Azure Blob, sem mover os dados.</li>
+<li><strong>Table clones e snapshots, time travel:</strong> cópias eficientes e recuperação de dados.</li>
+</ul>
+<p><strong>Exemplo (DDL com aninhamento, partição e expiração).</strong></p>
+<pre class="sql"><code>CREATE TABLE retail.sales_transaction (
+  transaction_id STRING,
+  transaction_ts TIMESTAMP,
+  store_id STRING,
+  customer_id STRING,
+  lines ARRAY&lt;STRUCT&lt;
+    line_number INT64,
+    sku STRING,
+    quantity INT64,
+    amount NUMERIC
+  &gt;&gt;
+)
+PARTITION BY DATE(transaction_ts)
+CLUSTER BY store_id
+OPTIONS (partition_expiration_days = 365);</code></pre>
+<p><strong>Boas práticas.</strong> Filtre sempre pela coluna de partição; evite <code>SELECT *</code>; use clustering para filtros frequentes; defina expiração por política; monitore bytes processados.</p>
+<p><strong>Limitações e riscos.</strong> Não é OLTP (poucas escritas pontuais de baixa latência); <code>UPDATE/DELETE</code> frequentes em tabelas grandes são caros; custos descontrolados sem quotas ou reservations.</p>
+<p><strong>Alternativas.</strong> Snowflake, Redshift, Databricks SQL, ClickHouse; para OLTP, Cloud SQL/Spanner.</p>
+<h3 id="bigquery--capacidade-quotas-e-workload-management">BigQuery — capacidade, quotas e workload management</h3>
+<p><strong>Conceitos.</strong></p>
+<ul>
+<li><strong>Modelos de cobrança:</strong> <em>on-demand</em> (por bytes processados) e <strong>editions</strong> (Standard, Enterprise, Enterprise Plus) com <strong>slots</strong>, incluindo <strong>autoscaling</strong> e slots de baseline.</li>
+<li><strong>Reservations e assignments:</strong> separar cargas (ex.: dashboards interativos vs ETL em lote) em reservas diferentes, protegendo a latência dos dashboards sem superdimensionar tudo.</li>
+<li><strong>Interactive vs batch queries:</strong> consultas <em>batch</em> ficam em fila e rodam quando há capacidade ociosa; não consomem a mesma concorrência de consultas interativas. Rodar pipelines SQL como batch libera concorrência para consultas ad-hoc.</li>
+<li><strong>Quotas:</strong> erros de "rate limit exceeded" e "quota exceeded" apontam para limites de API/uso. O primeiro passo é consultar <strong>quotas</strong> no console e os logs do job; só depois alertar.</li>
+</ul>
+<p><strong>Boas práticas.</strong> Reservas separadas por perfil de carga; alerta em uso de slots; <code>INFORMATION_SCHEMA.JOBS</code> para auditar custo; labels em jobs.</p>
+<p><strong>Riscos.</strong> Concorrência insuficiente gera filas e erros; slots de baseline caros se subutilizados.</p>
+<h3 id="bigquery-e-ia-generativa">BigQuery e IA generativa</h3>
+<p><strong>Funcionamento.</strong></p>
+<ul>
+<li><strong>Object tables</strong> expõem arquivos não estruturados (imagens, PDFs) do Cloud Storage como linhas em uma tabela.</li>
+<li>Um <strong>remote model</strong> aponta para um modelo hospedado no Vertex AI (por exemplo, Gemini). <code>ML.GENERATE_TEXT</code> envia dados da tabela como prompt e devolve texto (inclusive JSON estruturado) para a tabela de destino.</li>
+<li><strong>Melhorar a qualidade com o menor esforço:</strong> <em>few-shot prompting</em> — incluir exemplos no prompt — é a forma mais simples de guiar o formato e o conteúdo da saída.</li>
+</ul>
+<p><strong>Boas práticas.</strong> Definir formato de saída explícito; validar a saída (JSON válido); controlar custo por linha; mascarar PII antes de enviar ao modelo.</p>
+<p><strong>Riscos.</strong> Alucinação, custo por chamada, latência em lote grande, dados sensíveis enviados ao modelo.</p>
+<p><strong>Alternativas.</strong> Vertex AI SDK em Dataflow/Python; Vision API/Document AI para cenários específicos.</p>
+<h3 id="ingestão-e-migração">Ingestão e migração</h3>
+<p><strong>Datastream.</strong> CDC (<em>change data capture</em>) serverless de bancos como MySQL, PostgreSQL, Oracle e SQL Server para BigQuery ou Cloud Storage. Métodos de conectividade: <strong>IP allowlisting</strong>, <strong>túnel SSH de encaminhamento (forward SSH)</strong>, e <strong>conectividade privada</strong> (VPC peering/Private Service Connect). Para origens <strong>sem IP público</strong>, combine <strong>Cloud Interconnect/VPN</strong> com conectividade privada.</p>
+<p><strong>BigQuery Data Transfer Service.</strong> Cargas agendadas e gerenciadas de fontes suportadas (incluindo Cloud Storage, e migração de DW como Teradata/Redshift). É a opção de menor esforço quando não há necessidade de lógica de transformação complexa; transformações posteriores podem ser consultas SQL agendadas.</p>
+<p><strong>Dataprep.</strong> Ferramenta visual para explorar, limpar e validar dados, executando sobre Dataflow.</p>
+<p><strong>Dataproc.</strong> Hadoop/Spark/Hive gerenciado. Quando a equipe quer manter HiveQL existente executando diretamente sobre dados no Cloud Storage com baixo overhead operacional, um cluster Dataproc com Hive é a escolha mais direta.</p>
+<p><strong>Boas práticas.</strong> Escolher a ferramenta gerenciada mais simples que atenda ao requisito; separar rede de ingestão; validar contagens e schemas após a carga.</p>
+<p><strong>Alternativas.</strong> Fivetran/Airbyte, Debezium, Database Migration Service, Storage Transfer Service.</p>
+<h3 id="orquestração-e-transformação">Orquestração e transformação</h3>
+<ul>
+<li><strong>Cloud Workflows:</strong> orquestração serverless e leve de chamadas de APIs/serviços em sequência (por exemplo, Dataflow → BigQuery → predição). Ideal para fluxos lineares sem necessidade de agendamento sofisticado.</li>
+<li><strong>Cloud Composer:</strong> Apache Airflow gerenciado, com DAGs em Python, dependências complexas, operadores para Dataproc/BigQuery/Dataflow. Com gatilhos por evento (objeto no Cloud Storage → Cloud Run function → dispara o DAG), evita <em>polling</em> e reduz latência quando não há horário fixo.</li>
+<li><strong>Dataform:</strong> transformações SQL (SQLX) versionadas em Git, com dependências, testes e agendamento nativos no BigQuery — adequado para times fortes em SQL.</li>
+<li><strong>Cloud Scheduler / Cloud Run / Cloud Run functions:</strong> disparo por tempo/evento.</li>
+</ul>
+<p><strong>Quando usar o quê.</strong> Poucos passos lineares → Workflows. Muitos DAGs, dependências, backfills → Composer. Transformação em SQL dentro do BigQuery → Dataform. Custo e sobrecarga: Composer tem custo fixo de ambiente; Workflows paga por execução.</p>
+<h3 id="armazenamento-escolhendo-o-serviço-certo">Armazenamento: escolhendo o serviço certo</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Necessidade</th>
+<th>Serviço típico</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Analytics SQL em larga escala</td>
+<td>BigQuery</td>
+<td>Colunar, serverless</td>
+</tr>
+<tr class="even">
+<td>Transacional relacional global, consistência forte</td>
+<td><strong>Spanner</strong></td>
+<td>Escala horizontal com ACID e consistência externa</td>
+</tr>
+<tr class="odd">
+<td>Transacional relacional regional, cargas convencionais</td>
+<td>Cloud SQL / AlloyDB</td>
+<td>Escala vertical, réplicas de leitura</td>
+</tr>
+<tr class="even">
+<td>Alto throughput, baixa latência, chave/valor largo (série temporal, IoT)</td>
+<td><strong>Bigtable</strong></td>
+<td>Wide-column, sem SQL relacional</td>
+</tr>
+<tr class="odd">
+<td>Documentos para apps</td>
+<td>Firestore</td>
+<td>Consultas simples e compostas, escala automática</td>
+</tr>
+<tr class="even">
+<td>Objetos/arquivos, data lake</td>
+<td>Cloud Storage</td>
+<td>Classes e lifecycle</td>
+</tr>
+<tr class="odd">
+<td>Cache em memória</td>
+<td>Memorystore (Redis/Valkey/Memcached)</td>
+<td>Baixa latência</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Padrão de acesso é o critério.</strong> Histórico gigante para análise → BigQuery. Último estado de ~10 GB servido a uma API com 1000 QPS e menos de 1 s de latência → banco operacional (por exemplo, Cloud SQL), não BigQuery.</p>
+<p><strong>Cloud Storage.</strong></p>
+<ul>
+<li><strong>Classes:</strong> Standard, Nearline, Coldline, Archive. Classes frias têm duração mínima de armazenamento e custo de recuperação.</li>
+<li><strong>Object Lifecycle Management:</strong> regras por idade/estado para transicionar classe ou excluir objetos (por exemplo, arquivar após 2 anos e excluir após 7).</li>
+<li><strong>Autoclass:</strong> move automaticamente cada objeto entre classes conforme o padrão de acesso, <strong>sem cobrança de recuperação ao acessar</strong> e sem regras manuais. Indicado quando o acesso é imprevisível.</li>
+<li><strong>Retention policy + Bucket Lock:</strong> política de retenção <strong>bloqueada</strong> torna os objetos imutáveis pelo período definido — requisito típico de compliance. Bucket Lock é irreversível.</li>
+<li><strong>Versionamento</strong> protege contra deleção/sobrescrita, mas <strong>não</strong> garante imutabilidade.</li>
+</ul>
+<p><strong>Bigtable.</strong></p>
+<ul>
+<li>Dados organizados por <em>row key</em>, <em>column families</em> e <em>timestamps</em>; a <strong>garbage collection</strong> (GC) por idade ou número de versões roda <strong>de forma assíncrona em segundo plano</strong>, então dados já expirados podem continuar aparecendo nas leituras por algum tempo. Para garantir que a consulta não veja dados antigos, <strong>filtre por intervalo de timestamp na leitura</strong>. (Detalhes de tempo de compactação: consulte a documentação.)</li>
+<li>Projetar a <em>row key</em> para evitar <em>hotspots</em>.</li>
+</ul>
+<p><strong>Memorystore for Redis.</strong> Nível Standard com réplica para HA. Para <strong>testar failover</strong> sem afetar produção, use um ambiente de desenvolvimento equivalente. O <strong>modo de proteção de dados</strong> do failover manual controla o trade-off entre perda de dados e disponibilidade (<code>limited-data-loss</code> tenta limitar a perda, <code>force-data-loss</code> força o failover).</p>
+<p><strong>Riscos gerais.</strong> Escolher o armazenamento pelo "conhecido" e não pelo padrão de acesso; classes frias sem considerar custo de recuperação e duração mínima.</p>
+<h3 id="governança-de-dados">Governança de dados</h3>
+<p><strong>Dataplex Universal Catalog.</strong></p>
+<ul>
+<li>Catálogo e plataforma de governança: descoberta de metadados, <strong>lakes, zones e assets</strong> (organização lógica de dados distribuídos), <strong>data quality scans</strong>, <strong>data profiling</strong> e <strong>lineage</strong>.</li>
+<li><strong>Data mesh:</strong> domínios (por exemplo, aéreas, hotéis, transporte) mantêm a propriedade dos seus dados como produtos; a equipe de plataforma fornece a infraestrutura comum. No Dataplex, isso costuma se traduzir em <strong>um lake por domínio</strong>, com <strong>zones por equipe/estágio</strong>, e cada domínio gerenciando seus ativos. Isso elimina o gargalo da equipe central.</li>
+</ul>
+<p><strong>BigQuery sharing (Analytics Hub).</strong></p>
+<ul>
+<li>Publica datasets como <em>listings</em> em <em>exchanges</em>; assinantes recebem um <em>linked dataset</em> sem cópia de dados.</li>
+<li><strong>Restrição relevante:</strong> datasets protegidos por <strong>CMEK</strong> têm limitações para compartilhamento; uma saída é copiar as tabelas a compartilhar para um dataset sem CMEK e publicar esse. Confirme restrições atuais na documentação.</li>
+</ul>
+<p><strong>Controle de acesso.</strong></p>
+<ul>
+<li><strong>Grupos do Google</strong> com papéis IAM por projeto: escala e auditoria melhores do que papéis atribuídos a indivíduos.</li>
+<li><strong>Org Policy</strong> <code>constraints/gcp.resourceLocations</code> limita as regiões onde recursos podem ser criados (ex.: <code>in:europe-west3-locations</code>).</li>
+<li><strong>VPC Service Controls</strong> criam perímetros contra exfiltração, mas não substituem IAM.</li>
+</ul>
+<p><strong>Exemplo (Org Policy de localização).</strong></p>
+<pre class="yaml"><code># policy.yaml — aplicar com: gcloud org-policies set-policy policy.yaml
+name: organizations/ORG_ID/policies/gcp.resourceLocations
+spec:
+  rules:
+  - values:
+      allowedValues:
+      - in:europe-west3-locations</code></pre>
+<h3 id="privacidade-e-proteção-de-dados">Privacidade e proteção de dados</h3>
+<p><strong>Sensitive Data Protection / Cloud DLP.</strong></p>
+<ul>
+<li><strong>Inspeção:</strong> jobs que detectam <em>infoTypes</em> (por exemplo, <code>STREET_ADDRESS</code>, e-mail, CPF/CNPJ conforme suporte) em tabelas do BigQuery, arquivos do Cloud Storage, etc. Usa <em>inspection templates</em> para padronizar.</li>
+<li><strong>De-identificação:</strong> técnicas como mascaramento, redação, tokenização e <strong>criptografia</strong>. A <strong>FFX</strong> é criptografia que preserva o formato e é <strong>determinística</strong>: o mesmo e-mail gera sempre o mesmo valor cifrado, permitindo <strong>joins entre tabelas</strong> sem expor o dado original. Mascaramento simples não preserva a relação entre registros.</li>
+<li><strong>Discovery:</strong> varredura em escala para encontrar dados sensíveis no ambiente.</li>
+</ul>
+<p><strong>Controles nativos do BigQuery.</strong> <em>Column-level security</em> via <strong>policy tags</strong>, <em>dynamic data masking</em>, <em>row-level security</em>, <strong>authorized views</strong>.</p>
+<p><strong>Criptografia.</strong></p>
+<ul>
+<li>Padrão: chaves gerenciadas pelo Google. <strong>CMEK</strong> (Cloud KMS) dá controle da chave ao cliente; <strong>CSEK</strong> é outra opção em alguns serviços.</li>
+</ul>
+<p><strong>Boas práticas.</strong> Mínimo privilégio; classificar dados na entrada; de-identificar antes de dar acesso a analistas; separar chaves por domínio; auditar com Cloud Audit Logs.</p>
+<p><strong>Riscos.</strong> Mascaramento que quebra <em>joins</em>; chaves perdidas (perda irreversível de dados); falsos positivos/negativos em detecção de PII.</p>
+<h3 id="observabilidade-e-resiliência">Observabilidade e resiliência</h3>
+<ul>
+<li><strong>Monitoramento de pipeline streaming:</strong> o saudável em fonte Pub/Sub é <em>backlog</em> (<code>num_undelivered_messages</code>) estável ou em queda e saída crescendo; <strong>backlog subindo com saída parada</strong> sinaliza processamento travado.</li>
+<li><strong>Dead-letter e retry:</strong> ver 4.1 e 4.2.</li>
+<li><strong>Alta disponibilidade:</strong> regional em vez de zonal; réplicas e failover testados; Dataflow <em>snapshots</em> para streaming.</li>
+<li><strong>Troubleshooting de rede:</strong> quando workers não se comunicam, verifique primeiro regras de firewall e <em>network tags</em> antes de mudar a topologia.</li>
+<li><strong>Fontes de diagnóstico:</strong> Cloud Logging, Cloud Monitoring, BigQuery admin panel/INFORMATION_SCHEMA, audit logs.</li>
+</ul>
+<h3 id="machine-learning-aplicado-a-dados">Machine learning aplicado a dados</h3>
+<ul>
+<li><strong>Ciclo de vida:</strong> definir o problema → preparar dados → <strong>separar treino/validação/teste</strong> → treinar → avaliar → implantar → monitorar. Separar os dados antes de testar evita avaliar o modelo com dados que ele já viu.</li>
+<li><strong>Training-serving skew:</strong> diferença entre o pré-processamento do treino e o da inferência. A correção é <strong>usar exatamente a mesma lógica de pré-processamento</strong> (por exemplo, empacotada no modelo/pipeline, ou via feature store) nos dois momentos.</li>
+<li><strong>Vertex AI:</strong> treino, endpoints, monitoramento de modelos.</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências profissionais (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>SQL (joins, janelas, agregações); modelagem relacional e dimensional; conceitos de batch vs streaming; IAM básico; Cloud Storage; conceitos de ACID/consistência; Git</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>BigQuery (partição, clustering, custos, views); Pub/Sub; Dataflow/Beam básico; Composer/Airflow; Datastream/DTS; Python; redes no GCP (VPC, firewall, Private Google Access); monitoramento básico</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Janelas/watermarks/triggers; fusion e tuning de Dataflow; editions e reservations; data mesh com Dataplex; DLP e criptografia; Spanner/Bigtable (modelagem de chave); Shared VPC e Org Policy; CI/CD de pipelines; IaC (Terraform)</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Arquitetura multi-região e DR de plataformas de dados; FinOps de dados; governança em escala (Data Mesh, linhagem, políticas); desenho de contratos de dados; performance internals do BigQuery/Bigtable; MLOps e IA generativa integrada ao DW</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por verbo:</strong></p>
+<ul>
+<li><strong>Projetar:</strong> escolher armazenamento por padrão de acesso; desenhar rede e segurança; definir domínios de dados.</li>
+<li><strong>Implementar:</strong> pipelines Beam, DAGs, DDL/SQL, políticas IAM/Org Policy.</li>
+<li><strong>Administrar:</strong> quotas, reservations, retenção, chaves.</li>
+<li><strong>Otimizar:</strong> custo (partições, lifecycle, Autoclass), latência (fusion, MVs), capacidade.</li>
+<li><strong>Solucionar problemas:</strong> logs, métricas, firewall, quotas, backlog.</li>
+</ul>
+<h2 id="aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</h2>
+<p>Cada projeto traz um <strong>script mental</strong> (passo a passo para você executar e narrar numa entrevista).</p>
+<h3 id="projeto-a--plataforma-de-analytics-de-clickstream-em-tempo-real">Projeto A — Plataforma de analytics de clickstream em tempo real</h3>
+<ul>
+<li><strong>Problema:</strong> medir engajamento por visita (sessão) de um site, com latência de minutos e custo controlado.</li>
+<li><strong>Arquitetura:</strong> site → Pub/Sub → Dataflow (janela de sessão, dead-letter) → BigQuery (tabela particionada) → dashboard. Alertas no Cloud Monitoring.</li>
+<li><strong>Tecnologias:</strong> Pub/Sub, Dataflow/Beam, BigQuery, Cloud Monitoring, Terraform.</li>
+<li><strong>Integrações:</strong> Looker Studio ou outra ferramenta de BI sobre a tabela agregada.</li>
+<li><strong>Segurança:</strong> conta de serviço dedicada com mínimo privilégio; workers só com IP interno e Private Google Access; DLQ com acesso restrito.</li>
+<li><strong>Monitoramento:</strong> backlog e idade da mensagem mais antiga no Pub/Sub; latência do sistema no Dataflow; contagem do dead-letter.</li>
+<li><strong>Custos:</strong> autoscaling com teto de workers; expiração de partições; evitar <code>SELECT *</code>.</li>
+<li><strong>Escalabilidade:</strong> Streaming Engine; <code>Reshuffle</code> se houver fusion; chaves bem distribuídas.</li>
+<li><strong>Critérios de sucesso:</strong> latência fim a fim abaixo de X minutos; zero perda (mensagens ruins no DLQ); custo por milhão de eventos medido.</li>
+</ul>
+<p><strong>Script mental:</strong></p>
+<ol type="1">
+<li>Crie o tópico e a subscription; escreva um gerador de eventos sintéticos.</li>
+<li>Implemente o <code>DoFn</code> de parse com saída lateral para o DLQ.</li>
+<li>Aplique janela de sessão com gap de 30 minutos e conte cliques por usuário.</li>
+<li>Grave no BigQuery e crie uma view para o dashboard.</li>
+<li>Injete eventos inválidos e atrasados; observe o DLQ e o comportamento das janelas.</li>
+<li>Crie alertas de backlog e documente runbooks.</li>
+</ol>
+<h3 id="projeto-b--lakehouse-governado-com-data-mesh">Projeto B — Lakehouse governado com data mesh</h3>
+<ul>
+<li><strong>Problema:</strong> domínios independentes precisam publicar e consumir dados sem depender de um time central.</li>
+<li><strong>Arquitetura:</strong> um projeto por domínio; datasets no BigQuery e buckets no Cloud Storage; Dataplex (lake por domínio, zones por equipe/estágio); Analytics Hub para publicação; policy tags para colunas sensíveis.</li>
+<li><strong>Tecnologias:</strong> Dataplex Universal Catalog, BigQuery, Analytics Hub, Cloud DLP, IAM + Google Groups, Org Policy.</li>
+<li><strong>Segurança:</strong> grupos por nível de acesso; <code>gcp.resourceLocations</code> para soberania; DLP para descobrir PII; mascaramento dinâmico para analistas.</li>
+<li><strong>Monitoramento:</strong> data quality scans agendados; alertas de falha; auditoria de acesso.</li>
+<li><strong>Custos:</strong> lifecycle e Autoclass nos buckets; expiração de partições; reservas por perfil.</li>
+<li><strong>Critérios de sucesso:</strong> tempo para publicar um novo produto de dados; cobertura de qualidade; zero PII exposto em consultas de analistas.</li>
+</ul>
+<p><strong>Script mental:</strong></p>
+<ol type="1">
+<li>Modele dois domínios fictícios e crie os projetos.</li>
+<li>Provisione lakes/zones/assets e atribua grupos.</li>
+<li>Rode inspeção DLP e aplique policy tags nas colunas sensíveis.</li>
+<li>Publique um dataset no Analytics Hub e assine do outro domínio.</li>
+<li>Configure data quality scans e um alerta para falha.</li>
+<li>Documente o modelo operacional (quem é dono do quê).</li>
+</ol>
+<h3 id="projeto-c--migração-de-banco-on-premises-para-bigquery-com-cdc">Projeto C — Migração de banco on-premises para BigQuery com CDC</h3>
+<ul>
+<li><strong>Problema:</strong> replicar um MySQL on-premises para análise sem expor a rede à internet.</li>
+<li><strong>Arquitetura:</strong> MySQL → (Interconnect/VPN) → Datastream (conectividade privada) → BigQuery; transformação em Dataform; orquestração em Composer ou Workflows.</li>
+<li><strong>Segurança:</strong> conectividade privada; credenciais no Secret Manager; CMEK quando exigido.</li>
+<li><strong>Monitoramento:</strong> latência de replicação e erros do stream; reconciliação de contagens.</li>
+<li><strong>Custos:</strong> transferência de rede; armazenamento no BigQuery; limpeza de tabelas temporárias.</li>
+<li><strong>Critérios de sucesso:</strong> atraso de replicação dentro do SLA; reconciliação sem divergências; plano de rollback.</li>
+</ul>
+<p><strong>Script mental:</strong></p>
+<ol type="1">
+<li>Desenhe a rede (rotas, firewall, intervalos de IP).</li>
+<li>Crie o perfil de conexão privado e valide a conectividade.</li>
+<li>Faça a carga inicial e ative o CDC.</li>
+<li>Construa o modelo analítico em Dataform com testes.</li>
+<li>Simule falha de rede e documente a recuperação.</li>
+</ol>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul>
+<li><p>Escolha o serviço gerenciado <strong>mais simples</strong> que atende aos requisitos (custo, esforço e prazo).</p></li>
+<li><p>Escolha armazenamento pelo <strong>padrão de acesso</strong>, não pelo volume.</p></li>
+<li><p>Governança por <strong>grupos e papéis</strong>, não por usuários individuais.</p></li>
+<li><p>Prefira <strong>regional/multi-zona</strong> a recursos zonais para HA.</p></li>
+<li><p>Trate <strong>mensagens ruins</strong> com dead-letter e alerta.</p></li>
+<li><p>Controle custo com <strong>partição + expiração + lifecycle + reservations</strong>.</p></li>
+<li><p>Segurança em camadas: IAM, rede privada, criptografia, DLP, auditoria.</p></li>
+<li><p>"Mínimo esforço/overhead operacional" → solução gerenciada ou nativa (Autoclass, DTS, Dataform, Workflows).</p></li>
+<li><p>"Sem IP público/internet" → conectividade privada (Interconnect, Private Google Access, Datastream privado).</p></li>
+<li><p>"Imutável por N anos" → política de retenção <strong>bloqueada</strong>; versionamento sozinho não basta.</p></li>
+<li><p>"Dados ilegíveis após remover acesso" → criptografia com destruição de chave.</p></li>
+<li><p>"Join sem expor PII" → de-identificação <strong>determinística</strong>.</p></li>
+<li><p>"Autoscaler não escala" → investigar <em>fusion</em> (<code>Reshuffle</code>).</p></li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição</th>
+<th>Explicação técnica</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Autoclass</td>
+<td>Classe automática</td>
+<td>Recurso que move objetos entre classes de armazenamento</td>
+<td>Ajusta por padrão de acesso, sem regras manuais</td>
+<td>Bucket com acesso imprevisível</td>
+<td>Cloud Storage</td>
+</tr>
+<tr class="even">
+<td>Object Lifecycle Management</td>
+<td>Gerenciamento de ciclo de vida de objetos</td>
+<td>Regras que transicionam ou excluem objetos</td>
+<td>Condições por idade/estado</td>
+<td>Arquivar após 2 anos, excluir após 7</td>
+<td>Cloud Storage</td>
+</tr>
+<tr class="odd">
+<td>Retention policy / Bucket Lock</td>
+<td>Política de retenção / bloqueio de bucket</td>
+<td>Impede exclusão antes de um prazo</td>
+<td>Bloqueio é irreversível</td>
+<td>Backup imutável por 3 anos</td>
+<td>Compliance</td>
+</tr>
+<tr class="even">
+<td>Slot</td>
+<td>Slot</td>
+<td>Unidade de capacidade de computação</td>
+<td>Fatia de CPU/memória para consultas</td>
+<td>Reserva de 2000 slots</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Edition / Reservation</td>
+<td>Edição / Reserva</td>
+<td>Modelo de capacidade com slots</td>
+<td>Baseline + autoscaling</td>
+<td>Reserva separada para dashboards</td>
+<td>BigQuery</td>
+</tr>
+<tr class="even">
+<td>Batch query</td>
+<td>Consulta em lote</td>
+<td>Job em fila de baixa prioridade</td>
+<td>Executa quando há capacidade ociosa</td>
+<td>ETL noturno</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Partition expiration</td>
+<td>Expiração de partição</td>
+<td>Remoção automática de partições antigas</td>
+<td>Em dias a partir da data da partição</td>
+<td>Manter 30 dias</td>
+<td>BigQuery</td>
+</tr>
+<tr class="even">
+<td>Clustering</td>
+<td>Clusterização</td>
+<td>Ordenação dentro das partições</td>
+<td>Reduz bytes lidos em filtros</td>
+<td><code>CLUSTER BY store_id</code></td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Nested and repeated fields</td>
+<td>Campos aninhados e repetidos</td>
+<td><code>STRUCT</code> e <code>ARRAY</code> em colunas</td>
+<td>Evita joins</td>
+<td>Linhas dentro do cabeçalho</td>
+<td>BigQuery</td>
+</tr>
+<tr class="even">
+<td>Materialized view</td>
+<td>View materializada</td>
+<td>Resultado pré-computado</td>
+<td>Atualização incremental</td>
+<td>Agregação diária</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>BigQuery Omni</td>
+<td>BigQuery Omni</td>
+<td>Análise de dados em outras nuvens</td>
+<td>Executa onde o dado está</td>
+<td>Dados em S3/Azure</td>
+<td>Multi-cloud</td>
+</tr>
+<tr class="even">
+<td>BigLake</td>
+<td>BigLake</td>
+<td>Camada de tabelas sobre armazenamento aberto</td>
+<td>Governança unificada</td>
+<td>Tabelas em Cloud Storage</td>
+<td>Lakehouse</td>
+</tr>
+<tr class="odd">
+<td>Object table</td>
+<td>Tabela de objetos</td>
+<td>Tabela sobre arquivos não estruturados</td>
+<td>Metadados dos objetos</td>
+<td>Imagens no Cloud Storage</td>
+<td>BigQuery IA</td>
+</tr>
+<tr class="even">
+<td>Remote model</td>
+<td>Modelo remoto</td>
+<td>Referência a modelo hospedado externamente</td>
+<td>Aponta para Vertex AI</td>
+<td>Gemini via <code>ML.GENERATE_TEXT</code></td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Few-shot prompting</td>
+<td>Prompt com exemplos</td>
+<td>Incluir exemplos no prompt</td>
+<td>Guia formato e estilo</td>
+<td>Descrições de produtos similares</td>
+<td>IA generativa</td>
+</tr>
+<tr class="even">
+<td>Fusion</td>
+<td>Fusão</td>
+<td>Otimização que junta etapas no mesmo worker</td>
+<td>Pode limitar paralelismo</td>
+<td>Arquivo CSV gerando milhões de linhas</td>
+<td>Dataflow</td>
+</tr>
+<tr class="odd">
+<td>Reshuffle</td>
+<td>Reembaralhamento</td>
+<td>Redistribui elementos entre workers</td>
+<td>Quebra a fusão</td>
+<td>Antes de uma etapa pesada</td>
+<td>Beam</td>
+</tr>
+<tr class="even">
+<td>Side output</td>
+<td>Saída lateral</td>
+<td>Saída adicional de um <code>DoFn</code></td>
+<td>Separa erros de dados válidos</td>
+<td>Mensagens inválidas</td>
+<td>Beam</td>
+</tr>
+<tr class="odd">
+<td>Watermark</td>
+<td>Marca d'água</td>
+<td>Estimativa do progresso do tempo do evento</td>
+<td>Define o que é atrasado</td>
+<td>Janelas de streaming</td>
+<td>Beam</td>
+</tr>
+<tr class="even">
+<td>Allowed lateness</td>
+<td>Atraso permitido</td>
+<td>Tolerância para dados atrasados</td>
+<td>Janela aceita dados até o limite</td>
+<td>10 min</td>
+<td>Beam</td>
+</tr>
+<tr class="odd">
+<td>Session window</td>
+<td>Janela de sessão</td>
+<td>Janela por atividade com gap de inatividade</td>
+<td>Fecha após o gap</td>
+<td>Visita com 30 min de gap</td>
+<td>Beam</td>
+</tr>
+<tr class="even">
+<td>Tumbling / hopping window</td>
+<td>Janela fixa / deslizante</td>
+<td>Janelas sem / com sobreposição</td>
+<td>Hopping: tamanho + período</td>
+<td>5 min a cada 1 min</td>
+<td>Beam</td>
+</tr>
+<tr class="odd">
+<td>Streaming Engine</td>
+<td>Streaming Engine</td>
+<td>Backend gerenciado de estado/shuffle</td>
+<td>Alivia as VMs</td>
+<td>Pipelines streaming</td>
+<td>Dataflow</td>
+</tr>
+<tr class="even">
+<td>Dataflow Prime</td>
+<td>Dataflow Prime</td>
+<td>Edição com autoscaling vertical e right fitting</td>
+<td>Ajusta memória por worker</td>
+<td>Workers grandes</td>
+<td>Dataflow</td>
+</tr>
+<tr class="odd">
+<td>Private Google Access</td>
+<td>Acesso privado do Google</td>
+<td>Acesso a APIs do Google sem IP externo</td>
+<td>Habilitado na sub-rede</td>
+<td>Workers só com IP interno</td>
+<td>VPC</td>
+</tr>
+<tr class="even">
+<td>Shared VPC</td>
+<td>VPC compartilhada</td>
+<td>Rede de um projeto host usada por projetos de serviço</td>
+<td>Requer <code>compute.networkUser</code></td>
+<td>Rede central</td>
+<td>Redes</td>
+</tr>
+<tr class="odd">
+<td>Network tag</td>
+<td>Tag de rede</td>
+<td>Rótulo para regras de firewall</td>
+<td>Alvo de regras</td>
+<td>Tag <code>dataflow</code></td>
+<td>Firewall</td>
+</tr>
+<tr class="even">
+<td>Service agent</td>
+<td>Agente de serviço</td>
+<td>Conta gerenciada pelo Google para um serviço</td>
+<td>Papéis específicos</td>
+<td>Dataflow service agent</td>
+<td>IAM</td>
+</tr>
+<tr class="odd">
+<td>Org Policy constraint</td>
+<td>Restrição de política da organização</td>
+<td>Regra aplicada na hierarquia</td>
+<td>Limita configurações</td>
+<td><code>gcp.resourceLocations</code></td>
+<td>Governança</td>
+</tr>
+<tr class="even">
+<td>VPC Service Controls</td>
+<td>Controles de serviço de VPC</td>
+<td>Perímetro contra exfiltração</td>
+<td>Restringe APIs por perímetro</td>
+<td>Perímetro de dados</td>
+<td>Segurança</td>
+</tr>
+<tr class="odd">
+<td>Dead-letter topic</td>
+<td>Tópico de mensagens mortas</td>
+<td>Destino de mensagens que falham</td>
+<td>Após N entregas</td>
+<td>Máximo de 10 tentativas</td>
+<td>Pub/Sub</td>
+</tr>
+<tr class="even">
+<td>Exponential backoff</td>
+<td>Recuo exponencial</td>
+<td>Intervalos crescentes entre tentativas</td>
+<td>Reduz sobrecarga</td>
+<td>Retry policy</td>
+<td>Pub/Sub</td>
+</tr>
+<tr class="odd">
+<td>Exactly-once delivery</td>
+<td>Entrega exatamente uma vez</td>
+<td>Evita reentrega após ack</td>
+<td>Em pull subscriptions</td>
+<td>Pedidos únicos</td>
+<td>Pub/Sub</td>
+</tr>
+<tr class="even">
+<td>Ack deadline</td>
+<td>Prazo de confirmação</td>
+<td>Tempo para confirmar uma mensagem</td>
+<td>Sem ack, reentrega</td>
+<td>10 min</td>
+<td>Pub/Sub</td>
+</tr>
+<tr class="odd">
+<td>CDC</td>
+<td>Captura de dados de alteração</td>
+<td>Replicação de mudanças</td>
+<td>Lê logs do banco</td>
+<td>MySQL → BigQuery</td>
+<td>Datastream</td>
+</tr>
+<tr class="even">
+<td>Dataplex lake / zone / asset</td>
+<td>Lake / zona / ativo</td>
+<td>Organização lógica de dados distribuídos</td>
+<td>Hierarquia de governança</td>
+<td>Lake por domínio</td>
+<td>Dataplex</td>
+</tr>
+<tr class="odd">
+<td>Data mesh</td>
+<td>Malha de dados</td>
+<td>Arquitetura descentralizada com donos por domínio</td>
+<td>Dados como produto</td>
+<td>Aéreas, hotéis</td>
+<td>Governança</td>
+</tr>
+<tr class="even">
+<td>Analytics Hub</td>
+<td>Hub de analytics (BigQuery sharing)</td>
+<td>Troca de datasets sem cópia</td>
+<td>Listings e exchanges</td>
+<td>Compartilhar entre departamentos</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>CMEK</td>
+<td>Chave gerenciada pelo cliente</td>
+<td>Chave própria no Cloud KMS</td>
+<td>Controle e rotação</td>
+<td>Dataset criptografado</td>
+<td>Segurança</td>
+</tr>
+<tr class="even">
+<td>Policy tag</td>
+<td>Tag de política</td>
+<td>Rótulo de segurança por coluna</td>
+<td>Acesso por taxonomia</td>
+<td>Coluna de e-mail</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Dynamic data masking</td>
+<td>Mascaramento dinâmico de dados</td>
+<td>Oculta valores por perfil</td>
+<td>Aplicado na leitura</td>
+<td>Analistas veem máscara</td>
+<td>BigQuery</td>
+</tr>
+<tr class="even">
+<td>AEAD</td>
+<td>Criptografia autenticada com dados associados</td>
+<td>Funções de criptografia no SQL</td>
+<td>Usa keysets</td>
+<td>Cifrar uma coluna</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Crypto-shredding</td>
+<td>Destruição criptográfica</td>
+<td>Apagar a chave para inutilizar dados</td>
+<td>Dados viram ilegíveis</td>
+<td>Funcionário que sai</td>
+<td>Privacidade</td>
+</tr>
+<tr class="even">
+<td>infoType</td>
+<td>Tipo de informação</td>
+<td>Categoria de dado sensível</td>
+<td>Detectores no DLP</td>
+<td><code>STREET_ADDRESS</code></td>
+<td>Cloud DLP</td>
+</tr>
+<tr class="odd">
+<td>FFX</td>
+<td>Criptografia que preserva formato (FFX)</td>
+<td>Cifra mantendo o formato do dado</td>
+<td>Determinística, reversível</td>
+<td>E-mail cifrado</td>
+<td>Cloud DLP</td>
+</tr>
+<tr class="even">
+<td>Hotspot</td>
+<td>Ponto quente</td>
+<td>Concentração de acessos em poucas chaves</td>
+<td>Degrada desempenho</td>
+<td>Chave sequencial</td>
+<td>Bigtable</td>
+</tr>
+<tr class="odd">
+<td>Garbage collection (Bigtable)</td>
+<td>Coleta de lixo</td>
+<td>Remoção por idade/versões</td>
+<td>Assíncrona</td>
+<td>Máximo de 1 versão</td>
+<td>Bigtable</td>
+</tr>
+<tr class="even">
+<td>Training-serving skew</td>
+<td>Desvio treino/serviço</td>
+<td>Diferença entre pré-processamento de treino e inferência</td>
+<td>Reduz acurácia</td>
+<td>Codificação diferente</td>
+<td>MLOps</td>
+</tr>
+<tr class="odd">
+<td>DAG</td>
+<td>Grafo acíclico dirigido</td>
+<td>Fluxo de tarefas com dependências</td>
+<td>Unidade do Airflow</td>
+<td>Pipeline por tabela</td>
+<td>Composer</td>
+</tr>
+<tr class="even">
+<td>Dataform</td>
+<td>Dataform</td>
+<td>Ferramenta de transformação SQL versionada</td>
+<td>SQLX, dependências, testes</td>
+<td>Camadas bronze/silver/gold</td>
+<td>BigQuery</td>
+</tr>
+<tr class="odd">
+<td>Dead-letter queue (DLQ)</td>
+<td>Fila de mensagens mortas</td>
+<td>Destino para itens não processáveis</td>
+<td>Inspeção e reprocesso</td>
+<td>Tópico de erros</td>
+<td>Mensageria</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<p>Marque seu nível atual de 0 (nunca usei) a 3 (faço sozinho em produção).</p>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<p><strong>Fase 1 — Fundamentos (2–3 semanas)</strong></p>
+<ul>
+<li>SQL avançado e modelagem (dimensional, desnormalizada).</li>
+<li>IAM, projetos, redes básicas no GCP.</li>
+<li>Cloud Storage (classes, lifecycle, retenção).</li>
+<li>BigQuery: partição, clustering, custos.</li>
+</ul>
+<p><strong>Fase 2 — Pipelines (3–4 semanas)</strong></p>
+<ul>
+<li>Pub/Sub: retry, DLQ, exactly-once.</li>
+<li>Beam/Dataflow: janelas, watermarks, saídas laterais, <code>Reshuffle</code>.</li>
+<li>Datastream, DTS, Dataproc.</li>
+<li>Composer, Workflows, Dataform.</li>
+</ul>
+<p><strong>Fase 3 — Governança e segurança (2–3 semanas)</strong></p>
+<ul>
+<li>Dataplex, Analytics Hub, policy tags, masking.</li>
+<li>Cloud DLP, CMEK, AEAD.</li>
+<li>Org Policy, VPC Service Controls, Shared VPC.</li>
+</ul>
+<p><strong>Fase 4 — Operação e escala (2–3 semanas)</strong></p>
+<ul>
+<li>Reservations/editions, quotas, FinOps.</li>
+<li>Observabilidade, alertas, runbooks.</li>
+<li>HA/DR: Dataflow regional, failover de Redis, Spanner.</li>
+<li>CI/CD e Terraform para pipelines.</li>
+</ul>
+<p><strong>Fase 5 — Consolidação</strong></p>
+<ul>
+<li>Construir os Projetos A, B e C e publicá-los num repositório com README, diagramas e runbooks.</li>
+</ul>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Professional Data Engineer — página oficial da certificação: <a href="https://cloud.google.com/learn/certification/data-engineer">https://cloud.google.com/learn/certification/data-engineer</a></li>
+<li>Documentação oficial por produto (BigQuery, Dataflow, Pub/Sub, Dataplex, Datastream, Cloud Storage, Bigtable, Spanner, Cloud Composer, Cloud DLP): <a href="https://cloud.google.com/docs">https://cloud.google.com/docs</a></li>
+</ul>
+<blockquote>
+<p>Os produtos e nomes comerciais do Google Cloud mudam com frequência (por exemplo, rebranding de Dataplex e BigQuery sharing). Sempre confirme o estado atual na documentação antes de tomar decisões de arquitetura ou de estudo.</p>
+</blockquote>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="azure-github-copilot.html"><small>← Anterior</small><strong>GitHub Copilot</strong></a><a class="next" href="gcp-ml-engineer.html"><small>Próximo →</small><strong>Professional Machine Learning Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicações cloud-native: Cloud Run, GKE, Pub/Sub, Workflows, CI/CD e segurança de aplicações.">
+  <title>Professional Cloud Developer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-cloud-developer.png" alt="Selo Professional Cloud Developer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Cloud Developer</p>
+        <h1>Professional Cloud Developer</h1>
+        <p class="art-desc">Aplicações cloud-native: Cloud Run, GKE, Pub/Sub, Workflows, CI/CD e segurança de aplicações.</p>
+        <div class="art-meta"><span>15 min de leitura</span><span>7 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/fae34a51-461f-4fb7-a0aa-bcccdc9a41bc/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#aprofundamento-técnico">Aprofundamento técnico</a></li><li class="l3"><a href="#cloud-run">Cloud Run</a></li><li class="l3"><a href="#arquitetura-orientada-a-eventos-eventarc-pubsub-workflows-cloud-tasks">Arquitetura orientada a eventos: Eventarc, Pub/Sub, Workflows, Cloud Tasks</a></li><li class="l3"><a href="#bancos-de-dados-e-armazenamento--como-escolher">Bancos de dados e armazenamento — como escolher</a></li><li class="l3"><a href="#segurança-identidade-e-supply-chain">Segurança, identidade e supply chain</a></li><li class="l3"><a href="#conectividade-com-cloud-sql">Conectividade com Cloud SQL</a></li><li class="l3"><a href="#gke-kubernetes">GKE (Kubernetes)</a></li><li class="l3"><a href="#cicd-e-build">CI/CD e build</a></li><li class="l3"><a href="#observabilidade">Observabilidade</a></li><li class="l3"><a href="#ferramentas-de-desenvolvimento">Ferramentas de desenvolvimento</a></li><li class="l3"><a href="#padrões-de-confiabilidade-no-consumo-de-apis">Padrões de confiabilidade no consumo de APIs</a></li><li class="l2"><a href="#hard-skills">Hard skills</a></li><li class="l2"><a href="#projetos-de-portfólio-roteiros-mentais">Projetos de portfólio (roteiros mentais)</a></li><li class="l3"><a href="#projeto-a--api-serverless-segura-cloud-run--cloud-sql--secret-manager">Projeto A — API serverless segura (Cloud Run + Cloud SQL + Secret Manager)</a></li><li class="l3"><a href="#projeto-b--pipeline-de-processamento-de-imagens-eventarc--workflows">Projeto B — Pipeline de processamento de imagens (Eventarc + Workflows)</a></li><li class="l3"><a href="#projeto-c--carrinho-global-firestore--cache-memorystore">Projeto C — Carrinho global (Firestore) + cache (Memorystore)</a></li><li class="l3"><a href="#projeto-d--cadeia-de-suprimentos-segura-cloud-build--binary-authorization">Projeto D — Cadeia de suprimentos segura (Cloud Build + Binary Authorization)</a></li><li class="l3"><a href="#projeto-e--observabilidade-de-microsserviços-em-gke">Projeto E — Observabilidade de microsserviços em GKE</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-síntese">Boas práticas (síntese)</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#aprofundamento-técnico">Aprofundamento técnico</a><ul><li><a href="#cloud-run">Cloud Run</a></li><li><a href="#arquitetura-orientada-a-eventos-eventarc-pubsub-workflows-cloud-tasks">Arquitetura orientada a eventos: Eventarc, Pub/Sub, Workflows, Cloud Tasks</a></li><li><a href="#bancos-de-dados-e-armazenamento--como-escolher">Bancos de dados e armazenamento — como escolher</a></li><li><a href="#segurança-identidade-e-supply-chain">Segurança, identidade e supply chain</a></li><li><a href="#conectividade-com-cloud-sql">Conectividade com Cloud SQL</a></li><li><a href="#gke-kubernetes">GKE (Kubernetes)</a></li><li class="mais">+4 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#hard-skills">Hard skills</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#projetos-de-portfólio-roteiros-mentais">Projetos de portfólio (roteiros mentais)</a><ul><li><a href="#projeto-a--api-serverless-segura-cloud-run--cloud-sql--secret-manager">Projeto A — API serverless segura (Cloud Run + Cloud SQL + Secret Manager)</a></li><li><a href="#projeto-b--pipeline-de-processamento-de-imagens-eventarc--workflows">Projeto B — Pipeline de processamento de imagens (Eventarc + Workflows)</a></li><li><a href="#projeto-c--carrinho-global-firestore--cache-memorystore">Projeto C — Carrinho global (Firestore) + cache (Memorystore)</a></li><li><a href="#projeto-d--cadeia-de-suprimentos-segura-cloud-build--binary-authorization">Projeto D — Cadeia de suprimentos segura (Cloud Build + Binary Authorization)</a></li><li><a href="#projeto-e--observabilidade-de-microsserviços-em-gke">Projeto E — Observabilidade de microsserviços em GKE</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas-síntese">Boas práticas (síntese)</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="aprofundamento-técnico">Aprofundamento técnico</h2>
+<p>Cada tópico segue: <strong>o quê / por quê → como funciona → quando usar → boas práticas → limitações/riscos → alternativas</strong>.</p>
+<h3 id="cloud-run">Cloud Run</h3>
+<p><strong>O quê/por quê:</strong> plataforma serverless de containers (e, via <code>--source</code>, de código-fonte). Existe para quem quer escalar HTTP/event-driven sem gerenciar cluster ou VM.</p>
+<p><strong>Como funciona</strong></p>
+<ul>
+<li>Unidade de deploy: <strong>service</strong> → cada mudança de configuração/imagem gera uma <strong>revisão</strong> imutável. Tráfego é dividido entre revisões (<code>--no-traffic</code> + <code>update-traffic --to-revisions=A=90,B=10</code>).</li>
+<li><strong>Instâncias</strong> escalam de 0 a N. <strong>Concorrência</strong> é o nº de requisições simultâneas por instância (padrão 80, máximo configurável). Requisição que consome quase toda CPU/memória → concorrência 1.</li>
+<li>Memória do container inclui o filesystem em memória: upload/processamento grande consome RAM → 503/OOM.</li>
+<li><strong>Autenticação:</strong> por padrão exige <code>roles/run.invoker</code>. Chamador serviço-a-serviço precisa de <strong>ID token OIDC</strong> (audience = URL do serviço de destino), e sua service account deve ter Invoker no destino. <strong>Access token OAuth não é o correto para invocar Cloud Run.</strong></li>
+<li><strong>Identidade:</strong> cada serviço roda como uma service account; a <em>default compute SA</em> costuma ter Editor, o que viola menor privilégio → criar SA dedicada e passar <code>--service-account</code>.</li>
+<li><strong>Rede:</strong> <em>Direct VPC egress</em> (sem conector, mais barato e rápido) ou <em>Serverless VPC Access connector</em> para chegar em IP privado (ex.: Cloud SQL privado).</li>
+<li><strong>Secrets:</strong> montar do Secret Manager como variável de ambiente ou como <strong>volume</strong>. Volume montado em diretório que já tem conteúdo "esconde" esse conteúdo → usar diretório dedicado.</li>
+<li><strong>Deploy:</strong> <code>gcloud run deploy --source.</code> usa <strong>Buildpacks + Cloud Build</strong> e cria o repositório no Artifact Registry sem Dockerfile.</li>
+<li><strong>Cloud SQL:</strong> há integração nativa por Unix socket (limites de conexão por instância, ver 5.5); alternativa é <strong>Auth Proxy em sidecar</strong>.</li>
+<li><strong>Variáveis de ambiente de runtime:</strong> <code>K_SERVICE</code>, <code>K_REVISION</code>, <code>K_CONFIGURATION</code>, <code>PORT</code>. O emulador local (Cloud Code) não as define como o ambiente real.</li>
+</ul>
+<p><strong>Quando usar:</strong> apps HTTP stateless em container, tráfego variável, equipe pequena. <strong>Evitar</strong> quando precisa de acesso a recursos do Kubernetes (CRDs, DaemonSets, GPUs customizadas) ou controle fino de nós → GKE.</p>
+<p><strong>Boas práticas:</strong> SA dedicada por serviço; revisões com traffic split para canary; <code>min-instances</code> só quando cold start for problema; <code>max-instances</code> para proteger o banco; logs em stdout/stderr (JSON estruturado).</p>
+<p><strong>Limitações/riscos:</strong> timeout de requisição configurável (máximo limitado), cold start, estado local efêmero, uso de CPU fora de requisição depende da configuração de billing (instance-based × request-based).</p>
+<p><strong>Alternativas:</strong> GKE Autopilot, App Engine, Cloud Run jobs (batch).</p>
+<p><strong>Exemplo</strong></p>
+<pre class="bash"><code>gcloud run deploy catalog \
+  --source . --region=southamerica-east1 \
+  --service-account=catalog-sa@PROJ.iam.gserviceaccount.com \
+  --no-allow-unauthenticated --concurrency=1 --memory=4Gi
+
+gcloud run services update-traffic catalog --to-revisions=catalog-00005-abc=10 --region=southamerica-east1</code></pre>
+<h3 id="arquitetura-orientada-a-eventos-eventarc-pubsub-workflows-cloud-tasks">Arquitetura orientada a eventos: Eventarc, Pub/Sub, Workflows, Cloud Tasks</h3>
+<p><strong>Por quê:</strong> substituir <em>polling</em> e <em>cron</em> por reação a eventos reduz latência e custo e remove código de cola.</p>
+<ul>
+<li><strong>Eventarc:</strong> roteia eventos (Cloud Storage via <code>google.cloud.storage.object.v1.finalized</code>, eventos de <strong>Cloud Audit Logs</strong> como <code>storage.buckets.create</code>, Pub/Sub, Firestore, etc.) para destinos como Cloud Run.</li>
+<li><strong>Pub/Sub:</strong> mensageria. <strong>Pull</strong> = o consumidor busca (melhor para alto volume e controle de fluxo); <strong>push</strong> = Pub/Sub chama um endpoint HTTPS. <strong>Ordering</strong> (ordering key) e <strong>exactly-once delivery</strong> reduzem throughput/aumentam latência: só habilite se o requisito exigir. Se a mensagem tem <em>timestamp</em> e o consumidor pode descartar o antigo, ordem e exactly-once são desnecessárias.</li>
+<li><strong>Workflows:</strong> orquestrador serverless declarativo (YAML/JSON): <code>call</code>, <code>switch</code>/<strong>conditional jumps</strong>, <code>try/retry</code>, <code>parallel</code>, chamadas HTTP autenticadas, uso da saída de um passo como entrada do próximo. Baixa latência de início, sem infraestrutura.</li>
+<li><strong>Cloud Composer (Airflow):</strong> orquestração batch/DAG, pesado e caro para fluxos curtos de baixa latência.</li>
+<li><strong>Cloud Tasks:</strong> fila com controle de taxa/retries para chamadas HTTP <em>dirigidas</em> (você enfileira a tarefa); não é fonte de eventos de bucket. (alternativa errada)</li>
+<li><strong>Cloud Scheduler:</strong> gatilho por horário; não é evento.</li>
+</ul>
+<p><strong>Quando usar o quê:</strong> evento de recurso do Google → <strong>Eventarc</strong>; fan-out/desacoplamento → <strong>Pub/Sub</strong>; sequência com decisões entre passos → <strong>Workflows</strong>; rate limiting de chamadas → <strong>Cloud Tasks</strong>; horário → <strong>Scheduler</strong>.</p>
+<p><strong>Boas práticas:</strong> idempotência nos consumidores (entrega <em>at-least-once</em>), dead-letter topic, backoff nas retentativas, ack deadline coerente com o tempo de processamento.</p>
+<h3 id="bancos-de-dados-e-armazenamento--como-escolher">Bancos de dados e armazenamento — como escolher</h3>
+<ol type="1">
+<li>Precisa de <strong>joins ou ACID multi-linha/multi-tabela</strong> → relacional (Cloud SQL/AlloyDB/Spanner), não Bigtable/Firestore.</li>
+<li><strong>Consistência global forte</strong> → Spanner. <strong>Escrita massiva de séries temporais sem transação complexa</strong> → Bigtable.</li>
+<li><strong>Cliente móvel/offline e menor esforço</strong> → Firestore. Chave natural do carrinho = <strong>ID do usuário</strong>, não IP nem cookie (IP muda; cookie não atravessa dispositivos).</li>
+<li><strong>Leitura rápida de dados populares</strong> → <strong>cache-aside</strong> no Redis com fallback no banco.</li>
+<li><strong>Redis sobrecarregado</strong> → escalar horizontalmente com <strong>Redis Cluster</strong> (sharding), não só TTL ou CDN. ⚠️</li>
+<li><strong>Modelagem de pedidos:</strong> <code>customers</code> 1—N <code>orders</code> 1—N <code>order_items</code>, com chaves estrangeiras. Totais por cliente = <code>JOIN</code> + <code>GROUP BY</code>.</li>
+</ol>
+<p><strong>Spanner — tipos de leitura:</strong> <em>strong read</em> (padrão, vê a última escrita confirmada) × <em>stale read</em> (limite de obsolescência, menor latência). Se o usuário acabou de editar e a tela recarrega mostrando dado antigo, o problema é a leitura obsoleta; a correção direta é voltar a <em>strong read</em>.</p>
+<p><strong>BigQuery Storage Write API:</strong> <em>default stream</em> (at-least-once), <em>committed</em> (exactly-once com offsets; dados visíveis assim que gravados), <em>pending</em> (visíveis só após commit do lote), <em>buffered</em>.</p>
+<p><strong>Cloud Storage — retenção e holds:</strong> <em>retention policy</em> (mínimo de tempo antes de apagar/sobrescrever; <strong>Locked</strong> é irreversível), <em>temporary hold</em> e <strong>event-based hold</strong> (quando liberado, o período de retenção começa a contar a partir daí). Com Object Lifecycle <code>Delete</code> configurado, o hold/retenção impede que o objeto seja apagado antes da hora.</p>
+<p><strong>Cloud Storage — acesso temporário:</strong> <strong>signed URL</strong> = URL com assinatura e expiração, funciona para quem <strong>não tem conta Google</strong>; <strong>signed policy document</strong> serve para <em>uploads via formulário</em> com condições; IAM/ACL controlam acesso permanente.</p>
+<h3 id="segurança-identidade-e-supply-chain">Segurança, identidade e supply chain</h3>
+<ul>
+<li><strong>Service account (SA):</strong> identidade de workload. Boas práticas: uma por serviço, só os roles necessários, <strong>evitar chaves JSON</strong> (risco de vazamento); preferir identidade anexada ou federada.</li>
+<li><strong>Workload Identity Federation for GKE:</strong> mapeia KSA (conta de serviço Kubernetes) a identidade do Google Cloud para que cada pod autentique sem chave; permite menor privilégio por workload dentro do mesmo cluster.</li>
+<li><strong>Secret Manager:</strong> armazena segredos versionados, auditados e com IAM. Evitar credenciais em imagem, repositório ou variável fixa.</li>
+<li><strong>IAM:</strong> <em>principal</em> + <em>role</em> + <em>resource</em>. <code>roles/run.invoker</code>, <code>roles/spanner.databaseReader</code>, <code>roles/pubsub.publisher</code>, <code>roles/cloudsql.client</code> são exemplos de roles estreitos.</li>
+<li><strong>Binary Authorization:</strong> política de deploy para GKE/Cloud Run que exige <strong>attestations</strong> (assinatura digital de que a imagem passou por uma etapa). Fluxo: criar <strong>attestor</strong> (com chave no <strong>Cloud KMS</strong>) → pipeline gera attestation após testes → política exige attestor → só imagens atestadas são implantadas; em ambientes separados (UAT/produção), usa-se política por projeto/cluster. Isso impede alguém de implantar uma imagem que não passou pelo pipeline.</li>
+<li><strong>Artifact Registry + Artifact Analysis:</strong> repositório de imagens/pacotes com varredura de vulnerabilidades; emite eventos no Pub/Sub.</li>
+<li><strong>Cloud KMS vs. Kubernetes Secret:</strong> chave de assinatura deve ficar em KMS (auditável, não exportável).</li>
+</ul>
+<h3 id="conectividade-com-cloud-sql">Conectividade com Cloud SQL</h3>
+<ul>
+<li><strong>Cloud SQL Auth Proxy:</strong> conexão criptografada e autenticada via IAM, sem lista de IPs autorizados. Em Cloud Run pode ser sidecar. ⚠️</li>
+<li><strong>Conexões:</strong> cada instância de aplicação abre conexões; muitas instâncias × pool grande = estouro de <code>max_connections</code>. Mitigar com pool pequeno por instância, <code>max-instances</code>, pooler (PgBouncer/Managed Connection Pooling).</li>
+<li><strong>IP privado:</strong> Direct VPC egress ou conector.</li>
+</ul>
+<h3 id="gke-kubernetes">GKE (Kubernetes)</h3>
+<ul>
+<li><strong>Modos:</strong> <em>Autopilot</em> (Google gerencia nós; você paga por pod; <strong>compute classes</strong>, ex.: <em>Scale-Out</em> para arm64) × <em>Standard</em> (você gerencia node pools).</li>
+<li><strong>Rollout:</strong> <code>kubectl rollout status|history|undo deployment/NOME</code>. <code>undo</code> volta à revisão anterior do ReplicaSet — o jeito rápido e seguro de reverter um rolling update. ⚠️</li>
+<li><strong>Autoscaling:</strong> <strong>HPA</strong> (réplicas por métrica), <strong>VPA</strong> (requests/limits; <code>updateMode: Initial</code> aplica só na criação do pod, evitando conflito com o HPA), <strong>Cluster Autoscaler/node auto-provisioning</strong> (nós). Não combine HPA e VPA na <em>mesma</em> métrica de CPU/memória. ⚠️</li>
+<li><strong>Credenciais de cluster:</strong> <code>gcloud container clusters get-credentials NOME --location=LOC</code> grava o contexto no kubeconfig; trocar de cluster = rodar o comando do outro.</li>
+<li><strong>Troubleshooting:</strong> <code>kubectl describe pod</code>, <code>kubectl logs POD [--previous]</code>, eventos. Em <strong>CrashLoopBackOff</strong> o contêiner reinicia e some; <code>--previous</code> mostra o log da execução anterior. ⚠️</li>
+<li><strong>Logs no Cloud Logging:</strong> recurso <code>k8s_container</code>, labels do pod (ex.: <code>k8s-pod/batch_kubernetes_io/job-name</code>). Para ver tudo de um <em>job</em> distribuído em vários nós, filtre pelo label do <strong>job</strong>, não por um nó. ⚠️</li>
+</ul>
+<h3 id="cicd-e-build">CI/CD e build</h3>
+<ul>
+<li><strong>Cloud Build:</strong> <code>cloudbuild.yaml</code> com passos (cada passo é um container). Exemplo típico: instalar dependências → testar → <code>docker build</code> → <strong><code>docker push</code></strong> (ou campo <code>images:</code>) → <code>gcloud run deploy</code>. <strong>Se faltar o push/<code>images</code>, o deploy não encontra a imagem.</strong> ⚠️</li>
+<li><strong>Buildpacks:</strong> geram imagem a partir do código, sem Dockerfile.</li>
+<li><strong>Artifact Registry → Pub/Sub:</strong> mensagens em <code>gcr</code> (topic de eventos do registry) permitem disparar scan/deploy para <em>qualquer</em> push, manual ou de pipeline.</li>
+</ul>
+<pre class="yaml"><code>steps:
+- name: python
+  entrypoint: pip
+  args: [&quot;install&quot;,&quot;-r&quot;,&quot;requirements.txt&quot;,&quot;--user&quot;]
+- name: python
+  entrypoint: python
+  args: [&quot;-m&quot;,&quot;pytest&quot;,&quot;--junitxml=${SHORT_SHA}_test_log.xml&quot;]
+- name: gcr.io/cloud-builders/docker
+  args: [&quot;build&quot;,&quot;-t&quot;,&quot;$_AR_REPO/myimage:$SHORT_SHA&quot;,&quot;.&quot;]
+- name: gcr.io/cloud-builders/docker
+  args: [&quot;push&quot;,&quot;$_AR_REPO/myimage:$SHORT_SHA&quot;]
+- name: gcr.io/google.com/cloudsdktool/cloud-sdk
+  args: [&quot;gcloud&quot;,&quot;run&quot;,&quot;deploy&quot;,&quot;helloworld&quot;,&quot;--image&quot;,&quot;$_AR_REPO/myimage:$SHORT_SHA&quot;,&quot;--region&quot;,&quot;us-central1&quot;]</code></pre>
+<h3 id="observabilidade">Observabilidade</h3>
+<p>Diagnóstico por camadas: <em>métrica</em> diz que algo está errado, <em>trace</em> diz <strong>onde</strong>, <em>profile</em> diz <strong>qual código</strong>, <em>log</em> diz <strong>por quê</strong>.</p>
+<h3 id="ferramentas-de-desenvolvimento">Ferramentas de desenvolvimento</h3>
+<ul>
+<li><strong>Cloud Workstations:</strong> ambientes de desenvolvimento gerenciados em containers, com configuração e imagem consistentes para a equipe.</li>
+<li><strong>Cloud Code + emulador do Cloud Run:</strong> roda e depura localmente; aplicação deve detectar se está no emulador (por variáveis como <code>K_REVISION</code>) para conectar a recursos locais. ⚠️</li>
+<li><strong>Gemini Code Assist:</strong> assistente de IA em IDE (VS Code, JetBrains, Cloud Shell Editor). Para gerar testes úteis, abra os arquivos relevantes (modelos de dados) para dar contexto e peça via chat/comandos. A organização precisa de licenças/permissões; o desenvolvedor instala o plugin. ⚠️</li>
+</ul>
+<h3 id="padrões-de-confiabilidade-no-consumo-de-apis">Padrões de confiabilidade no consumo de APIs</h3>
+<ul>
+<li><strong>Exponential backoff com jitter:</strong> esperar 1s, 2s, 4s… com aleatoriedade para evitar reconexões sincronizadas ("thundering herd"). Retry fixo de 10 s ou 60 s é inferior.</li>
+<li><strong>Batching</strong> reduz o nº de chamadas e o consumo de quota. <strong>Quota increase</strong> é último recurso.</li>
+<li><strong>Cache do lado do cliente</strong> mantém serviço degradado durante quedas curtas.</li>
+<li><strong>Tipos de erro:</strong> <em>retriable</em> (429, 503, 5xx) × <em>non-retriable</em> (400, 403, 404).</li>
+</ul>
+<h2 id="hard-skills">Hard skills</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competência</th>
+<th>Projetar</th>
+<th>Implementar</th>
+<th>Administrar</th>
+<th>Otimizar</th>
+<th>Diagnosticar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Linguagem de programação (Python/Java/Node/Go), HTTP/REST, Git, Docker, IAM básico, <code>gcloud</code></td>
+<td>Escolher HTTP × evento</td>
+<td>Containerizar app</td>
+<td>Navegar console/CLI</td>
+<td>Reduzir imagem</td>
+<td>Ler logs</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Cloud Run, Pub/Sub, Eventarc, Cloud Build, Artifact Registry, Secret Manager, SAs, Firestore/Cloud SQL, Kubernetes básico</td>
+<td>Escolher banco por requisito</td>
+<td>Pipeline CI/CD, triggers</td>
+<td>Revisões, traffic split, rollout/undo</td>
+<td>Concorrência, memória, caching</td>
+<td>Logs estruturados, <code>kubectl logs/describe</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>GKE (HPA/VPA, Autopilot), Workflows, Spanner/Bigtable, OpenTelemetry, Workload Identity, Binary Authorization, VPC egress</td>
+<td>Consistência, multi-região, supply chain</td>
+<td>Attestations, WIF, tracing</td>
+<td>Políticas de deploy, quotas</td>
+<td>Particionamento, hot-spots, custo</td>
+<td>Profiler, traces, queries de log</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Arquitetura multi-serviço, VPC Service Controls, CMEK, FinOps, SLOs, governança de plataforma</td>
+<td>Plataformas de desenvolvimento, padrões organizacionais</td>
+<td>Plataforma interna de CI/CD segura</td>
+<td>Hierarquia e políticas</td>
+<td>Custo/latência fim a fim</td>
+<td>Post-mortems, análise de causa-raiz</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="projetos-de-portfólio-roteiros-mentais">Projetos de portfólio (roteiros mentais)</h2>
+<p>Cada projeto tem um <em>script mental</em> de 5 passos: problema → desenho → construir o mínimo → quebrar de propósito → medir.</p>
+<h3 id="projeto-a--api-serverless-segura-cloud-run--cloud-sql--secret-manager">Projeto A — API serverless segura (Cloud Run + Cloud SQL + Secret Manager)</h3>
+<ul>
+<li><strong>Problema:</strong> serviço de catálogo consumido por um frontend; credenciais não podem estar no código.</li>
+<li><strong>Arquitetura:</strong> <code>frontend (Cloud Run)</code> → ID token → <code>catalog (Cloud Run privado)</code> → Cloud SQL via Direct VPC egress; segredos em Secret Manager.</li>
+<li><strong>Implementação:</strong> SAs dedicadas; <code>roles/run.invoker</code> só para a SA do frontend; Cloud Build com <code>--source</code>; secrets como variável/volume.</li>
+<li><strong>Segurança:</strong> <code>--no-allow-unauthenticated</code>; sem chaves JSON; menor privilégio.</li>
+<li><strong>Monitoramento:</strong> logs estruturados, métricas de latência e instâncias.</li>
+<li><strong>Custos:</strong> <code>min-instances=0</code>, <code>max-instances</code> limitando conexões.</li>
+<li><strong>Escalabilidade:</strong> concorrência calibrada com teste de carga.</li>
+<li><strong>Critério de sucesso:</strong> nenhuma credencial em repositório, chamada sem token retorna 403, p95 dentro da meta.</li>
+<li><strong>Quebre de propósito:</strong> remova o Invoker e observe o 403; monte o secret em <code>/etc</code> com arquivos já existentes e veja o problema do diretório.</li>
+</ul>
+<h3 id="projeto-b--pipeline-de-processamento-de-imagens-eventarc--workflows">Projeto B — Pipeline de processamento de imagens (Eventarc + Workflows)</h3>
+<ul>
+<li><strong>Problema:</strong> moderar e rotular imagens enviadas, com etapas que mudam com o tempo.</li>
+<li><strong>Arquitetura:</strong> Cloud Storage → Eventarc (<code>object.finalized</code>) → Workflows → Cloud Run functions (Vision API, marca d'água, compressão).</li>
+<li><strong>Implementação:</strong> um Workflow com <code>switch</code> por resultado da moderação; <code>retry</code> com backoff nas chamadas à Vision API.</li>
+<li><strong>Segurança:</strong> SA do Workflow com invoker só nas funções.</li>
+<li><strong>Custos/escala:</strong> lotes se a quota apertar; DLQ para falhas.</li>
+<li><strong>Critério:</strong> adicionar/remover etapa sem alterar as outras funções; sem polling.</li>
+</ul>
+<h3 id="projeto-c--carrinho-global-firestore--cache-memorystore">Projeto C — Carrinho global (Firestore) + cache (Memorystore)</h3>
+<ul>
+<li><strong>Problema:</strong> carrinho consistente entre móvel e desktop, catálogo com leituras muito frequentes.</li>
+<li><strong>Arquitetura:</strong> Firestore (doc <code>carts/{userId}</code>), Memorystore para catálogo (cache-aside), Cloud Run function disparada por criação de pedido enviando e-mail.</li>
+<li><strong>Quebre de propósito:</strong> derrube o Redis e veja o fallback; compare <em>strong</em> × <em>stale read</em> se usar Spanner no lugar.</li>
+<li><strong>Critério:</strong> latência de leitura do catálogo &lt; alvo, nenhuma perda de carrinho entre dispositivos.</li>
+</ul>
+<h3 id="projeto-d--cadeia-de-suprimentos-segura-cloud-build--binary-authorization">Projeto D — Cadeia de suprimentos segura (Cloud Build + Binary Authorization)</h3>
+<ul>
+<li><strong>Problema:</strong> só imagens testadas devem rodar em produção.</li>
+<li><strong>Arquitetura:</strong> Cloud Build (test → build → push → attest com chave no KMS) → Artifact Registry (scan) → GKE/Cloud Run com política exigindo o attestor.</li>
+<li><strong>Quebre de propósito:</strong> tente implantar uma imagem sem attestation e confirme o bloqueio.</li>
+<li><strong>Critério:</strong> 100% dos deploys de produção com attestation verificável.</li>
+</ul>
+<h3 id="projeto-e--observabilidade-de-microsserviços-em-gke">Projeto E — Observabilidade de microsserviços em GKE</h3>
+<ul>
+<li><strong>Problema:</strong> investigar vazamento de memória e lentidão entre serviços.</li>
+<li><strong>Implementação:</strong> Cloud Profiler no Java, OpenTelemetry Collector enviando traces ao Cloud Trace, logs com <em>trace id</em>.</li>
+<li><strong>Quebre de propósito:</strong> injete um vazamento e localize no profile de heap; injete latência numa chamada RPC e veja no trace.</li>
+<li><strong>Critério:</strong> tempo de diagnóstico medido antes/depois.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição / explicação técnica</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Revision</td>
+<td>Revisão</td>
+<td>Snapshot imutável de config + imagem no Cloud Run</td>
+<td><code>catalog-00005-abc</code></td>
+<td>Deploy, rollback, canary</td>
+</tr>
+<tr class="even">
+<td>Traffic splitting</td>
+<td>Divisão de tráfego</td>
+<td>Percentuais por revisão</td>
+<td>90/10</td>
+<td>Canary</td>
+</tr>
+<tr class="odd">
+<td>Concurrency</td>
+<td>Concorrência</td>
+<td>Requisições simultâneas por instância</td>
+<td><code>--concurrency=1</code></td>
+<td>Cargas pesadas</td>
+</tr>
+<tr class="even">
+<td>Service account</td>
+<td>Conta de serviço</td>
+<td>Identidade não humana</td>
+<td><code>catalog-sa@proj…</code></td>
+<td>Autorização</td>
+</tr>
+<tr class="odd">
+<td>Least privilege</td>
+<td>Menor privilégio</td>
+<td>Conceder só o necessário</td>
+<td><code>databaseReader</code>, não Editor</td>
+<td>IAM</td>
+</tr>
+<tr class="even">
+<td>OIDC ID token</td>
+<td>Token de ID OIDC</td>
+<td>JWT assinado pelo Google para provar identidade a um serviço</td>
+<td><code>Authorization: Bearer &lt;id_token&gt;</code></td>
+<td>Chamadas serviço a serviço</td>
+</tr>
+<tr class="odd">
+<td>Workload Identity Federation</td>
+<td>Federação de identidade de carga</td>
+<td>Mapeia identidades externas/KSA para IAM sem chave</td>
+<td>KSA ↔︎ GSA</td>
+<td>GKE</td>
+</tr>
+<tr class="even">
+<td>Eventarc</td>
+<td>—</td>
+<td>Roteador de eventos gerenciado</td>
+<td><code>object.finalized</code> → Cloud Run</td>
+<td>Event-driven</td>
+</tr>
+<tr class="odd">
+<td>Pub/Sub</td>
+<td>—</td>
+<td>Mensageria publish/subscribe</td>
+<td>tópico + assinatura pull</td>
+<td>Desacoplamento</td>
+</tr>
+<tr class="even">
+<td>Exactly-once delivery</td>
+<td>Entrega exatamente uma vez</td>
+<td>Recurso opcional que evita redelivery duplicado</td>
+<td>desligado para alta vazão</td>
+<td>Pub/Sub</td>
+</tr>
+<tr class="odd">
+<td>Ordering key</td>
+<td>Chave de ordenação</td>
+<td>Garante ordem de mensagens com a mesma chave</td>
+<td><code>symbol=GOOG</code></td>
+<td>Pub/Sub</td>
+</tr>
+<tr class="even">
+<td>Workflows</td>
+<td>—</td>
+<td>Orquestrador serverless</td>
+<td><code>switch</code> + <code>call</code></td>
+<td>Orquestração</td>
+</tr>
+<tr class="odd">
+<td>Exponential backoff</td>
+<td>Recuo exponencial</td>
+<td>Espera crescente entre tentativas</td>
+<td>1s, 2s, 4s</td>
+<td>Quotas/429</td>
+</tr>
+<tr class="even">
+<td>Jitter</td>
+<td>Aleatoriedade</td>
+<td>Ruído para dessincronizar clientes</td>
+<td>±20%</td>
+<td>Reconexão</td>
+</tr>
+<tr class="odd">
+<td>Strong read</td>
+<td>Leitura forte</td>
+<td>Vê a última escrita confirmada</td>
+<td>Spanner padrão</td>
+<td>Consistência</td>
+</tr>
+<tr class="even">
+<td>Stale read</td>
+<td>Leitura obsoleta</td>
+<td>Dados de até N segundos atrás</td>
+<td><code>max_staleness=15s</code></td>
+<td>Latência</td>
+</tr>
+<tr class="odd">
+<td>TTL policy</td>
+<td>Política de TTL</td>
+<td>Expira linhas/documentos automaticamente</td>
+<td>30 dias</td>
+<td>Spanner/Firestore</td>
+</tr>
+<tr class="even">
+<td>Garbage collection policy</td>
+<td>Política de coleta</td>
+<td>Remove versões/células antigas</td>
+<td>Bigtable</td>
+<td>Retenção</td>
+</tr>
+<tr class="odd">
+<td>Cache-aside</td>
+<td>—</td>
+<td>App consulta o cache; em <em>miss</em> lê o banco e popula</td>
+<td>Redis + banco</td>
+<td>Latência</td>
+</tr>
+<tr class="even">
+<td>Workload Identity</td>
+<td>—</td>
+<td>Ver Federation</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>HPA / VPA</td>
+<td>Autoscaler horizontal/vertical de pods</td>
+<td>HPA ajusta réplicas; VPA ajusta requests/limits</td>
+<td><code>updateMode: Initial</code></td>
+<td>GKE</td>
+</tr>
+<tr class="even">
+<td>Compute class</td>
+<td>Classe de computação</td>
+<td>Perfil de hardware no Autopilot</td>
+<td>Scale-Out + arm64</td>
+<td>GKE Autopilot</td>
+</tr>
+<tr class="odd">
+<td>CrashLoopBackOff</td>
+<td>—</td>
+<td>Pod reinicia repetidamente com espera crescente</td>
+<td><code>kubectl logs --previous</code></td>
+<td>Troubleshooting</td>
+</tr>
+<tr class="even">
+<td>Rollout undo</td>
+<td>Reverter rollout</td>
+<td>Volta à revisão anterior do Deployment</td>
+<td><code>kubectl rollout undo deployment/x</code></td>
+<td>Rollback</td>
+</tr>
+<tr class="odd">
+<td>Binary Authorization</td>
+<td>Autorização binária</td>
+<td>Exige attestations antes de rodar imagens</td>
+<td>policy + attestor</td>
+<td>Supply chain</td>
+</tr>
+<tr class="even">
+<td>Attestation</td>
+<td>Atestação</td>
+<td>Assinatura que afirma que a imagem passou por uma etapa</td>
+<td>pós-testes</td>
+<td>CI/CD</td>
+</tr>
+<tr class="odd">
+<td>Attestor</td>
+<td>Atestador</td>
+<td>Entidade (com chave no KMS) que verifica attestations</td>
+<td><code>qa-attestor</code></td>
+<td>Binary Authorization</td>
+</tr>
+<tr class="even">
+<td>Buildpacks</td>
+<td>—</td>
+<td>Geram imagem de container a partir do código</td>
+<td><code>--source</code></td>
+<td>Cloud Run</td>
+</tr>
+<tr class="odd">
+<td>Signed URL</td>
+<td>URL assinada</td>
+<td>Link temporário a um objeto</td>
+<td>expira em 24 h</td>
+<td>Cloud Storage</td>
+</tr>
+<tr class="even">
+<td>Event-based hold</td>
+<td>Retenção por evento</td>
+<td>Hold que, ao ser liberado, inicia o período de retenção</td>
+<td>decisão de contratação</td>
+<td>Cloud Storage</td>
+</tr>
+<tr class="odd">
+<td>Locked retention</td>
+<td>Retenção bloqueada</td>
+<td>Política irreversível de retenção</td>
+<td>1 ano</td>
+<td>Compliance</td>
+</tr>
+<tr class="even">
+<td>Cloud Profiler</td>
+<td>—</td>
+<td>Profiling contínuo de produção</td>
+<td>heap Java</td>
+<td>Performance</td>
+</tr>
+<tr class="odd">
+<td>OpenTelemetry</td>
+<td>—</td>
+<td>Padrão aberto de traces/métricas/logs</td>
+<td>collector</td>
+<td>Observabilidade</td>
+</tr>
+<tr class="even">
+<td>Trace / Span</td>
+<td>Rastro / trecho</td>
+<td>Caminho de uma requisição / uma operação dentro dele</td>
+<td>span de RPC</td>
+<td>Latência</td>
+</tr>
+<tr class="odd">
+<td>Cloud SQL Auth Proxy</td>
+<td>—</td>
+<td>Proxy de conexão segura com IAM</td>
+<td>sidecar</td>
+<td>Conexões</td>
+</tr>
+<tr class="even">
+<td>Direct VPC egress</td>
+<td>Saída direta pela VPC</td>
+<td>Cloud Run envia tráfego para a VPC sem conector</td>
+<td>IP privado do banco</td>
+<td>Rede</td>
+</tr>
+<tr class="odd">
+<td>Storage Write API</td>
+<td>—</td>
+<td>Ingestão em streaming no BigQuery</td>
+<td>committed stream</td>
+<td>Dados</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-síntese">Boas práticas (síntese)</h2>
+<ol type="1">
+<li><strong>Identidade, não chave:</strong> SA dedicada, WIF, OIDC; sem JSON key.</li>
+<li><strong>Menor privilégio</strong> sempre; nunca Editor na SA padrão.</li>
+<li><strong>Gerenciado antes de próprio:</strong> Eventarc &gt; Scheduler+polling; Cloud Run &gt; VM; Workflows &gt; Composer para fluxos curtos.</li>
+<li><strong>Evento antes de polling;</strong> idempotência e DLQ.</li>
+<li><strong>Retentativas com backoff + jitter;</strong> nunca laço fixo.</li>
+<li><strong>Escolha de banco por padrão de acesso</strong> (ver 5.3), não por familiaridade.</li>
+<li><strong>Deploys progressivos:</strong> revisão sem tráfego → 10% → 100%; rollback pronto.</li>
+<li><strong>Cadeia de suprimentos:</strong> build/test/attest no pipeline; política exige attestation.</li>
+<li><strong>Observabilidade em camadas:</strong> métrica → trace → profile → log.</li>
+<li><strong>Custo:</strong> <code>max-instances</code>, concorrência, cache, TTL; não superdimensionar.</li>
+</ol>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Foco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Docker, Cloud Run, IAM, <code>gcloud</code>, Cloud Build</td>
+<td>Projeto A mínimo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pub/Sub, Eventarc, Workflows, Firestore/Cloud SQL</td>
+<td>Projetos B e C</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>GKE, HPA/VPA, rollout, troubleshooting</td>
+<td>Deploy e rollback em GKE</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Binary Authorization, Artifact Analysis, KMS</td>
+<td>Projeto D</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Profiler, OpenTelemetry, Monitoring</td>
+<td>Projeto E</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Documentação por serviço em <a href="https://cloud.google.com/docs">https://cloud.google.com/docs</a>: Cloud Run, GKE, Eventarc, Workflows, Pub/Sub, Spanner, Bigtable, Firestore, Memorystore, Cloud SQL, Cloud Build, Artifact Registry, Binary Authorization, Secret Manager, Cloud Profiler, Cloud Trace.</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-ml-engineer.html"><small>← Anterior</small><strong>Professional Machine Learning Engineer</strong></a><a class="next" href="gcp-cloud-devops-engineer.html"><small>Próximo →</small><strong>Professional Cloud DevOps Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

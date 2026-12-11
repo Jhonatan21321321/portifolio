@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engenharia de dados no Fabric: ingestão, transformação, orquestração, streaming, segurança e otimização.">
+  <title>Fabric Data Engineer Associate | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Microsoft Azure</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/Azure%20Data%20Engineer.png" alt="Selo Fabric Data Engineer Associate" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Microsoft Azure · Fabric Data Engineer Associate</p>
+        <h1>Fabric Data Engineer Associate</h1>
+        <p class="art-desc">Engenharia de dados no Fabric: ingestão, transformação, orquestração, streaming, segurança e otimização.</p>
+        <div class="art-meta"><span>7 min de leitura</span><span>8 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://learn.microsoft.com/pt-br/users/jhonatanaguiar-7047/credentials/7bb32deb6c1453c" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#deep-technical-knowledge">Deep Technical Knowledge</a></li><li class="l3"><a href="#microsoft-fabric--onelake">Microsoft Fabric &amp; OneLake</a></li><li class="l3"><a href="#lakehouse-vs-warehouse-vs-eventhouse">Lakehouse vs Warehouse vs Eventhouse</a></li><li class="l3"><a href="#delta-lake--manutenção">Delta Lake — manutenção</a></li><li class="l3"><a href="#dataflow-gen2">Dataflow Gen2</a></li><li class="l3"><a href="#pipelines-data-factory-no-fabric">Pipelines (Data Factory no Fabric)</a></li><li class="l3"><a href="#eventstream--janelas-temporais">Eventstream &amp; janelas temporais</a></li><li class="l3"><a href="#kql-kusto-query-language">KQL (Kusto Query Language)</a></li><li class="l3"><a href="#segurança-de-dados-em-t-sql">Segurança de dados em T-SQL</a></li><li class="l3"><a href="#scd--hash">SCD + Hash</a></li><li class="l3"><a href="#cicd-no-fabric">CI/CD no Fabric</a></li><li class="l3"><a href="#monitoramento">Monitoramento</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências Profissionais (Hard Skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-scripts-mentais-para-portfólio">Aplicações e Projetos (scripts mentais para portfólio)</a></li><li class="l3"><a href="#projeto-1--plataforma-de-analytics-de-varejo-em-tempo-real">Projeto 1 — Plataforma de Analytics de Varejo em Tempo Real</a></li><li class="l3"><a href="#projeto-2--data-warehouse-corporativo-com-scd-e-governança">Projeto 2 — Data Warehouse Corporativo com SCD e Governança</a></li><li class="l3"><a href="#projeto-3--pipeline-orquestrado-medallion-com-alertas">Projeto 3 — Pipeline Orquestrado Medallion com Alertas</a></li><li class="l2"><a href="#glossário-técnico">Glossário Técnico</a></li><li class="l2"><a href="#boas-práticas">Boas Práticas</a></li><li class="l2"><a href="#matriz-de-competências-resumo">Matriz de Competências (resumo)</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#deep-technical-knowledge">Deep Technical Knowledge</a><ul><li><a href="#microsoft-fabric--onelake">Microsoft Fabric &amp; OneLake</a></li><li><a href="#lakehouse-vs-warehouse-vs-eventhouse">Lakehouse vs Warehouse vs Eventhouse</a></li><li><a href="#delta-lake--manutenção">Delta Lake — manutenção</a></li><li><a href="#dataflow-gen2">Dataflow Gen2</a></li><li><a href="#pipelines-data-factory-no-fabric">Pipelines (Data Factory no Fabric)</a></li><li><a href="#eventstream--janelas-temporais">Eventstream &amp; janelas temporais</a></li><li class="mais">+5 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#competências-profissionais-hard-skills">Competências Profissionais (Hard Skills)</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#aplicações-e-projetos-scripts-mentais-para-portfólio">Aplicações e Projetos (scripts mentais para portfólio)</a><ul><li><a href="#projeto-1--plataforma-de-analytics-de-varejo-em-tempo-real">Projeto 1 — Plataforma de Analytics de Varejo em Tempo Real</a></li><li><a href="#projeto-2--data-warehouse-corporativo-com-scd-e-governança">Projeto 2 — Data Warehouse Corporativo com SCD e Governança</a></li><li><a href="#projeto-3--pipeline-orquestrado-medallion-com-alertas">Projeto 3 — Pipeline Orquestrado Medallion com Alertas</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário Técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas">Boas Práticas</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#matriz-de-competências-resumo">Matriz de Competências (resumo)</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="deep-technical-knowledge">Deep Technical Knowledge</h2>
+<h3 id="microsoft-fabric--onelake">Microsoft Fabric &amp; OneLake</h3>
+<p><strong>Definição.</strong> Fabric é uma plataforma SaaS unificada de analytics que reúne engenharia de dados, data warehouse, real-time intelligence, data science e BI sobre um único data lake lógico, o <strong>OneLake</strong>. <strong>Fundamentos.</strong> OneLake é construído sobre ADLS Gen2 e usa o formato aberto <strong>Delta Lake (Parquet)</strong> como padrão. Tudo é armazenado uma vez e consumido por múltiplos engines (T-SQL, Spark, KQL, Power BI) sem cópia. <strong>Arquitetura.</strong> Capacidade (SKU) → Workspaces → Itens (Lakehouse, Warehouse, Eventhouse, Notebook, Pipeline, etc.). <strong>Por que existe.</strong> Elimina silos e cópias redundantes entre serviços separados (Synapse, Databricks, ADF, etc.), reduzindo movimentação de dados. <strong>Limitações/Riscos.</strong> Depende de capacidade (throttling se subdimensionada); recursos variam por região.</p>
+<h3 id="lakehouse-vs-warehouse-vs-eventhouse">Lakehouse vs Warehouse vs Eventhouse</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Critério</th>
+<th>Lakehouse</th>
+<th>Warehouse</th>
+<th>Eventhouse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dados</td>
+<td>Estruturados + semiestruturados</td>
+<td>Estruturados</td>
+<td>Streaming / time-series</td>
+</tr>
+<tr class="even">
+<td>Engine de escrita</td>
+<td>Spark, Dataflow, Pipeline</td>
+<td>T-SQL</td>
+<td>KQL / Eventstream</td>
+</tr>
+<tr class="odd">
+<td>Engine de leitura</td>
+<td>Spark, T-SQL (SQL endpoint), KQL</td>
+<td>T-SQL</td>
+<td>KQL, T-SQL</td>
+</tr>
+<tr class="even">
+<td>Caso de uso</td>
+<td>Data engineering, ML, medallion</td>
+<td>BI corporativo, SQL</td>
+<td>IoT, logs, telemetria</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="delta-lake--manutenção">Delta Lake — manutenção</h3>
+<ul>
+<li><strong>OPTIMIZE</strong>: bin-compaction de arquivos pequenos em arquivos maiores → leitura mais rápida; aplica V-Order.</li>
+<li><strong>VACUUM</strong>: remove arquivos de dados não referenciados além do período de retenção (padrão 7 dias) → libera armazenamento; necessário após OPTIMIZE/DELETE/MERGE.</li>
+<li><strong>V-Order</strong>: otimização de escrita que reordena e comprime para leitura ultrarrápida no Power BI/engines Fabric; <strong>adiciona custo de escrita</strong> → desabilitar em staging write-intensive.</li>
+</ul>
+<h3 id="dataflow-gen2">Dataflow Gen2</h3>
+<p>Transformação low-code baseada em <strong>Power Query Online (M)</strong>. Suporta destino configurável (Lakehouse, Warehouse, KQL DB) com método de atualização <strong>Append/Replace</strong>. Ideal para quem vem de Power BI.</p>
+<h3 id="pipelines-data-factory-no-fabric">Pipelines (Data Factory no Fabric)</h3>
+<p>Orquestração de atividades (Copy, Dataflow, Notebook, Lookup, ForEach, condições de dependência). Equivalente direto do Azure Data Factory → menor esforço de migração para equipes ADF.</p>
+<ul>
+<li><strong>ForEach</strong> itera sobre <code>@activity('AtividadeLookup').output.value</code>.</li>
+<li><strong>Condições de dependência</strong>: On success / On failure / On completion / On skip.</li>
+</ul>
+<h3 id="eventstream--janelas-temporais">Eventstream &amp; janelas temporais</h3>
+<p>Captura, transforma e roteia eventos em tempo real (Event Hubs, IoT, Kafka, custom endpoint) para Lakehouse/Eventhouse/Activator.</p>
+<ul>
+<li><strong>Tumbling (cascata):</strong> janelas fixas, contíguas, sem sobreposição. Cada evento em exatamente uma janela.</li>
+<li><strong>Hopping (salto):</strong> tamanho fixo com hop menor → sobreposição.</li>
+<li><strong>Sliding (deslizante):</strong> nova janela a cada evento.</li>
+<li><strong>Session (sessão):</strong> agrupa por períodos de atividade separados por gaps.</li>
+</ul>
+<h3 id="kql-kusto-query-language">KQL (Kusto Query Language)</h3>
+<p>Linguagem de consulta read-only para dados time-series no Eventhouse/KQL Database.</p>
+<ul>
+<li>Tipos: <code>datetime</code>, <code>string</code>, <code>dynamic</code>, <code>long</code>, <code>real</code>, <code>bool</code>.</li>
+<li>Funções de janela: <code>row_cumsum</code> (soma acumulada), <code>row_window_session</code>, <code>row_rank_dense</code>, <code>row_rank_min</code>, <code>prev</code>/<code>next</code>.</li>
+<li>Visualização: <code>render scatterchart | timechart | columnchart</code>.</li>
+</ul>
+<h3 id="segurança-de-dados-em-t-sql">Segurança de dados em T-SQL</h3>
+<ul>
+<li><strong>Dynamic Data Masking (DDM):</strong> mascara na leitura sem alterar o dado.
+<ul>
+<li><code>default()</code> → padrão por tipo (date → 1900-01-01; string → XXXX; número → 0).</li>
+<li><code>partial(prefix, "padding", suffix)</code> → expõe N caracteres no início/fim.</li>
+<li><code>email()</code>, <code>random(low, high)</code>.</li>
+<li>Permissão <strong>UNMASK</strong> revela os dados.</li>
+</ul></li>
+<li><strong>Column-Level Security (CLS):</strong> <code>GRANT SELECT ON tabela(colunas) TO principal</code>.</li>
+<li><strong>Row-Level Security (RLS):</strong> políticas com predicados.</li>
+<li>Usuários <strong>Entra ID</strong> referenciados por <strong>UPN</strong> entre colchetes: <code>[user@contoso.com]</code>.</li>
+</ul>
+<h3 id="scd--hash">SCD + Hash</h3>
+<p>Em dimensões largas, computar um <strong>hash</strong> (ex.: <code>HASHBYTES</code> / coluna de checksum) sobre os atributos relevantes e comparar apenas o hash entre origem e destino detecta mudanças com eficiência, evitando comparar 100 colunas linha a linha.</p>
+<h3 id="cicd-no-fabric">CI/CD no Fabric</h3>
+<ul>
+<li><strong>Git integration:</strong> workspace ↔︎ repositório (Azure DevOps ou GitHub). Requer capacidade Fabric + habilitação no locatário. Escopos GitHub: Contents (R/W) + Commit statuses.</li>
+<li><strong>Deployment pipelines:</strong> promovem itens entre estágios (Dev → Test → Prod); itens homônimos são correspondidos e sobrescritos.</li>
+</ul>
+<h3 id="monitoramento">Monitoramento</h3>
+<ul>
+<li><strong>Monitoring hub:</strong> histórico de execuções; coluna <strong>Local</strong> = workspace; JSON input/output de atividades.</li>
+<li><strong>DMVs do Warehouse:</strong> <code>sys.dm_exec_sessions</code>, <code>sys.dm_exec_requests</code>, <code>sys.dm_exec_connections</code>.</li>
+<li><strong>Query Insights:</strong> <code>queryinsights.long_running_queries</code>, <code>frequently_run_queries</code>, <code>exec_requests_history</code>.</li>
+<li><strong>Spark UI / Monitoring:</strong> estágios e tarefas.</li>
+<li><strong>Data Activator:</strong> regras que disparam ações (email, Teams) com base em condições — alertas low-code.</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências Profissionais (Hard Skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Navegar workspaces e itens; diferenças Lakehouse/Warehouse; conceitos de Delta/Parquet; Power Query básico; SQL básico.</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Construir Dataflow Gen2 e pipelines; medallion; ingestão batch; T-SQL analítico (JOINs, GROUP BY, ROLLUP, HAVING); funções de janela; DDM/CLS.</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Eventstream + janelas temporais; KQL (funções serializadas, otimização); SCD com hash; OPTIMIZE/VACUUM/V-Order; CI/CD com Git e deployment pipelines.</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Otimização de performance (Spark/KQL/Delta); governança multi-workspace e domínios; arquitetura de capacidade; observabilidade via DMVs/Query Insights; estratégias de segurança em escala.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aplicações-e-projetos-scripts-mentais-para-portfólio">Aplicações e Projetos (scripts mentais para portfólio)</h2>
+<h3 id="projeto-1--plataforma-de-analytics-de-varejo-em-tempo-real">Projeto 1 — Plataforma de Analytics de Varejo em Tempo Real</h3>
+<ul>
+<li><strong>Problema:</strong> rede de lojas precisa de dashboards de vendas near-real-time + histórico analítico.</li>
+<li><strong>Arquitetura:</strong> POS → Eventstream → Eventhouse (tempo real) + Lakehouse medallion (histórico). Power BI DirectLake por cima.</li>
+<li><strong>Tecnologias:</strong> Eventstream (tumbling window para agregação por minuto), KQL, Dataflow Gen2 (silver), Notebook Spark (gold).</li>
+<li><strong>Segurança:</strong> DDM em dados de cliente, RLS por região.</li>
+<li><strong>Monitoramento:</strong> Data Activator para alerta de queda de vendas; Monitoring hub.</li>
+<li><strong>Custo/Escala:</strong> capacidade F-SKU dimensionada; VACUUM agendado; V-Order on em gold, off em bronze.</li>
+<li><strong>Critério de sucesso:</strong> latência &lt; 1 min no tempo real; refresh gold diário sem falha.</li>
+</ul>
+<h3 id="projeto-2--data-warehouse-corporativo-com-scd-e-governança">Projeto 2 — Data Warehouse Corporativo com SCD e Governança</h3>
+<ul>
+<li><strong>Problema:</strong> consolidar clientes de múltiplas fontes com histórico de mudanças e mascaramento de PII.</li>
+<li><strong>Arquitetura:</strong> Pipelines (Copy) → bronze; Dataflow Gen2 → silver; Warehouse com DimCustomer (SCD Type 2 via hash).</li>
+<li><strong>Segurança:</strong> CLS (GRANT em colunas), DDM (email/partial), permissões ReadData para analistas.</li>
+<li><strong>CI/CD:</strong> Git + deployment pipeline Dev→Test→Prod.</li>
+<li><strong>Monitoramento:</strong> DMVs para usuários ativos e long-running queries.</li>
+</ul>
+<h3 id="projeto-3--pipeline-orquestrado-medallion-com-alertas">Projeto 3 — Pipeline Orquestrado Medallion com Alertas</h3>
+<ul>
+<li><strong>Problema:</strong> cargas diárias multi-camada que não podem falhar silenciosamente.</li>
+<li><strong>Arquitetura:</strong> pipeline mestre que invoca pipelines filhos (bronze→silver→gold) com dependências; On failure → email Office 365.</li>
+<li><strong>Boas práticas:</strong> Environment com bibliotecas padrão; VACUUM/OPTIMIZE semanais; parametrização via ForEach + output.value.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário Técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>EN</th>
+<th>PT</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OneLake</td>
+<td>OneLake</td>
+<td>Data lake único e lógico do Fabric sobre ADLS Gen2.</td>
+</tr>
+<tr class="even">
+<td>Lakehouse</td>
+<td>Lakehouse</td>
+<td>Item que combina lake (arquivos) e warehouse (tabelas Delta).</td>
+</tr>
+<tr class="odd">
+<td>Warehouse</td>
+<td>Warehouse</td>
+<td>Data warehouse T-SQL totalmente gerenciado.</td>
+</tr>
+<tr class="even">
+<td>Eventhouse</td>
+<td>Eventhouse</td>
+<td>Armazenamento para dados de streaming/time-series (KQL).</td>
+</tr>
+<tr class="odd">
+<td>Dataflow Gen2</td>
+<td>Fluxo de dados Gen2</td>
+<td>Transformação low-code via Power Query.</td>
+</tr>
+<tr class="even">
+<td>V-Order</td>
+<td>V-Order</td>
+<td>Otimização de escrita Delta para leitura rápida.</td>
+</tr>
+<tr class="odd">
+<td>OPTIMIZE</td>
+<td>OTIMIZAR</td>
+<td>Compacta arquivos pequenos em maiores.</td>
+</tr>
+<tr class="even">
+<td>VACUUM</td>
+<td>VACUUM</td>
+<td>Remove arquivos órfãos não referenciados.</td>
+</tr>
+<tr class="odd">
+<td>Tumbling window</td>
+<td>Janela em cascata</td>
+<td>Janelas fixas, contíguas, sem sobreposição.</td>
+</tr>
+<tr class="even">
+<td>SCD</td>
+<td>Dimensão de mudança lenta</td>
+<td>Técnica de versionamento de dimensões.</td>
+</tr>
+<tr class="odd">
+<td>Dynamic Data Masking</td>
+<td>Mascaramento dinâmico</td>
+<td>Oculta dados na leitura sem alterá-los.</td>
+</tr>
+<tr class="even">
+<td>DMV</td>
+<td>Exibição de gerenciamento dinâmico</td>
+<td>View de estado interno do engine SQL.</td>
+</tr>
+<tr class="odd">
+<td>Deployment pipeline</td>
+<td>Pipeline de implantação</td>
+<td>Promove itens entre estágios Dev/Test/Prod.</td>
+</tr>
+<tr class="even">
+<td>Shortcut</td>
+<td>Atalho</td>
+<td>Referência virtual a dados externos no OneLake.</td>
+</tr>
+<tr class="odd">
+<td>Data Activator</td>
+<td>Ativador do Fabric</td>
+<td>Dispara ações com base em condições (low-code).</td>
+</tr>
+<tr class="even">
+<td>UPN</td>
+<td>Nome principal do usuário</td>
+<td>Identificador Entra no formato email.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas">Boas Práticas</h2>
+<ul>
+<li><strong>Escolha o engine pelo perfil da equipe e pelo requisito</strong>, não por preferência (Power BI → Dataflow; Python/R → Notebook; ADF → Pipeline).</li>
+<li><strong>Filtre cedo</strong> (predicate pushdown) em KQL/Spark/SQL antes de joins caros.</li>
+<li><strong>OPTIMIZE + VACUUM</strong> periódicos; <strong>V-Order off</strong> em staging write-intensive.</li>
+<li><strong>Hash</strong> para detecção de mudança em dimensões largas.</li>
+<li><strong>Princípio do privilégio mínimo</strong> em permissões (ReadData, não ReadAll; Viewer quando basta ler).</li>
+<li><strong>CI/CD disciplinado:</strong> Git + deployment pipelines; nunca editar Prod direto.</li>
+<li><strong>Observabilidade proativa:</strong> Data Activator/On failure para alertas; DMVs e Query Insights para diagnóstico.</li>
+</ul>
+<h2 id="matriz-de-competências-resumo">Matriz de Competências (resumo)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th style="text-align: center;">Fund.</th>
+<th style="text-align: center;">Interm.</th>
+<th style="text-align: center;">Avanç.</th>
+<th style="text-align: center;">Espec.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modelagem Lakehouse/Warehouse</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Dataflow Gen2 / Pipelines</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Eventstream / KQL</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Otimização Delta</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Segurança (DDM/CLS/RLS)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>CI/CD (Git, deployment)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Monitoramento (DMVs, hub)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<ol type="1">
+<li><strong>Semana 1–2 — Fundamentos:</strong> OneLake, Lakehouse vs Warehouse, Delta/Parquet. Criar um Lakehouse e ingerir CSV.</li>
+<li><strong>Semana 3–4 — Transformação batch:</strong> Dataflow Gen2, pipelines, medallion. Construir bronze→silver→gold.</li>
+<li><strong>Semana 5 — Tempo real:</strong> Eventstream, janelas, Eventhouse/KQL. Simular IoT.</li>
+<li><strong>Semana 6 — SQL avançado &amp; segurança:</strong> DMVs, DDM, CLS/RLS, SCD com hash.</li>
+<li><strong>Semana 7 — Otimização:</strong> OPTIMIZE/VACUUM/V-Order; otimização KQL/Spark.</li>
+<li><strong>Semana 8 — CI/CD &amp; monitoramento:</strong> Git, deployment pipelines, Monitoring hub, Data Activator.</li>
+</ol>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Microsoft Learn — Documentação do Microsoft Fabric (Lakehouse, Warehouse, Eventhouse, Dataflow Gen2, Pipelines, OneLake shortcuts).</li>
+<li>Microsoft Learn — Delta Lake table maintenance (OPTIMIZE, VACUUM, V-Order).</li>
+<li>Microsoft Learn — Kusto Query Language (KQL) reference.</li>
+<li>Microsoft Learn — Dynamic Data Masking e Column-Level Security.</li>
+<li>Microsoft Learn — Git integration e Deployment pipelines no Fabric.</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="azure-fabric-analytics-arquitetura.html"><small>← Anterior</small><strong>Fabric Analytics Engineer — Arquiteturas e tecnologias</strong></a><a class="next" href="azure-github-copilot.html"><small>Próximo →</small><strong>GitHub Copilot</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modelagem dimensional, SCD, detecção de mudança por hash, governança e segurança no Microsoft Fabric.">
+  <title>Fabric Analytics Engineer — Modelagem e segurança | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Microsoft Azure</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/Azure%20Analytics.png" alt="Selo Fabric Analytics Engineer Associate" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Microsoft Azure · Fabric Analytics Engineer Associate</p>
+        <h1>Fabric Analytics Engineer — Modelagem e segurança</h1>
+        <p class="art-desc">Modelagem dimensional, SCD, detecção de mudança por hash, governança e segurança no Microsoft Fabric.</p>
+        <div class="art-meta"><span>20 min de leitura</span><span>9 seções</span><span>2 diagramas</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/B6B187CAD6BDF672?sharingId=59611202CFB0D1C8" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#aprofundamento-1--modelagem-dimensional-scd-e-detecção-de-mudança-por-hash">Aprofundamento 1 — Modelagem dimensional, SCD e detecção de mudança por hash</a></li><li class="l3"><a href="#o-que-é-e-por-que-existe">O que é e por que existe</a></li><li class="l3"><a href="#slowly-changing-dimensions-scd">Slowly Changing Dimensions (SCD)</a></li><li class="l3"><a href="#detecção-de-mudança-por-hash--o-conceito">Detecção de mudança por hash — o conceito</a></li><li class="l3"><a href="#exemplo-t-sql-fabric-warehouse">Exemplo (T-SQL, Fabric Warehouse)</a></li><li class="l3"><a href="#fluxo-da-carga-incremental">Fluxo da carga incremental</a></li><li class="l3"><a href="#alternativas-e-limitações">Alternativas e limitações</a></li><li class="l2"><a href="#aprofundamento-2--segurança-e-governança-no-microsoft-fabric">Aprofundamento 2 — Segurança e governança no Microsoft Fabric</a></li><li class="l3"><a href="#as-quatro-funções-de-workspace">As quatro funções de workspace</a></li><li class="l3"><a href="#acesso-a-nível-de-item-item-level-sharing">Acesso a nível de item (item-level sharing)</a></li><li class="l3"><a href="#granularidade-de-dados-dentro-do-item">Granularidade de dados dentro do item</a></li><li class="l3"><a href="#princípio-do-menor-privilégio">Princípio do menor privilégio</a></li><li class="l2"><a href="#tecnologias-ferramentas-e-arquitetura">Tecnologias, ferramentas e arquitetura</a></li><li class="l3"><a href="#componentes-do-microsoft-fabric">Componentes do Microsoft Fabric</a></li><li class="l3"><a href="#warehouse-vs-lakehouse--quando-escolher">Warehouse vs Lakehouse — quando escolher</a></li><li class="l3"><a href="#arquitetura-de-referência-medallion">Arquitetura de referência (medallion)</a></li><li class="l2"><a href="#matriz-de-hard-skills">Matriz de hard skills</a></li><li class="l2"><a href="#casos-de-uso-e-projetos-de-portfólio">Casos de uso e projetos de portfólio</a></li><li class="l3"><a href="#projeto-a--dw-de-clientes-com-scd2-e-hash">Projeto A — DW de clientes com SCD2 e hash</a></li><li class="l3"><a href="#projeto-b--governança-multi-departamento-sob-menor-privilégio">Projeto B — Governança multi-departamento sob menor privilégio</a></li><li class="l3"><a href="#projeto-c--camada-semântica-direct-lake-enterprise">Projeto C — Camada semântica Direct Lake enterprise</a></li><li class="l3"><a href="#script-mental-para-apresentar-um-projeto">Script mental para apresentar um projeto</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-limitações-e-riscos">Boas práticas, limitações e riscos</a></li><li class="l3"><a href="#boas-práticas">Boas práticas</a></li><li class="l3"><a href="#limitações">Limitações</a></li><li class="l3"><a href="#riscos">Riscos</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#aprofundamento-1--modelagem-dimensional-scd-e-detecção-de-mudança-por-hash">Aprofundamento 1 — Modelagem dimensional, SCD e detecção de mudança por hash</a><ul><li><a href="#o-que-é-e-por-que-existe">O que é e por que existe</a></li><li><a href="#slowly-changing-dimensions-scd">Slowly Changing Dimensions (SCD)</a></li><li><a href="#detecção-de-mudança-por-hash--o-conceito">Detecção de mudança por hash — o conceito</a></li><li><a href="#exemplo-t-sql-fabric-warehouse">Exemplo (T-SQL, Fabric Warehouse)</a></li><li><a href="#fluxo-da-carga-incremental">Fluxo da carga incremental</a></li><li><a href="#alternativas-e-limitações">Alternativas e limitações</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#aprofundamento-2--segurança-e-governança-no-microsoft-fabric">Aprofundamento 2 — Segurança e governança no Microsoft Fabric</a><ul><li><a href="#as-quatro-funções-de-workspace">As quatro funções de workspace</a></li><li><a href="#acesso-a-nível-de-item-item-level-sharing">Acesso a nível de item (item-level sharing)</a></li><li><a href="#granularidade-de-dados-dentro-do-item">Granularidade de dados dentro do item</a></li><li><a href="#princípio-do-menor-privilégio">Princípio do menor privilégio</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#tecnologias-ferramentas-e-arquitetura">Tecnologias, ferramentas e arquitetura</a><ul><li><a href="#componentes-do-microsoft-fabric">Componentes do Microsoft Fabric</a></li><li><a href="#warehouse-vs-lakehouse--quando-escolher">Warehouse vs Lakehouse — quando escolher</a></li><li><a href="#arquitetura-de-referência-medallion">Arquitetura de referência (medallion)</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#matriz-de-hard-skills">Matriz de hard skills</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#casos-de-uso-e-projetos-de-portfólio">Casos de uso e projetos de portfólio</a><ul><li><a href="#projeto-a--dw-de-clientes-com-scd2-e-hash">Projeto A — DW de clientes com SCD2 e hash</a></li><li><a href="#projeto-b--governança-multi-departamento-sob-menor-privilégio">Projeto B — Governança multi-departamento sob menor privilégio</a></li><li><a href="#projeto-c--camada-semântica-direct-lake-enterprise">Projeto C — Camada semântica Direct Lake enterprise</a></li><li><a href="#script-mental-para-apresentar-um-projeto">Script mental para apresentar um projeto</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#boas-práticas-limitações-e-riscos">Boas práticas, limitações e riscos</a><ul><li><a href="#boas-práticas">Boas práticas</a></li><li><a href="#limitações">Limitações</a></li><li><a href="#riscos">Riscos</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="aprofundamento-1--modelagem-dimensional-scd-e-detecção-de-mudança-por-hash">Aprofundamento 1 — Modelagem dimensional, SCD e detecção de mudança por hash</h2>
+<h3 id="o-que-é-e-por-que-existe">O que é e por que existe</h3>
+<p>Um <strong>data warehouse dimensional</strong> organiza dados em <em>star schema</em>: tabelas de <strong>fato</strong> (eventos mensuráveis) cercadas por tabelas de <strong>dimensão</strong> (contexto descritivo — cliente, produto, tempo). A dimensão existe para dar atributos legíveis e estáveis às análises. O problema que a ataca: atributos de dimensão <strong>mudam</strong> ao longo do tempo (cliente troca de cidade, de segmento), e é preciso decidir o que fazer com o histórico.</p>
+<h3 id="slowly-changing-dimensions-scd">Slowly Changing Dimensions (SCD)</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Comportamento</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipo 0</td>
+<td>Fixo; nunca atualiza</td>
+<td>Atributos imutáveis (data de nascimento)</td>
+</tr>
+<tr class="even">
+<td>Tipo 1</td>
+<td>Sobrescreve o valor antigo</td>
+<td>Correções; histórico não importa</td>
+</tr>
+<tr class="odd">
+<td>Tipo 2</td>
+<td>Cria nova versão da linha (valido_de/ate, flag atual, surrogate key)</td>
+<td>Histórico é obrigatório (análise temporal)</td>
+</tr>
+<tr class="even">
+<td>Tipo 3</td>
+<td>Guarda valor anterior numa coluna</td>
+<td>Precisa só do penúltimo valor</td>
+</tr>
+<tr class="odd">
+<td>Tipo 6</td>
+<td>Híbrido 1+2+3</td>
+<td>Casos mistos</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>DimCustomer</code> com 100 colunas e 20M linhas é candidata típica a <strong>Tipo 1 ou 2</strong>. Em ambos, o passo crítico é o mesmo: <strong>descobrir quais linhas mudaram</strong>.</p>
+<h3 id="detecção-de-mudança-por-hash--o-conceito">Detecção de mudança por hash — o conceito</h3>
+<p>Comparar 100 colunas, linha a linha, em 20M registros, é caro (muitas comparações, lógica enorme, difícil de manter). A técnica padrão condensa todas as colunas relevantes de uma linha em <strong>um único valor de hash</strong> (ex.: SHA2_256). Compara-se apenas o hash de entrada com o hash persistido na dimensão:</p>
+<ul>
+<li>hashes iguais → linha inalterada, ignora;</li>
+<li>hashes diferentes → atributo mudou → aplica Tipo 1 (update) ou Tipo 2 (expira a versão atual e insere nova);</li>
+<li>chave de negócio sem hash correspondente → cliente novo → insert.</li>
+</ul>
+<p>Isso reduz 100 comparações a 1 e permite indexar/particionar pela coluna de hash.</p>
+<h3 id="exemplo-t-sql-fabric-warehouse">Exemplo (T-SQL, Fabric Warehouse)</h3>
+<pre class="sql"><code>-- 1) Hash determinístico das colunas de negócio na origem
+SELECT
+    CustomerKey,
+    City, Segment, Email, /* ... demais atributos ... */
+    CONVERT(VARCHAR(64),
+        HASHBYTES(&#39;SHA2_256&#39;,
+            CONCAT_WS(&#39;|&#39;,
+                City, Segment, Email /* ...ordem fixa, todos os atributos monitorados... */
+            )
+        ), 2) AS RowHash
+FROM stg.Customer;
+
+-- 2) Compara origem x dimensão: só processa o que mudou
+SELECT s.*
+FROM stg_hashed s
+LEFT JOIN dbo.DimCustomer d
+       ON s.CustomerKey = d.CustomerKey
+      AND d.IsCurrent = 1
+WHERE d.CustomerKey IS NULL          -- novo
+   OR s.RowHash &lt;&gt; d.RowHash;        -- alterado</code></pre>
+<p>Cuidados: normalizar <code>NULL</code> (ex.: <code>ISNULL(col,'')</code>) e tipos antes do <code>CONCAT_WS</code>, fixar a ordem das colunas, e usar separador que não ocorra nos dados (<code>|</code> ou escapado) para evitar colisão por concatenação.</p>
+<h3 id="fluxo-da-carga-incremental">Fluxo da carga incremental</h3>
+<figure class="diagrama"><svg id="dg-azure-fabric-analytics-modelagem-0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1372.77px; background-color: transparent;" viewBox="0 0 1372.765625 333.12890625" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#dg-azure-fabric-analytics-modelagem-0{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#dg-azure-fabric-analytics-modelagem-0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#dg-azure-fabric-analytics-modelagem-0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#dg-azure-fabric-analytics-modelagem-0 .error-icon{fill:#552222;}#dg-azure-fabric-analytics-modelagem-0 .error-text{fill:#552222;stroke:#552222;}#dg-azure-fabric-analytics-modelagem-0 .edge-thickness-normal{stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-0 .edge-thickness-thick{stroke-width:3.5px;}#dg-azure-fabric-analytics-modelagem-0 .edge-pattern-solid{stroke-dasharray:0;}#dg-azure-fabric-analytics-modelagem-0 .edge-thickness-invisible{stroke-width:0;fill:none;}#dg-azure-fabric-analytics-modelagem-0 .edge-pattern-dashed{stroke-dasharray:3;}#dg-azure-fabric-analytics-modelagem-0 .edge-pattern-dotted{stroke-dasharray:2;}#dg-azure-fabric-analytics-modelagem-0 .marker{fill:#666;stroke:#666;}#dg-azure-fabric-analytics-modelagem-0 .marker.cross{stroke:#666;}#dg-azure-fabric-analytics-modelagem-0 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#dg-azure-fabric-analytics-modelagem-0 p{margin:0;}#dg-azure-fabric-analytics-modelagem-0 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#dg-azure-fabric-analytics-modelagem-0 .cluster-label text{fill:#333;}#dg-azure-fabric-analytics-modelagem-0 .cluster-label span{color:#333;}#dg-azure-fabric-analytics-modelagem-0 .cluster-label span p{background-color:transparent;}#dg-azure-fabric-analytics-modelagem-0 .label text,#dg-azure-fabric-analytics-modelagem-0 span{fill:#000000;color:#000000;}#dg-azure-fabric-analytics-modelagem-0 .node rect,#dg-azure-fabric-analytics-modelagem-0 .node circle,#dg-azure-fabric-analytics-modelagem-0 .node ellipse,#dg-azure-fabric-analytics-modelagem-0 .node polygon,#dg-azure-fabric-analytics-modelagem-0 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-0 .rough-node .label text,#dg-azure-fabric-analytics-modelagem-0 .node .label text,#dg-azure-fabric-analytics-modelagem-0 .image-shape .label,#dg-azure-fabric-analytics-modelagem-0 .icon-shape .label{text-anchor:middle;}#dg-azure-fabric-analytics-modelagem-0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-0 .rough-node .label,#dg-azure-fabric-analytics-modelagem-0 .node .label,#dg-azure-fabric-analytics-modelagem-0 .image-shape .label,#dg-azure-fabric-analytics-modelagem-0 .icon-shape .label{text-align:center;}#dg-azure-fabric-analytics-modelagem-0 .node.clickable{cursor:pointer;}#dg-azure-fabric-analytics-modelagem-0 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#dg-azure-fabric-analytics-modelagem-0 .arrowheadPath{fill:#333333;}#dg-azure-fabric-analytics-modelagem-0 .edgePath .path{stroke:#666;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-0 .flowchart-link{stroke:#666;fill:none;}#dg-azure-fabric-analytics-modelagem-0 .edgeLabel{background-color:white;text-align:center;}#dg-azure-fabric-analytics-modelagem-0 .edgeLabel p{background-color:white;}#dg-azure-fabric-analytics-modelagem-0 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#dg-azure-fabric-analytics-modelagem-0 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#dg-azure-fabric-analytics-modelagem-0 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-0 .cluster text{fill:#333;}#dg-azure-fabric-analytics-modelagem-0 .cluster span{color:#333;}#dg-azure-fabric-analytics-modelagem-0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#dg-azure-fabric-analytics-modelagem-0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#dg-azure-fabric-analytics-modelagem-0 rect.text{fill:none;stroke-width:0;}#dg-azure-fabric-analytics-modelagem-0 .icon-shape,#dg-azure-fabric-analytics-modelagem-0 .image-shape{background-color:white;text-align:center;}#dg-azure-fabric-analytics-modelagem-0 .icon-shape p,#dg-azure-fabric-analytics-modelagem-0 .image-shape p{background-color:white;padding:2px;}#dg-azure-fabric-analytics-modelagem-0 .icon-shape .label rect,#dg-azure-fabric-analytics-modelagem-0 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#dg-azure-fabric-analytics-modelagem-0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#dg-azure-fabric-analytics-modelagem-0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#dg-azure-fabric-analytics-modelagem-0 .node .neo-node{stroke:#999;}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node rect,#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].cluster rect,#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node polygon{stroke:url(#dg-azure-fabric-analytics-modelagem-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].swimlane.cluster rect{filter:none;}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node path{stroke:url(#dg-azure-fabric-analytics-modelagem-0-gradient);stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node circle{stroke:url(#dg-azure-fabric-analytics-modelagem-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].node circle .state-start{fill:#000000;}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].icon-shape .icon{fill:url(#dg-azure-fabric-analytics-modelagem-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-0 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#dg-azure-fabric-analytics-modelagem-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-0_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M185.391,147L189.557,147C193.724,147,202.057,147,209.724,147C217.391,147,224.391,147,227.891,147L231.391,147" id="dg-azure-fabric-analytics-modelagem-0-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTg1LjM5MDYyNSwieSI6MTQ3fSx7IngiOjIxMC4zOTA2MjUsInkiOjE0N30seyJ4IjoyMzUuMzkwNjI1LCJ5IjoxNDd9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd)"/><path d="M422.563,147L426.729,147C430.896,147,439.229,147,446.896,147C454.563,147,461.563,147,465.063,147L468.563,147" id="dg-azure-fabric-analytics-modelagem-0-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6NDIyLjU2MjUsInkiOjE0N30seyJ4Ijo0NDcuNTYyNSwieSI6MTQ3fSx7IngiOjQ3Mi41NjI1LCJ5IjoxNDd9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd)"/><path d="M707.158,103.595L721.005,97.308C734.853,91.021,762.547,78.446,782.341,72.158C802.135,65.871,814.029,65.871,819.975,65.871L825.922,65.871" id="dg-azure-fabric-analytics-modelagem-0-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NzA3LjE1Nzc4NDk5MDQ1MjcsInkiOjEwMy41OTUyODQ5OTA0NTI3MX0seyJ4Ijo3OTAuMjQyMTg3NSwieSI6NjUuODcxMDkzNzV9LHsieCI6ODI5LjkyMTg3NSwieSI6NjUuODcxMDkzNzV9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd)"/><path d="M707.158,190.405L721.005,196.692C734.853,202.979,762.547,215.554,784.422,221.842C806.297,228.129,822.352,228.129,830.379,228.129L838.406,228.129" id="dg-azure-fabric-analytics-modelagem-0-L_C_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_E_0" data-points="W3sieCI6NzA3LjE1Nzc4NDk5MDQ1MjcsInkiOjE5MC40MDQ3MTUwMDk1NDczfSx7IngiOjc5MC4yNDIxODc1LCJ5IjoyMjguMTI4OTA2MjV9LHsieCI6ODQyLjQwNjI1LCJ5IjoyMjguMTI4OTA2MjV9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd)"/><path d="M987.618,202.825L1000.529,197.376C1013.441,191.926,1039.263,181.028,1071.007,175.578C1102.75,170.129,1140.414,170.129,1159.246,170.129L1178.078,170.129" id="dg-azure-fabric-analytics-modelagem-0-L_E_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E_F_0" data-points="W3sieCI6OTg3LjYxNzg4NTIzNDI2ODgsInkiOjIwMi44MjQ5MTY0ODQyNjg4fSx7IngiOjEwNjUuMDg1OTM3NSwieSI6MTcwLjEyODkwNjI1fSx7IngiOjExODIuMDc4MTI1LCJ5IjoxNzAuMTI4OTA2MjV9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd)"/><path d="M987.618,253.433L1000.529,258.882C1013.441,264.332,1039.263,275.23,1058.121,280.68C1076.979,286.129,1088.872,286.129,1094.819,286.129L1100.766,286.129" id="dg-azure-fabric-analytics-modelagem-0-L_E_G_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E_G_0" data-points="W3sieCI6OTg3LjYxNzg4NTIzNDI2ODgsInkiOjI1My40MzI4OTYwMTU3MzEyfSx7IngiOjEwNjUuMDg1OTM3NSwieSI6Mjg2LjEyODkwNjI1fSx7IngiOjExMDQuNzY1NjI1LCJ5IjoyODYuMTI4OTA2MjV9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-0_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(790.2421875, 65.87109375)"><g class="label" data-id="L_C_D_0" transform="translate(-14.6796875, -12)"><foreignObject width="29.359375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Não</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(790.2421875, 228.12890625)"><g class="label" data-id="L_C_E_0" transform="translate(-13.78125, -12)"><foreignObject width="27.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Sim</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1065.0859375, 170.12890625)"><g class="label" data-id="L_E_F_0" transform="translate(-13.78125, -12)"><foreignObject width="27.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Sim</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1065.0859375, 286.12890625)"><g class="label" data-id="L_E_G_0" transform="translate(-14.6796875, -12)"><foreignObject width="29.359375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Não</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-A-0" data-look="classic" transform="translate(96.6953125, 147)"><rect class="basic label-container" style="" x="-88.6953125" y="-27" width="177.390625" height="54"/><g class="label" style="" transform="translate(-58.6953125, -12)"><rect/><foreignObject width="117.390625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Origem / staging</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-B-1" data-look="classic" transform="translate(328.9765625, 147)"><rect class="basic label-container" style="" x="-93.5859375" y="-27" width="187.171875" height="54"/><g class="label" style="" transform="translate(-63.5859375, -12)"><rect/><foreignObject width="127.171875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Calcula RowHash</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-C-3" data-look="classic" transform="translate(611.5625, 147)"><polygon points="139,0 278,-139 139,-278 0,-139" class="label-container" transform="translate(-138.5, 139)"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Existe a BK na dimensão atual?</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-D-5" data-look="classic" transform="translate(927.6640625, 65.87109375)"><rect class="basic label-container" style="" x="-97.7421875" y="-27" width="195.484375" height="54"/><g class="label" style="" transform="translate(-67.7421875, -12)"><rect/><foreignObject width="135.484375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>INSERT nova linha</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-E-7" data-look="classic" transform="translate(927.6640625, 228.12890625)"><polygon points="85.2578125,0 170.515625,-85.2578125 85.2578125,-170.515625 0,-85.2578125" class="label-container" transform="translate(-84.7578125, 85.2578125)"/><g class="label" style="" transform="translate(-58.2578125, -12)"><rect/><foreignObject width="116.515625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>RowHash igual?</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-F-9" data-look="classic" transform="translate(1234.765625, 170.12890625)"><rect class="basic label-container" style="" x="-52.6875" y="-27" width="105.375" height="54"/><g class="label" style="" transform="translate(-22.6875, -12)"><rect/><foreignObject width="45.375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Ignora</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-0-flowchart-G-11" data-look="classic" transform="translate(1234.765625, 286.12890625)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>SCD1: UPDATE  /  SCD2: expira + INSERT</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="dg-azure-fabric-analytics-modelagem-0-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="dg-azure-fabric-analytics-modelagem-0-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="dg-azure-fabric-analytics-modelagem-0-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"/><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"/></linearGradient></svg></figure>
+<h3 id="alternativas-e-limitações">Alternativas e limitações</h3>
+<ul>
+<li><strong>Change Data Capture / watermark por data de modificação:</strong> evita reprocessar tudo, mas depende de a origem expor essa coluna confiável.</li>
+<li><strong><code>MERGE</code>:</strong> sintaticamente elegante, porém no Fabric Warehouse há restrições; o padrão <code>LEFT JOIN</code> + <code>INSERT/UPDATE</code> é mais previsível em escala.</li>
+<li><strong>Limitações do hash:</strong> risco (baixíssimo) de colisão; mudança de ordem/tipo de coluna quebra a comparação; não diz <em>qual</em> coluna mudou (só que mudou).</li>
+</ul>
+<h2 id="aprofundamento-2--segurança-e-governança-no-microsoft-fabric">Aprofundamento 2 — Segurança e governança no Microsoft Fabric</h2>
+<h3 id="as-quatro-funções-de-workspace">As quatro funções de workspace</h3>
+<p>Fabric usa um modelo de papéis fixos no workspace. Cada papel herda tudo do papel abaixo.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Função</th>
+<th>Lê</th>
+<th>Cria/edita itens</th>
+<th>Compartilha itens</th>
+<th>Gerencia acesso (add usuários)</th>
+<th>Gerencia o workspace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Viewer (Visualizador)</td>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td>Contributor (Colaborador)</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td>Member (Membro)</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim (papéis ≤ Member)</td>
+<td>Parcial</td>
+</tr>
+<tr class="even">
+<td>Admin (Administrador)</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim (qualquer papel)</td>
+<td>Sim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regra decisiva: <strong>adicionar novos usuários ao workspace exige Member ou Admin.</strong> Como a lista de opções só oferecia Admin/Contributor/Viewer, o único papel viável para <code>Group1</code> é <strong>Admin</strong>.</p>
+<h3 id="acesso-a-nível-de-item-item-level-sharing">Acesso a nível de item (item-level sharing)</h3>
+<p>Além dos papéis de workspace, é possível <strong>compartilhar um item específico</strong> (um warehouse, um relatório, um semantic model) com um principal <strong>sem lhe dar papel no workspace</strong>. É o mecanismo de menor privilégio quando:</p>
+<ul>
+<li>o workspace contém itens sensíveis que o principal <strong>não</strong> pode ver (caso de <code>Group2</code>, que só pode acessar o warehouse de RH num workspace que também tem jurídico);</li>
+<li>você quer conceder só leitura ou só execução a um ativo pontual.</li>
+</ul>
+<h3 id="granularidade-de-dados-dentro-do-item">Granularidade de dados dentro do item</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Controle</th>
+<th>O que restringe</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RLS (row-level)</td>
+<td>Linhas visíveis por usuário</td>
+<td>Semantic model / Warehouse</td>
+</tr>
+<tr class="even">
+<td>CLS (column-level)</td>
+<td>Colunas visíveis</td>
+<td>Warehouse / semantic model</td>
+</tr>
+<tr class="odd">
+<td>OLS (object-level)</td>
+<td>Tabelas/objetos inteiros</td>
+<td>Semantic model</td>
+</tr>
+<tr class="even">
+<td>File/folder (OneLake)</td>
+<td>Pastas e arquivos no OneLake</td>
+<td>OneLake data access roles</td>
+</tr>
+<tr class="odd">
+<td>Sensitivity labels</td>
+<td>Classificação + proteção (MIP) que segue o dado na exportação</td>
+<td>Todo o Fabric</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="princípio-do-menor-privilégio">Princípio do menor privilégio</h3>
+<ol type="1">
+<li><strong>User1</strong> precisa <em>criar itens</em> no Workspace2 → menor papel que cria é <strong>Contributor</strong>; onde só lê relatórios de operações → <strong>Viewer</strong>.</li>
+<li><strong>Group1</strong> precisa <em>adicionar usuários</em> → <strong>Admin</strong> (Contributor/Viewer não gerenciam acesso).</li>
+<li><strong>Group2</strong> precisa <em>somente o warehouse de RH</em>, num workspace com conteúdo jurídico → <strong>item-level security</strong> (compartilhar só o warehouse), sem papel de workspace.</li>
+</ol>
+<p>Menor privilégio = conceder o papel/escopo mais baixo que ainda cumpre o requisito, e usar item-level quando o workspace mistura conteúdos de sensibilidade diferente.</p>
+<h2 id="tecnologias-ferramentas-e-arquitetura">Tecnologias, ferramentas e arquitetura</h2>
+<h3 id="componentes-do-microsoft-fabric">Componentes do Microsoft Fabric</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Função</th>
+<th>Motor/linguagem</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OneLake</td>
+<td>Data lake único do tenant (Delta/Parquet), uma cópia para todos os engines</td>
+<td>Delta Lake</td>
+</tr>
+<tr class="even">
+<td>Lakehouse</td>
+<td>Dados em arquivos + tabelas Delta; bom para engenharia e ML</td>
+<td>Spark + SQL endpoint</td>
+</tr>
+<tr class="odd">
+<td>Warehouse</td>
+<td>DW relacional T-SQL com transações; bom para star schema e BI</td>
+<td>T-SQL (polaris)</td>
+</tr>
+<tr class="even">
+<td>Data Factory (pipelines/dataflows)</td>
+<td>Ingestão e orquestração ELT</td>
+<td>Low-code / M (Power Query)</td>
+</tr>
+<tr class="odd">
+<td>Notebooks</td>
+<td>Transformações em código</td>
+<td>PySpark, Spark SQL</td>
+</tr>
+<tr class="even">
+<td>Semantic model</td>
+<td>Camada semântica para Power BI</td>
+<td>DAX, VertiPaq / Direct Lake</td>
+</tr>
+<tr class="odd">
+<td>Power BI reports</td>
+<td>Visualização</td>
+<td>DAX, visuais</td>
+</tr>
+<tr class="even">
+<td>Real-Time Intelligence (Eventhouse)</td>
+<td>Streaming e séries temporais</td>
+<td>KQL</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="warehouse-vs-lakehouse--quando-escolher">Warehouse vs Lakehouse — quando escolher</h3>
+<ul>
+<li><strong>Warehouse:</strong> cargas transacionais T-SQL, dimensões SCD, multi-table writes, quem vem do mundo SQL Server. É o alvo natural.</li>
+<li><strong>Lakehouse:</strong> arquivos semiestruturados, Spark/ML, grande volume bruto. Ambos expõem SQL analytics endpoint e vivem no OneLake.</li>
+</ul>
+<h3 id="arquitetura-de-referência-medallion">Arquitetura de referência (medallion)</h3>
+<figure class="diagrama"><svg id="dg-azure-fabric-analytics-modelagem-1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1721.17px; background-color: transparent;" viewBox="0 0 1721.171875 183.6436767578125" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#dg-azure-fabric-analytics-modelagem-1{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#dg-azure-fabric-analytics-modelagem-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#dg-azure-fabric-analytics-modelagem-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#dg-azure-fabric-analytics-modelagem-1 .error-icon{fill:#552222;}#dg-azure-fabric-analytics-modelagem-1 .error-text{fill:#552222;stroke:#552222;}#dg-azure-fabric-analytics-modelagem-1 .edge-thickness-normal{stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-1 .edge-thickness-thick{stroke-width:3.5px;}#dg-azure-fabric-analytics-modelagem-1 .edge-pattern-solid{stroke-dasharray:0;}#dg-azure-fabric-analytics-modelagem-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#dg-azure-fabric-analytics-modelagem-1 .edge-pattern-dashed{stroke-dasharray:3;}#dg-azure-fabric-analytics-modelagem-1 .edge-pattern-dotted{stroke-dasharray:2;}#dg-azure-fabric-analytics-modelagem-1 .marker{fill:#666;stroke:#666;}#dg-azure-fabric-analytics-modelagem-1 .marker.cross{stroke:#666;}#dg-azure-fabric-analytics-modelagem-1 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#dg-azure-fabric-analytics-modelagem-1 p{margin:0;}#dg-azure-fabric-analytics-modelagem-1 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#dg-azure-fabric-analytics-modelagem-1 .cluster-label text{fill:#333;}#dg-azure-fabric-analytics-modelagem-1 .cluster-label span{color:#333;}#dg-azure-fabric-analytics-modelagem-1 .cluster-label span p{background-color:transparent;}#dg-azure-fabric-analytics-modelagem-1 .label text,#dg-azure-fabric-analytics-modelagem-1 span{fill:#000000;color:#000000;}#dg-azure-fabric-analytics-modelagem-1 .node rect,#dg-azure-fabric-analytics-modelagem-1 .node circle,#dg-azure-fabric-analytics-modelagem-1 .node ellipse,#dg-azure-fabric-analytics-modelagem-1 .node polygon,#dg-azure-fabric-analytics-modelagem-1 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-1 .rough-node .label text,#dg-azure-fabric-analytics-modelagem-1 .node .label text,#dg-azure-fabric-analytics-modelagem-1 .image-shape .label,#dg-azure-fabric-analytics-modelagem-1 .icon-shape .label{text-anchor:middle;}#dg-azure-fabric-analytics-modelagem-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-1 .rough-node .label,#dg-azure-fabric-analytics-modelagem-1 .node .label,#dg-azure-fabric-analytics-modelagem-1 .image-shape .label,#dg-azure-fabric-analytics-modelagem-1 .icon-shape .label{text-align:center;}#dg-azure-fabric-analytics-modelagem-1 .node.clickable{cursor:pointer;}#dg-azure-fabric-analytics-modelagem-1 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#dg-azure-fabric-analytics-modelagem-1 .arrowheadPath{fill:#333333;}#dg-azure-fabric-analytics-modelagem-1 .edgePath .path{stroke:#666;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-1 .flowchart-link{stroke:#666;fill:none;}#dg-azure-fabric-analytics-modelagem-1 .edgeLabel{background-color:white;text-align:center;}#dg-azure-fabric-analytics-modelagem-1 .edgeLabel p{background-color:white;}#dg-azure-fabric-analytics-modelagem-1 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#dg-azure-fabric-analytics-modelagem-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#dg-azure-fabric-analytics-modelagem-1 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-1 .cluster text{fill:#333;}#dg-azure-fabric-analytics-modelagem-1 .cluster span{color:#333;}#dg-azure-fabric-analytics-modelagem-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#dg-azure-fabric-analytics-modelagem-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#dg-azure-fabric-analytics-modelagem-1 rect.text{fill:none;stroke-width:0;}#dg-azure-fabric-analytics-modelagem-1 .icon-shape,#dg-azure-fabric-analytics-modelagem-1 .image-shape{background-color:white;text-align:center;}#dg-azure-fabric-analytics-modelagem-1 .icon-shape p,#dg-azure-fabric-analytics-modelagem-1 .image-shape p{background-color:white;padding:2px;}#dg-azure-fabric-analytics-modelagem-1 .icon-shape .label rect,#dg-azure-fabric-analytics-modelagem-1 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#dg-azure-fabric-analytics-modelagem-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#dg-azure-fabric-analytics-modelagem-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#dg-azure-fabric-analytics-modelagem-1 .node .neo-node{stroke:#999;}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node rect,#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].cluster rect,#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node polygon{stroke:url(#dg-azure-fabric-analytics-modelagem-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node path{stroke:url(#dg-azure-fabric-analytics-modelagem-1-gradient);stroke-width:1px;}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node circle{stroke:url(#dg-azure-fabric-analytics-modelagem-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].node circle .state-start{fill:#000000;}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].icon-shape .icon{fill:url(#dg-azure-fabric-analytics-modelagem-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#dg-azure-fabric-analytics-modelagem-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#dg-azure-fabric-analytics-modelagem-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="dg-azure-fabric-analytics-modelagem-1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M245.563,136.05L249.729,136.05C253.896,136.05,262.229,136.05,269.896,136.05C277.563,136.05,284.563,136.05,288.063,136.05L291.563,136.05" id="dg-azure-fabric-analytics-modelagem-1-L_SRC_BRZ_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SRC_BRZ_0" data-points="W3sieCI6MjQ1LjU2MjUsInkiOjEzNi4wNTAwMDAwMDA3NDUwNn0seyJ4IjoyNzAuNTYyNSwieSI6MTM2LjA1MDAwMDAwMDc0NTA2fSx7IngiOjI5NS41NjI1LCJ5IjoxMzYuMDUwMDAwMDAwNzQ1MDZ9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd)"/><path d="M545.906,136.05L550.073,136.05C554.24,136.05,562.573,136.05,570.24,136.05C577.906,136.05,584.906,136.05,588.406,136.05L591.906,136.05" id="dg-azure-fabric-analytics-modelagem-1-L_BRZ_SLV_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_BRZ_SLV_0" data-points="W3sieCI6NTQ1LjkwNjI1LCJ5IjoxMzYuMDUwMDAwMDAwNzQ1MDZ9LHsieCI6NTcwLjkwNjI1LCJ5IjoxMzYuMDUwMDAwMDAwNzQ1MDZ9LHsieCI6NTk1LjkwNjI1LCJ5IjoxMzYuMDUwMDAwMDAwNzQ1MDZ9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd)"/><path d="M845.328,136.05L849.495,136.05C853.661,136.05,861.995,136.05,869.661,136.05C877.328,136.05,884.328,136.05,887.828,136.05L891.328,136.05" id="dg-azure-fabric-analytics-modelagem-1-L_SLV_GLD_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SLV_GLD_0" data-points="W3sieCI6ODQ1LjMyODEyNSwieSI6MTM2LjA1MDAwMDAwMDc0NTA2fSx7IngiOjg3MC4zMjgxMjUsInkiOjEzNi4wNTAwMDAwMDA3NDUwNn0seyJ4Ijo4OTUuMzI4MTI1LCJ5IjoxMzYuMDUwMDAwMDAwNzQ1MDZ9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd)"/><path d="M1093.211,97.05L1107.731,88.708C1122.25,80.367,1151.289,63.683,1169.309,55.342C1187.328,47,1194.328,47,1197.828,47L1201.328,47" id="dg-azure-fabric-analytics-modelagem-1-L_GLD_SM_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_GLD_SM_0" data-points="W3sieCI6MTA5My4yMTEzMzY2NzgyNjQyLCJ5Ijo5Ny4wNTAwMDAwMDA3NDUwNn0seyJ4IjoxMTgwLjMyODEyNSwieSI6NDd9LHsieCI6MTIwNS4zMjgxMjUsInkiOjQ3fV0=" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd)"/><path d="M1465.328,47L1475.572,47C1485.815,47,1506.302,47,1526.122,47C1545.943,47,1565.096,47,1574.673,47L1584.25,47" id="dg-azure-fabric-analytics-modelagem-1-L_SM_PBI_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SM_PBI_0" data-points="W3sieCI6MTQ2NS4zMjgxMjUsInkiOjQ3fSx7IngiOjE1MjYuNzg5MDYyNSwieSI6NDd9LHsieCI6MTU4OC4yNSwieSI6NDd9XQ==" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd)"/><path d="M1155.328,100.223L1161.178,98.611C1167.028,96.999,1178.728,93.774,1184.578,107.329C1190.428,120.883,1190.428,151.217,1185.221,164.948C1180.014,178.68,1169.599,175.81,1164.392,174.375L1159.184,172.94" id="dg-azure-fabric-analytics-modelagem-1-L_GLD_GLD_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_GLD_GLD_0" data-points="W3sieCI6MTE1NS4zMjgxMjUsInkiOjEwMC4yMjMyMjgzNDcyMDE3NH0seyJ4IjoxMTkwLjQyODEyNSwieSI6OTAuNTUwMDAwMDAwNzQ1MDZ9LHsieCI6MTE5MC40MjgxMjUsInkiOjE4MS41NTAwMDAwMDA3NDUwNn0seyJ4IjoxMTU1LjMyODEyNSwieSI6MTcxLjg3Njc3MTY1NDI4ODM4fV0=" data-look="classic" marker-end="url(#dg-azure-fabric-analytics-modelagem-1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_SRC_BRZ_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_BRZ_SLV_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_SLV_GLD_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_GLD_SM_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_SM_PBI_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1230.8890625, 136.05000000074506)"><g class="label" data-id="L_GLD_GLD_0" transform="translate(-36.4609375, -12)"><foreignObject width="72.921875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>hash SCD</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="dg-azure-fabric-analytics-modelagem-1-flowchart-SRC-0" data-look="classic" transform="translate(126.78125, 136.05000000074506)"><rect class="basic label-container" style="" x="-118.78125" y="-27" width="237.5625" height="54"/><g class="label" style="" transform="translate(-88.78125, -12)"><rect/><foreignObject width="177.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Fontes: ERP, CRM, apps</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-1-flowchart-BRZ-1" data-look="classic" transform="translate(420.734375, 136.05000000074506)"><rect class="basic label-container" style="" x="-125.171875" y="-27" width="250.34375" height="54"/><g class="label" style="" transform="translate(-95.171875, -12)"><rect/><foreignObject width="190.34375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Bronze: raw no Lakehouse</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-1-flowchart-SLV-3" data-look="classic" transform="translate(720.6171875, 136.05000000074506)"><rect class="basic label-container" style="" x="-124.7109375" y="-27" width="249.421875" height="54"/><g class="label" style="" transform="translate(-94.7109375, -12)"><rect/><foreignObject width="189.421875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Silver: limpo e conformado</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-1-flowchart-GLD-5" data-look="classic" transform="translate(1025.328125, 136.05000000074506)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Gold: star schema no Warehouse</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-1-flowchart-SM-7" data-look="classic" transform="translate(1335.328125, 47)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Semantic model - Direct Lake</p></span></div></foreignObject></g></g><g class="node default" id="dg-azure-fabric-analytics-modelagem-1-flowchart-PBI-9" data-look="classic" transform="translate(1650.7109375, 47)"><rect class="basic label-container" style="" x="-62.4609375" y="-27" width="124.921875" height="54"/><g class="label" style="" transform="translate(-32.4609375, -12)"><rect/><foreignObject width="64.921875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Power BI</p></span></div></foreignObject></g></g><g class="label edgeLabel" id="GLD---GLD---1" transform="translate(1335.328125, 136.05000000074506)"><rect width="0.1" height="0.1"/><g class="label" style="" transform="translate(0, 0)"><rect/><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;"><span class="nodeLabel"></span></div></foreignObject></g></g><g class="label edgeLabel" id="GLD---GLD---2" transform="translate(1650.7109375, 153.5750000011176)"><rect width="0.1" height="0.1"/><g class="label" style="" transform="translate(0, 0)"><rect/><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;"><span class="nodeLabel"></span></div></foreignObject></g></g></g></g></g><defs><filter id="dg-azure-fabric-analytics-modelagem-1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="dg-azure-fabric-analytics-modelagem-1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="dg-azure-fabric-analytics-modelagem-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"/><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"/></linearGradient></svg></figure>
+<p>Ouro é onde vivem <code>DimCustomer</code> e os fatos; a segurança (papéis + item-level + RLS) é aplicada da camada Gold/semantic model para fora.</p>
+<h2 id="matriz-de-hard-skills">Matriz de hard skills</h2>
+<p>Competências do Analytics Engineer no Fabric, por nível de maturidade.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th>Fundamentos</th>
+<th>Intermediário</th>
+<th>Avançado</th>
+<th>Especialista</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL / T-SQL</td>
+<td>SELECT, JOIN, agregação</td>
+<td>Views, procs, funções</td>
+<td>Window functions, SCD, performance</td>
+<td>Otimização de plano, particionamento</td>
+</tr>
+<tr class="even">
+<td>Modelagem dimensional</td>
+<td>Fato × dimensão</td>
+<td>Star schema, surrogate keys</td>
+<td>SCD 1/2/6, hash change detection</td>
+<td>Modelos conformados enterprise</td>
+</tr>
+<tr class="odd">
+<td>Fabric Warehouse/Lakehouse</td>
+<td>Criar e consultar</td>
+<td>Escolher entre eles, SQL endpoint</td>
+<td>ELT medallion, Delta</td>
+<td>Tuning e custo em escala</td>
+</tr>
+<tr class="even">
+<td>Data Factory / pipelines</td>
+<td>Copiar dados</td>
+<td>Dataflows, parametrização</td>
+<td>Orquestração incremental</td>
+<td>CI/CD de pipelines</td>
+</tr>
+<tr class="odd">
+<td>DAX</td>
+<td>Medidas simples</td>
+<td>CALCULATE, contexto de filtro</td>
+<td>Iteradores, calculation groups</td>
+<td>Otimização VertiPaq</td>
+</tr>
+<tr class="even">
+<td>Semantic models</td>
+<td>Import vs DirectQuery</td>
+<td>Relações, star schema</td>
+<td>Direct Lake, incremental refresh</td>
+<td>Composite, large models</td>
+</tr>
+<tr class="odd">
+<td>Segurança e governança</td>
+<td>Papéis de workspace</td>
+<td>Item-level, RLS</td>
+<td>CLS/OLS, sensitivity labels, OneLake roles</td>
+<td>Estratégia de governança do tenant</td>
+</tr>
+<tr class="even">
+<td>ALM / DevOps</td>
+<td>Salvar no workspace</td>
+<td>Git integration</td>
+<td>Deployment pipelines, .pbip</td>
+<td>Automação e impact analysis</td>
+</tr>
+<tr class="odd">
+<td>KQL</td>
+<td>—</td>
+<td>Consultas básicas</td>
+<td>Real-Time hub, Eventhouse</td>
+<td>Séries temporais em escala</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para o DP-600, o mínimo é <em>intermediário</em> na maioria das linhas e <em>avançado</em> em modelagem, segurança e semantic models.</p>
+<h2 id="casos-de-uso-e-projetos-de-portfólio">Casos de uso e projetos de portfólio</h2>
+<p>Três projetos que materializam os conhecimentos acima e servem de portfólio.</p>
+<h3 id="projeto-a--dw-de-clientes-com-scd2-e-hash">Projeto A — DW de clientes com SCD2 e hash</h3>
+<ul>
+<li><strong>Problema:</strong> marketing precisa analisar comportamento por segmento ao longo do tempo, com histórico preservado.</li>
+<li><strong>Arquitetura:</strong> medallion no Fabric; <code>DimCustomer</code> SCD2 no Warehouse; carga incremental por <code>RowHash</code>.</li>
+<li><strong>Tecnologias:</strong> Data Factory (ingestão), notebook/SQL para hash, Warehouse T-SQL, semantic model Direct Lake, Power BI.</li>
+<li><strong>Segurança:</strong> RLS por região; relatório compartilhado via app.</li>
+<li><strong>Critérios de sucesso:</strong> janela de carga &lt; X min; zero reprocessamento de linhas inalteradas; histórico auditável.</li>
+</ul>
+<h3 id="projeto-b--governança-multi-departamento-sob-menor-privilégio">Projeto B — Governança multi-departamento sob menor privilégio</h3>
+<ul>
+<li><strong>Problema:</strong> financeiro, RH e jurídico compartilham a plataforma mas não podem ver dados uns dos outros.</li>
+<li><strong>Arquitetura:</strong> workspaces por domínio; item-level sharing para acessos cruzados pontuais; sensitivity labels.</li>
+<li><strong>Tecnologias:</strong> Fabric roles, OneLake data access roles, RLS/CLS, Microsoft Purview/MIP.</li>
+<li><strong>Critérios de sucesso:</strong> cada grupo só enxerga o permitido; auditoria sem falsos acessos; onboarding de usuário em minutos.</li>
+</ul>
+<h3 id="projeto-c--camada-semântica-direct-lake-enterprise">Projeto C — Camada semântica Direct Lake enterprise</h3>
+<ul>
+<li><strong>Problema:</strong> relatórios lentos e modelos duplicados entre times.</li>
+<li><strong>Arquitetura:</strong> star schema Gold único; semantic model Direct Lake compartilhado e <em>Certified</em>.</li>
+<li><strong>Tecnologias:</strong> Warehouse, Direct Lake, DAX (calculation groups), deployment pipelines + git.</li>
+<li><strong>Critérios de sucesso:</strong> tempo de resposta do visual &lt; 3 s; um modelo reutilizado por N relatórios; CI/CD dev→prod.</li>
+</ul>
+<h3 id="script-mental-para-apresentar-um-projeto">Script mental para apresentar um projeto</h3>
+<ol type="1">
+<li>Contexto de negócio e dor (1 frase).</li>
+<li>Decisão técnica-chave e <em>por que</em> (ex.: hash em vez de comparação coluna a coluna).</li>
+<li>Arquitetura em um diagrama.</li>
+<li>Trade-offs e o que você mediria.</li>
+<li>Resultado quantificado.</li>
+</ol>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>PT</th>
+<th>Definição</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Slowly Changing Dimension (SCD)</td>
+<td>Dimensão de mudança lenta</td>
+<td>Estratégia para tratar mudanças em atributos de dimensão ao longo do tempo</td>
+<td>Carga de DW</td>
+</tr>
+<tr class="even">
+<td>Row hash</td>
+<td>Hash de linha</td>
+<td>Valor único derivado das colunas de uma linha para detectar alteração</td>
+<td>Change detection</td>
+</tr>
+<tr class="odd">
+<td>HASHBYTES</td>
+<td>—</td>
+<td>Função T-SQL que gera hash (ex.: SHA2_256)</td>
+<td>Warehouse</td>
+</tr>
+<tr class="even">
+<td>Surrogate key</td>
+<td>Chave substituta</td>
+<td>Chave artificial da dimensão, independente da chave de negócio</td>
+<td>Star schema</td>
+</tr>
+<tr class="odd">
+<td>Business key</td>
+<td>Chave de negócio</td>
+<td>Identificador natural vindo da origem</td>
+<td>Star schema</td>
+</tr>
+<tr class="even">
+<td>Star schema</td>
+<td>Esquema estrela</td>
+<td>Fato central + dimensões ao redor</td>
+<td>Modelagem</td>
+</tr>
+<tr class="odd">
+<td>Medallion</td>
+<td>Medalhão (bronze/prata/ouro)</td>
+<td>Camadas progressivas de refino de dados</td>
+<td>Arquitetura</td>
+</tr>
+<tr class="even">
+<td>OneLake</td>
+<td>—</td>
+<td>Data lake único do tenant Fabric</td>
+<td>Armazenamento</td>
+</tr>
+<tr class="odd">
+<td>Warehouse</td>
+<td>Armazém de dados</td>
+<td>DW relacional T-SQL no Fabric</td>
+<td>Fabric</td>
+</tr>
+<tr class="even">
+<td>Lakehouse</td>
+<td>—</td>
+<td>Lake + tabelas Delta com SQL endpoint</td>
+<td>Fabric</td>
+</tr>
+<tr class="odd">
+<td>Direct Lake</td>
+<td>—</td>
+<td>Modo do semantic model que lê Delta direto do OneLake</td>
+<td>Semantic model</td>
+</tr>
+<tr class="even">
+<td>Semantic model</td>
+<td>Modelo semântico</td>
+<td>Camada de medidas/relações para BI</td>
+<td>Power BI</td>
+</tr>
+<tr class="odd">
+<td>Workspace role</td>
+<td>Função de workspace</td>
+<td>Admin/Member/Contributor/Viewer</td>
+<td>Segurança</td>
+</tr>
+<tr class="even">
+<td>Item-level sharing</td>
+<td>Compartilhamento por item</td>
+<td>Acesso a um ativo sem papel no workspace</td>
+<td>Segurança</td>
+</tr>
+<tr class="odd">
+<td>RLS / CLS / OLS</td>
+<td>Segurança de linha/coluna/objeto</td>
+<td>Restringe linhas, colunas ou objetos por usuário</td>
+<td>Granularidade</td>
+</tr>
+<tr class="even">
+<td>Least privilege</td>
+<td>Menor privilégio</td>
+<td>Conceder o mínimo de acesso que cumpre o requisito</td>
+<td>Governança</td>
+</tr>
+<tr class="odd">
+<td>Sensitivity label</td>
+<td>Rótulo de confidencialidade</td>
+<td>Classificação + proteção (MIP) que acompanha o dado</td>
+<td>Governança</td>
+</tr>
+<tr class="even">
+<td>Endorsement</td>
+<td>Endosso (Promoted/Certified)</td>
+<td>Selo de confiança em um ativo</td>
+<td>Governança</td>
+</tr>
+<tr class="odd">
+<td>Deployment pipeline</td>
+<td>Pipeline de implantação</td>
+<td>Promove conteúdo entre dev/test/prod</td>
+<td>ALM</td>
+</tr>
+<tr class="even">
+<td>Incremental refresh</td>
+<td>Atualização incremental</td>
+<td>Recarrega só a partição que mudou</td>
+<td>Semantic model</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-limitações-e-riscos">Boas práticas, limitações e riscos</h2>
+<h3 id="boas-práticas">Boas práticas</h3>
+<ul>
+<li><strong>Hash SCD:</strong> ordem fixa de colunas, normalização de NULL e tipos, separador seguro, coluna de hash indexada; hashear só os atributos que você monitora.</li>
+<li><strong>Carga idempotente:</strong> reprocessar o mesmo lote não deve duplicar nem corromper versões.</li>
+<li><strong>Segurança:</strong> começar pelo menor papel; usar item-level quando o workspace mistura sensibilidades; preferir grupos do Entra ID a usuários individuais.</li>
+<li><strong>Semantic model:</strong> star schema limpo, Direct Lake quando couber, medidas certificadas e reutilizadas.</li>
+<li><strong>ALM:</strong> git + deployment pipelines; nunca editar direto em produção.</li>
+</ul>
+<h3 id="limitações">Limitações</h3>
+<ul>
+<li>Hash diz <em>que</em> mudou, não <em>qual</em> coluna; colisão é rara mas possível.</li>
+<li>Fabric Warehouse tem subconjunto de T-SQL (restrições em <code>MERGE</code>, identidade, alguns tipos).</li>
+<li>Direct Lake tem condições de <em>fallback</em> para DirectQuery que afetam performance.</li>
+<li>Papéis de workspace são fixos (sem papéis custom).</li>
+</ul>
+<h3 id="riscos">Riscos</h3>
+<ul>
+<li><strong>Vazamento por papel largo demais:</strong> dar Member/Admin onde Viewer bastaria expõe conteúdo sensível — o erro que a testa.</li>
+<li><strong>Drift de hash:</strong> mudar a lista/ordem de colunas sem recalcular a base gera falsos positivos de mudança.</li>
+<li><strong>Custo:</strong> capacidade Fabric é compartilhada; cargas mal particionadas consomem CU e afetam outros itens.</li>
+</ul>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Foco</th>
+<th>Entregável prático</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Fundamentos</td>
+<td>OneLake, Lakehouse vs Warehouse, T-SQL, star schema</td>
+<td>Criar um warehouse e um star schema simples</td>
+</tr>
+<tr class="even">
+<td>2. Preparar dados</td>
+<td>Pipelines, dataflows, transform, SCD, hash change detection</td>
+<td>Carga incremental de <code>DimCustomer</code> com <code>RowHash</code></td>
+</tr>
+<tr class="odd">
+<td>3. Semantic models</td>
+<td>Star schema no modelo, DAX, Direct Lake, incremental refresh</td>
+<td>Modelo Direct Lake + relatório Power BI</td>
+</tr>
+<tr class="even">
+<td>4. Governança e manutenção</td>
+<td>Papéis, item-level, RLS/CLS/OLS, labels, git, deployment pipelines</td>
+<td>Workspace multi-departamento sob menor privilégio</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate/">Certificação Fabric Analytics Engineer Associate</a> — perfil do cargo.</li>
+<li><a href="https://learn.microsoft.com/fabric/data-warehouse/data-warehousing">What is a Warehouse in Microsoft Fabric</a></li>
+<li><a href="https://learn.microsoft.com/fabric/data-engineering/lakehouse-overview">What is a Lakehouse</a></li>
+<li><a href="https://learn.microsoft.com/fabric/fundamentals/roles-workspaces">Funções de workspace no Fabric</a></li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="aws-ai-business-strategist.html"><small>← Anterior</small><strong>Certified AI Business Strategist</strong></a><a class="next" href="azure-fabric-analytics-guia-completo.html"><small>Próximo →</small><strong>Fabric Analytics Engineer — Guia completo</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

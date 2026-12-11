@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arquitetura de soluções de ML, Vertex AI, pipelines, MLOps, monitoramento e IA responsável.">
+  <title>Professional Machine Learning Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-machine-learning-engineer.png" alt="Selo Professional Machine Learning Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Machine Learning Engineer</p>
+        <h1>Professional Machine Learning Engineer</h1>
+        <p class="art-desc">Arquitetura de soluções de ML, Vertex AI, pipelines, MLOps, monitoramento e IA responsável.</p>
+        <div class="art-meta"><span>21 min de leitura</span><span>8 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/0ea15b70-3b4a-4354-94a0-5d41d1b9c2e2/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#deep-technical-knowledge">Deep Technical Knowledge</a></li><li class="l3"><a href="#soluções-low-code-e-apis-pré-treinadas">Soluções low-code e APIs pré-treinadas</a></li><li class="l3"><a href="#ambientes-de-desenvolvimento-colaboração-e-experimentação">Ambientes de desenvolvimento, colaboração e experimentação</a></li><li class="l3"><a href="#dados-e-features-offline-online-streaming">Dados e features: offline, online, streaming</a></li><li class="l3"><a href="#modelagem-interpretabilidade-e-ia-responsável">Modelagem, interpretabilidade e IA responsável</a></li><li class="l3"><a href="#treino-em-escala-e-hardware">Treino em escala e hardware</a></li><li class="l3"><a href="#ia-generativa-em-google-cloud">IA generativa em Google Cloud</a></li><li class="l3"><a href="#serving-deploy-e-escala">Serving, deploy e escala</a></li><li class="l3"><a href="#pipelines-e-mlops">Pipelines e MLOps</a></li><li class="l3"><a href="#monitoramento-e-troubleshooting">Monitoramento e troubleshooting</a></li><li class="l3"><a href="#segurança-e-rede">Segurança e rede</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a></li><li class="l3"><a href="#projeto-1--previsão-de-demanda-logística-com-bigquery-ml">Projeto 1 — Previsão de demanda logística com BigQuery ML</a></li><li class="l3"><a href="#projeto-2--fraude-em-tempo-real-com-features-de-streaming">Projeto 2 — Fraude em tempo real com features de streaming</a></li><li class="l3"><a href="#projeto-3--mlops-ponta-a-ponta-com-retreino-automático">Projeto 3 — MLOps ponta a ponta com retreino automático</a></li><li class="l3"><a href="#projeto-4--rag-corporativo-em-escala">Projeto 4 — RAG corporativo em escala</a></li><li class="l3"><a href="#projeto-5--moderação-de-imagens-com-bloqueio">Projeto 5 — Moderação de imagens com bloqueio</a></li><li class="l3"><a href="#projeto-6--laboratório-de-treino-distribuído">Projeto 6 — Laboratório de treino distribuído</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#deep-technical-knowledge">Deep Technical Knowledge</a><ul><li><a href="#soluções-low-code-e-apis-pré-treinadas">Soluções low-code e APIs pré-treinadas</a></li><li><a href="#ambientes-de-desenvolvimento-colaboração-e-experimentação">Ambientes de desenvolvimento, colaboração e experimentação</a></li><li><a href="#dados-e-features-offline-online-streaming">Dados e features: offline, online, streaming</a></li><li><a href="#modelagem-interpretabilidade-e-ia-responsável">Modelagem, interpretabilidade e IA responsável</a></li><li><a href="#treino-em-escala-e-hardware">Treino em escala e hardware</a></li><li><a href="#ia-generativa-em-google-cloud">IA generativa em Google Cloud</a></li><li class="mais">+4 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a><ul><li><a href="#projeto-1--previsão-de-demanda-logística-com-bigquery-ml">Projeto 1 — Previsão de demanda logística com BigQuery ML</a></li><li><a href="#projeto-2--fraude-em-tempo-real-com-features-de-streaming">Projeto 2 — Fraude em tempo real com features de streaming</a></li><li><a href="#projeto-3--mlops-ponta-a-ponta-com-retreino-automático">Projeto 3 — MLOps ponta a ponta com retreino automático</a></li><li><a href="#projeto-4--rag-corporativo-em-escala">Projeto 4 — RAG corporativo em escala</a></li><li><a href="#projeto-5--moderação-de-imagens-com-bloqueio">Projeto 5 — Moderação de imagens com bloqueio</a></li><li><a href="#projeto-6--laboratório-de-treino-distribuído">Projeto 6 — Laboratório de treino distribuído</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="deep-technical-knowledge">Deep Technical Knowledge</h2>
+<p>Cada tópico segue a ordem: definição, por que existe, fundamentos, arquitetura/componentes, uso e exemplos, boas práticas, limitações e riscos, integrações e alternativas.</p>
+<h3 id="soluções-low-code-e-apis-pré-treinadas">Soluções low-code e APIs pré-treinadas</h3>
+<p><strong>Definição.</strong> Serviços que resolvem tarefas de ML sem treinar um modelo do zero: APIs prontas (Vision, Natural Language, Document AI), AutoML (treina com seus dados rotulados) e BigQuery ML (treino e inferência por SQL).</p>
+<p><strong>Por que existem.</strong> O custo de treinar, validar e operar um modelo customizado é alto. Se existe uma API que resolve o problema, ou se os dados já estão no BigQuery, a rota de menor esforço vence.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Situação</th>
+<th>Escolha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tarefa genérica (OCR, detecção de conteúdo explícito, entidades)</td>
+<td>API pré-treinada</td>
+</tr>
+<tr class="even">
+<td>Documento de tipo conhecido (fatura, recibo, formulário)</td>
+<td>Document AI com processador especializado</td>
+</tr>
+<tr class="odd">
+<td>Dados rotulados próprios, sem time de ML, prazo curto</td>
+<td>AutoML</td>
+</tr>
+<tr class="even">
+<td>Dados já no BigQuery, equipe forte em SQL</td>
+<td>BigQuery ML</td>
+</tr>
+<tr class="odd">
+<td>Requisito muito específico, arquitetura própria</td>
+<td>Treino customizado</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>CREATE MODEL... OPTIONS(model_type=...)</code> treina dentro do BigQuery.</li>
+<li><code>ARIMA_PLUS</code> é o tipo para previsão de séries temporais. Para várias séries em uma tabela, usa-se <code>time_series_id_col</code> (por exemplo, <code>warehouse_id</code>), <code>time_series_timestamp_col</code> e <code>time_series_data_col</code>. Detecta sazonalidade, feriados e anomalias automaticamente. A previsão sai com <code>ML.FORECAST</code>.</li>
+<li>Fine-tuning de modelos Gemini a partir do BigQuery por SQL é a opção de menor código quando a equipe tem pouca programação.</li>
+<li>Para EDA em terabytes, SQL com funções de janela (<code>OVER()</code>), <code>CAST</code>, <code>EXTRACT</code> e <code>CREATE TABLE AS SELECT</code> calcula médias móveis sem mover dados.</li>
+</ul>
+<p><strong>Exemplo (BigQuery ML, previsão por depósito)</strong></p>
+<pre class="sql"><code>CREATE OR REPLACE MODEL `proj.logistica.forecast_envios`
+OPTIONS (
+  model_type = &#39;ARIMA_PLUS&#39;,
+  time_series_timestamp_col = &#39;shipment_date&#39;,
+  time_series_data_col      = &#39;total_packages&#39;,
+  time_series_id_col        = &#39;warehouse_id&#39;,
+  holiday_region            = &#39;BR&#39;
+) AS
+SELECT warehouse_id, shipment_date, total_packages
+FROM `proj.logistica.daily_shipments`;
+
+SELECT *
+FROM ML.FORECAST(MODEL `proj.logistica.forecast_envios`,
+                 STRUCT(30 AS horizon, 0.9 AS confidence_level));</code></pre>
+<p><strong>Document AI.</strong> Oferece processadores prontos (Invoice, Expense/Receipt, Form, Layout, OCR). Retorna campos estruturados e confiança por campo. Use human-in-the-loop para casos de baixa confiança.</p>
+<p><strong>Boas práticas:</strong> medir uma linha de base com a opção mais simples antes de customizar; registrar a avaliação (precision/recall) antes de substituir; tratar PII antes de gravar e antes de enviar a um modelo.</p>
+<p><strong>Limitações:</strong> AutoML e APIs oferecem menos controle de arquitetura; BigQuery ML suporta um conjunto finito de modelos; custo de consulta e de treino é relevante por uso.</p>
+<p><strong>Alternativas:</strong> treino customizado mostra o caso em que é preciso treinar um classificador <em>e integrá-lo ao fluxo de upload para bloquear</em>; só reportar não atende o requisito).</p>
+<h3 id="ambientes-de-desenvolvimento-colaboração-e-experimentação">Ambientes de desenvolvimento, colaboração e experimentação</h3>
+<p><strong>Workbench (instâncias de notebook).</strong> VM gerenciada com JupyterLab. Para equipes com requisitos de pacotes e hardware diferentes por pessoa e custo mínimo: imagem de contêiner <strong>customizada derivada de um Deep Learning Container</strong>, cada instância com o tipo de máquina desejado, e <strong>idle shutdown</strong> ligado para desligar quando ociosa.</p>
+<p><strong>Colab Enterprise.</strong> Notebooks gerenciados, colaborativos e integrados ao Model Garden. É a escolha quando o texto pede "serviços gerenciados pelo Google, compartilhamento e acesso a LLMs do Model Garden". O <strong>SDK do Model Garden</strong> acessa tanto modelos da Google quanto open-weight no mesmo notebook, o que é o caminho mais rápido para comparar modelos de forma segura.</p>
+<p><strong>Experiments e TensorBoard.</strong> Experiments registra parâmetros, métricas e execuções para comparar iterações. TensorBoard dá visualização de curvas, histogramas e do grafo do modelo. Em conjunto cobrem "rastrear iterações + visualização forte + arquitetura". ⚠️ Havia dúvida de leitura entre as opções c e d; a diferença é que a opção d usa BigQuery e Data Studio para visualização, que não mostram a arquitetura.</p>
+<p><strong>Controle de versão.</strong> ⚠️ Notebooks em Git com branch por experimento e pull requests dão reprodutibilidade do código, colaboração e rastreio por autor. Experiments complementa registrando métricas, mas não versiona código. Na prática, usa-se os dois.</p>
+<p><strong>Kubeflow no GKE.</strong> Quando o requisito é controle total da infraestrutura de computação, padrões open source e pipelines complexos baseados em contêineres de várias equipes e frameworks, Kubeflow Pipelines (KFP) em GKE é a resposta. O custo é operar o cluster.</p>
+<p><strong>Boas práticas:</strong> padronizar imagens base; usar <code>requirements</code> pinados; nunca guardar credenciais no notebook; tags e labels em cada experimento; mover código maduro de notebook para pacote e pipeline.</p>
+<h3 id="dados-e-features-offline-online-streaming">Dados e features: offline, online, streaming</h3>
+<p><strong>Problema central.</strong> Features precisam ser <strong>iguais no treino e na inferência</strong> (senão há <em>training-serving skew</em>) e <strong>corretas no tempo</strong> (sem usar informação do futuro, o <em>data leakage</em>).</p>
+<p><strong>Feature Store.</strong></p>
+<ul>
+<li><em>Offline store</em> (BigQuery): histórico para treino. O <strong>point-in-time lookup</strong> recebe <code>entity_id + timestamp</code> e devolve o valor da feature como era naquele instante. É a resposta, e evita recalcular tudo com SQL ou Dataflow.</li>
+<li><em>Online store</em>: baixa latência para serving. A API <code>FetchFeatureValues</code> devolve features por entidade em milissegundos. Sincroniza a partir do BigQuery e escala sem operar Redis próprio.</li>
+</ul>
+<p><strong>Streaming.</strong> Para agregados sobre janelas de tempo ("média do último mês", "transações na última hora") com milhões de eventos: Pub/Sub → Dataflow streaming com <em>windowing</em> → Feature Store. Lote (BigQuery ou Cloud Storage) não atende a latência de detecção de fraude.</p>
+<p><strong>Validação de dados.</strong> Gere estatísticas do novo lote, compare com as anteriores (schema, nulos, distribuição) e use um passo condicional para só treinar se estiver íntegro.</p>
+<p><strong>Skew na prática.</strong> A causa é lógica de transformação diferente entre treino e serving. A correção é compartilhar o <em>mesmo grafo de pré-processamento</em> (por exemplo, componente KFP ou <code>tf.Transform</code>) nos dois lados. Recalcular estatísticas a cada requisição piora latência e diverge do treino.</p>
+<p><strong>Boas práticas:</strong> versionar definições de features; um único código de transformação; testes de contrato de schema; monitorar nulos e distribuição.</p>
+<p><strong>Limitações:</strong> online store tem custo contínuo; atualização de features em streaming exige idempotência e tratamento de eventos atrasados.</p>
+<p><strong>Alternativas:</strong> Redis/Memorystore, Bigtable, Feast (open source).</p>
+<h3 id="modelagem-interpretabilidade-e-ia-responsável">Modelagem, interpretabilidade e IA responsável</h3>
+<p><strong>Interpretabilidade.</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Modelo</th>
+<th>Interpretabilidade</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regressão logística</td>
+<td>Alta (coeficientes)</td>
+<td>Classificação binária, como churn</td>
+</tr>
+<tr class="even">
+<td>Árvores com boosting</td>
+<td>Média, com SHAP</td>
+<td>Boa acurácia + atribuição de features</td>
+</tr>
+<tr class="odd">
+<td>DNN/RNN/LSTM/CNN</td>
+<td>Baixa</td>
+<td>Exigem SHAP, LIME, gradientes integrados</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Atribuição de features no Agent Platform (Vertex AI):</strong> Shapley amostrado, integrated gradients e XRAI. Escolher o método conforme o tipo de modelo e dado.</p>
+<p><strong>IA responsável.</strong> Viés contra grupos demográficos geralmente vem de <strong>sub-representação nos dados</strong>. A ação alinhada às práticas do Google é auditar o dataset, aumentar a representação e retreinar. Medir o viés (model evaluation) e pós-processar saída são complementos, mas não resolvem a causa.</p>
+<p><strong>Boas práticas:</strong> avaliar métricas por subgrupo; documentação do dataset e do modelo (Data Cards, Model Cards); revisão humana em decisões sensíveis.</p>
+<p><strong>Riscos:</strong> corrigir só a saída mascara o problema e pode introduzir outros vieses.</p>
+<h3 id="treino-em-escala-e-hardware">Treino em escala e hardware</h3>
+<p><strong>Escolha de hardware.</strong> SDXL + ControlNet é pesado em memória. Uma <strong>A100 80 GB</strong> acomoda o modelo e o treino sem dividir. Use <code>bfloat16</code>: acelera e reduz memória, com faixa dinâmica igual à de <code>float32</code> (mais estável que <code>float16</code>). T4 com 16 GB é lenta e limitada em memória.</p>
+<p><strong>Paralelismo.</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Estratégia</th>
+<th>Quando usar</th>
+<th>O que replica / divide</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Data parallelism</strong> (DDP)</td>
+<td>Modelo cabe em um dispositivo</td>
+<td>Replica o modelo, divide os dados</td>
+</tr>
+<tr class="even">
+<td><strong>Model parallelism</strong> (tensor/pipeline/sharding)</td>
+<td>Modelo <strong>não cabe</strong> em um dispositivo</td>
+<td>Divide o modelo/estado entre dispositivos</td>
+</tr>
+<tr class="odd">
+<td>Gradient accumulation</td>
+<td>Batch grande com pouca memória</td>
+<td>Não resolve falta de memória para os pesos</td>
+</tr>
+</tbody>
+</table></div>
+<p>-: modelo de 25 M parâmetros cabe em um chip TPU v5e (16 GB) → dados. Modelo de 70 B em FP16 ocupa ~140 GB só de pesos → modelo dividido. -: DDP replica o modelo; um LLM de 100 B mais estados do otimizador estoura a VRAM de uma GPU. Solução: job <strong>multi-nó com model parallelism</strong> (por exemplo, FSDP/sharding). Reduction Server só acelera o all-reduce.</p>
+<p><strong>Treino de LLM do zero.</strong> Para 1 trilhão de tokens e vazão máxima: <strong>reserva de GPUs B200</strong> (capacidade garantida), <strong>Managed Lustre</strong> (sistema de arquivos paralelo de alto desempenho) e <strong>cluster Slurm</strong> criado com Cluster Toolkit sobre máquinas <code>a4-highgpu-8g</code>. NFS/Filestore e Cloud Storage limitam a vazão de leitura; VMs preemptivas interrompem o treino.</p>
+<p><strong>Boas práticas:</strong> checkpoints frequentes; perfilar antes de escalar; escolher precisão numérica conscientemente; testar com subconjunto.</p>
+<p><strong>Limitações e custos:</strong> GPUs de ponta são escassas e caras; paralelismo adiciona complexidade e comunicação.</p>
+<h3 id="ia-generativa-em-google-cloud">IA generativa em Google Cloud</h3>
+<p><strong>Model Garden.</strong> Catálogo de modelos (Gemini, open-weight como Gemma, de parceiros). Permite deploy com um clique ou customizado.</p>
+<p><strong>Escolha entre modelos.</strong> Gemini Pro: maior capacidade; Flash: mais rápido e barato. Quando o Pro já dá boas respostas, mas custo e latência estão altos, o caminho é <strong>destilar para o Flash</strong>: ajuste fino com respostas de alta qualidade geradas pelo Pro, e rotear tudo para ele. Na, ⚠️ a resposta deduzida foi migrar para Flash e refinar prompts com Experiments; a alternativa plausível (cache de respostas comuns) reduz custo só para perguntas repetidas.</p>
+<p><strong>Fine-tuning por SQL.</strong> Dados no BigQuery + <code>CREATE MODEL</code> com modelo remoto Gemini: opção de menor código para equipe sem muita programação.</p>
+<p><strong>RAG em escala.</strong> Funcionou com poucos documentos e degradou ao escalar: o gargalo é a recuperação. <strong>Vector Search</strong> (busca aproximada de vizinhos mais próximos, antigo Matching Engine) é gerenciado para milhões/bilhões de vetores. Dividir o RAG em vários, mudar o chunk ou desligar cache não escalam a busca.</p>
+<p><strong>Avaliação.</strong></p>
+<ul>
+<li><strong>AutoSxS</strong> (<em>automatic side-by-side</em>): um modelo avaliador (LLM como juiz) compara as respostas de dois modelos e escolhe a melhor por critérios. Faz parte de pipelines.: decidir se o novo modelo é melhor que o de produção.</li>
+<li>Métricas como BLEU/ROUGE medem sobreposição de texto; perplexidade mede o ajuste do modelo à linguagem. Úteis, mas não substituem juiz LLM para qualidade percebida.</li>
+<li>⚠️: para avaliar versões de LLM destilados em lote e rastrear artefatos, um <strong>componente customizado de Pipelines</strong> que lê as saídas, calcula métricas e grava no BigQuery integra-se ao pipeline e ao ML Metadata.</li>
+</ul>
+<p><strong>Segurança de GenAI.</strong> O <strong>serviço de avaliação de modelos</strong> com testes adversariais mede a vulnerabilidade a jailbreak e a taxa de recusa. <strong>Model Armor</strong> protege em tempo de execução (filtragem de prompts e respostas), e <strong>Sensitive Data Protection</strong> inspeciona dados sensíveis; são camadas diferentes.</p>
+<p><strong>Hospedar modelo aberto.</strong> Para controle total e menor tempo de inferência: GKE com <strong>contêiner de inferência próprio</strong> e manifesto YAML. Os caminhos "um clique" e endpoint gerenciado abstraem a infraestrutura.</p>
+<p><strong>Boas práticas:</strong> medir com um conjunto de avaliação fixo; versionar prompts; limitar tokens; monitorar custo por requisição; guardrails na entrada e na saída.</p>
+<p><strong>Riscos:</strong> alucinação, vazamento de dados sensíveis, injeção de prompt, dependência de um único modelo.</p>
+<h3 id="serving-deploy-e-escala">Serving, deploy e escala</h3>
+<p><strong>Online vs batch.</strong> Se o consumo é semanal/diário e não há exigência de baixa latência, <strong>predição em lote</strong> é mais barata e simples. Endpoint online mantém réplicas ligadas.</p>
+<p><strong>Model Registry e aliases.</strong> O registry versiona modelos. Um <strong>alias</strong> (por exemplo, <code>production</code>) aponta para uma versão. Jobs em lote que referenciam o alias passam à nova versão ao <strong>mover o alias</strong>, sem mudar código nem definição do job.</p>
+<p><strong>Divisão de tráfego.</strong> Vários modelos no mesmo endpoint com porcentagens de tráfego:</p>
+<ul>
+<li>A/B: comparar versões e monitorar com ferramentas nativas.</li>
+<li>Canary: 90/10 e aumento gradual até 100%. Limita o impacto e permite rollback rápido.</li>
+</ul>
+<p><strong>Autoscaling.</strong></p>
+<ul>
+<li>Pico súbito (1.000 → 50.000 QPS): o autoscaler reage devagar. Eleve <code>min_replica_count</code> a um piso que cubra parte relevante do pico e defina <code>max_replica_count</code>.</li>
+<li>Modelo em GPU: se a CPU fica baixa e a GPU passa de 90%, o autoscaling por CPU nunca dispara. Escale pela métrica <strong>GPU duty cycle</strong>.</li>
+</ul>
+<p><strong>Custom Prediction Routines.</strong> O Agent Platform gera um contêiner a partir de uma classe <code>Predictor</code> com <code>preprocess</code>, <code>predict</code> e <code>postprocess</code>. Benefícios: tokenização ou decodificação de imagem no servidor, empacotada e versionada junto aos artefatos do modelo, sem escrever API própria (FastAPI) e sem hop extra de rede (Cloud Run como proxy).</p>
+<p><strong>Boas práticas:</strong> healthchecks; limites de timeout; logs de requisição amostrados; separar tráfego de teste; testes de carga antes do lançamento.</p>
+<p><strong>Limitações:</strong> réplicas ociosas custam; GPUs demoram a provisionar.</p>
+<h3 id="pipelines-e-mlops">Pipelines e MLOps</h3>
+<p><strong>Agent Platform Pipelines (Vertex AI Pipelines).</strong> Executa pipelines <strong>KFP</strong> (ou TFX) de forma gerenciada: cada passo é um contêiner, com artefatos e metadados registrados (ML Metadata).</p>
+<p><strong>Padrões que apareceram:</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Necessidade</th>
+<th>Padrão</th>
+<th>Q</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Retreino periódico + predição diária</td>
+<td>Dois pipelines com agendas distintas</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Processar arquivos acumulados uma vez ao dia</td>
+<td>Cloud Scheduler dispara o pipeline diário</td>
+<td>29</td>
+</tr>
+<tr class="odd">
+<td>Processar ao chegar dado (quase tempo real)</td>
+<td>Evento no bucket → Cloud Run function → Pipelines</td>
+<td>39</td>
+</tr>
+<tr class="even">
+<td>Retreinar só se schema OK e métrica melhorar</td>
+<td>Pipeline com validação + deploy condicional</td>
+<td>3, 40</td>
+</tr>
+<tr class="odd">
+<td>Retreinar por desvio</td>
+<td>Model Monitoring → alerta → Pub/Sub → Cloud Run → pipeline</td>
+<td>41</td>
+</tr>
+<tr class="even">
+<td>Atualizar lógica de componente</td>
+<td>Rebuild da imagem → Artifact Registry; recompilar KFP em JSON; publicar o JSON no local usado pelo gatilho</td>
+<td>46</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CI/CD de ML.</strong> O Model Registry guarda modelos, não código. O que muda quando o componente muda é a <strong>imagem do contêiner</strong> e a <strong>definição compilada do pipeline</strong>. Cloud Build faz o build e o push; o JSON compilado vai ao bucket que o gatilho (Cloud Run function disparada pelo Scheduler) lê.</p>
+<h3 id="monitoramento-e-troubleshooting">Monitoramento e troubleshooting</h3>
+<p><strong>Conceitos-chave</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo</th>
+<th>O que compara</th>
+<th>Sinal típico</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Training-serving skew</strong></td>
+<td>Distribuição de treino × produção</td>
+<td>Queda logo após o deploy ou AUC em produção &lt; validação</td>
+<td>Corrigir pipeline de features, alinhar transformações</td>
+</tr>
+<tr class="even">
+<td><strong>Prediction/feature drift</strong></td>
+<td>Produção hoje × produção antes</td>
+<td>Degradação gradual</td>
+<td>Retreinar com dados recentes</td>
+</tr>
+<tr class="odd">
+<td><strong>Concept drift</strong></td>
+<td>Relação entre feature e rótulo mudou</td>
+<td>Métricas de negócio caem</td>
+<td>Retreinar, revisar o problema</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>.</strong> A suspeita era mudança em relação à distribuição do treino → <strong>skew</strong> com o dataset de treino como baseline (não comparar com a hora anterior, que é drift).</p>
+<p><strong>.</strong> AUC em produção menor que no treino: investigue o <strong>skew</strong> das features, antes de CPU, memória ou latência.</p>
+<p><strong>.</strong> Volume enorme de requisições: configure <code>sample_rate</code> (fração do tráfego) e <code>monitoring_frequency</code> (por exemplo, 1 hora). Monitoramento completo é caro; checagem diária ou só em pico não atende quase tempo real.</p>
+<p><strong>.</strong> Monitorar → alertar → disparar. Use AUC apenas quando houver rótulos reais; desvio de features pode ser medido sem rótulo.</p>
+<p><strong>Boas práticas:</strong> definir limiares por feature; painéis e alertas; registrar versão do modelo em cada predição; coletar rótulos de volta para medir performance real.</p>
+<h3 id="segurança-e-rede">Segurança e rede</h3>
+<ul>
+<li><strong>: VPC Service Controls</strong> cria perímetro que reduz risco de exfiltração. Um componente de pipeline que roda <code>pip install</code> do PyPI público falha porque o acesso externo é bloqueado. A solução compatível com a segurança: <strong>imagem de contêiner própria com dependências pré-instaladas</strong>, publicada no <strong>Artifact Registry</strong>. Aumentar timeout não ajuda; instalar de requirements ainda precisa de acesso à internet.</li>
+<li><strong>:</strong> desidentificar PII antes de armazenar ou analisar.</li>
+<li><strong>Boas práticas gerais:</strong> menor privilégio em IAM e contas de serviço; chaves CMEK quando exigido; logs de auditoria; segregar ambientes; varredura de vulnerabilidade em imagens.</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências profissionais (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Python e SQL; estatística e métricas (precision, recall, AUC, RMSE); fundamentos de ML supervisionado/não supervisionado; Linux e Git; Docker; BigQuery básico; IAM básico; noções de redes (VPC)</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>BigQuery ML; AutoML e APIs pré-treinadas; Workbench/Colab; Pipelines/KFP; Feature Store; deploy em endpoints e batch; Model Registry; Cloud Run, Pub/Sub, Dataflow; TensorBoard/Experiments; interpretabilidade (SHAP, LIME)</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>CI/CD de ML (Cloud Build, Artifact Registry); autoscaling por métrica; canary e A/B; Custom Prediction Routines; Model Monitoring (skew/drift); Vector Search e RAG; fine-tuning de LLM; avaliação de GenAI (AutoSxS); VPC Service Controls; GKE</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Treino distribuído (DDP, FSDP, model/pipeline parallelism, TPUs e GPUs); clusters Slurm/HPC e Lustre; otimização de custo e latência de inferência; governança e IA responsável; arquitetura multi-equipe e multi-ambiente; SRE para ML</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por atividade</strong></p>
+<ul>
+<li><strong>Projetar:</strong> escolher o nível de abstração (API → AutoML → BQML → custom), batch vs online, e arquitetura de dados/feature.</li>
+<li><strong>Implementar:</strong> pipelines reprodutíveis, componentes testados, imagens versionadas.</li>
+<li><strong>Administrar:</strong> IAM, quotas de GPU, custos, VPC-SC, Registry e promoção de modelos.</li>
+<li><strong>Otimizar:</strong> hardware, precisão numérica, autoscaling, Flash vs Pro, amostragem de monitoramento.</li>
+<li><strong>Solucionar problemas:</strong> distinguir skew, drift e infraestrutura; ler métricas de GPU; reproduzir erro de rede em perímetro.</li>
+</ul>
+<h2 id="aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</h2>
+<h3 id="projeto-1--previsão-de-demanda-logística-com-bigquery-ml">Projeto 1 — Previsão de demanda logística com BigQuery ML</h3>
+<ul>
+<li><strong>Problema:</strong> prever pacotes por depósito por dia sem engenharia manual.</li>
+<li><strong>Arquitetura:</strong> Cloud Storage → BigQuery → <code>ARIMA_PLUS</code> → <code>ML.FORECAST</code> → tabela de previsões → Looker Studio. Agendamento por Scheduled Queries.</li>
+<li><strong>Implementação:</strong> modelo por <code>warehouse_id</code>; avaliação com <code>ML.EVALUATE</code> e <code>ML.ARIMA_EVALUATE</code>; detecção de anomalias.</li>
+<li><strong>Segurança:</strong> IAM por dataset; colunas sensíveis mascaradas.</li>
+<li><strong>Monitoramento:</strong> erro (MAPE) por depósito comparado ao realizado.</li>
+<li><strong>Custos:</strong> cobrança por bytes processados; particionar por data.</li>
+<li><strong>Escalabilidade:</strong> milhares de séries em um único modelo.</li>
+<li><strong>Critério de sucesso:</strong> MAPE abaixo da linha de base anterior.</li>
+</ul>
+<p><em>Roteiro mental (script):</em> carregar dados → criar modelo → prever → comparar com o real semanalmente → retreinar mensalmente por query agendada.</p>
+<h3 id="projeto-2--fraude-em-tempo-real-com-features-de-streaming">Projeto 2 — Fraude em tempo real com features de streaming</h3>
+<ul>
+<li><strong>Problema:</strong> detectar fraude em cartão com latência baixa e features como "valor médio nos últimos 30 dias".</li>
+<li><strong>Arquitetura:</strong> Pub/Sub → Dataflow (janelas) → Feature Store online; treino com batch serving point-in-time a partir do BigQuery; endpoint com autoscaling.</li>
+<li><strong>Implementação:</strong> pipeline KFP de treino; avaliação; deploy condicional.</li>
+<li><strong>Segurança:</strong> DLP para PII; VPC-SC; CMEK.</li>
+<li><strong>Monitoramento:</strong> skew e drift com amostragem; alerta Pub/Sub.</li>
+<li><strong>Custos:</strong> online store dimensionado ao volume; réplicas mínimas para picos.</li>
+<li><strong>Escalabilidade:</strong> <code>min/max_replica_count</code> + métrica adequada.</li>
+<li><strong>Critério:</strong> latência p99 &lt; 100 ms; queda de falsos negativos.</li>
+</ul>
+<h3 id="projeto-3--mlops-ponta-a-ponta-com-retreino-automático">Projeto 3 — MLOps ponta a ponta com retreino automático</h3>
+<ul>
+<li><strong>Problema:</strong> modelo de churn precisa ser retreinado quando as features desviam.</li>
+<li><strong>Arquitetura:</strong> Model Monitoring → alerta → Pub/Sub → Cloud Run → Agent Platform Pipelines (validação de schema, treino, avaliação, deploy condicional por alias no Registry).</li>
+<li><strong>CI/CD:</strong> Cloud Build gera imagens → Artifact Registry; KFP compilado em JSON → bucket do gatilho.</li>
+<li><strong>Critério:</strong> retreino sem intervenção, sem regressão (gate de métrica).</li>
+</ul>
+<p><em>Esqueleto do pipeline (ilustrativo):</em></p>
+<pre class="python"><code>from kfp import dsl, compiler
+
+@dsl.component(base_image=&quot;us-docker.pkg.dev/PROJ/repo/ml-base:1.0&quot;)
+def validate_schema(data_uri: str) -&gt; bool: ...
+
+@dsl.component(base_image=&quot;us-docker.pkg.dev/PROJ/repo/ml-base:1.0&quot;)
+def train(data_uri: str, model: dsl.Output[dsl.Model]): ...
+
+@dsl.component(base_image=&quot;us-docker.pkg.dev/PROJ/repo/ml-base:1.0&quot;)
+def evaluate(model: dsl.Input[dsl.Model]) -&gt; float: ...
+
+@dsl.pipeline(name=&quot;churn-retrain&quot;)
+def pipeline(data_uri: str, min_auc: float = 0.80):
+    ok = validate_schema(data_uri=data_uri)
+    with dsl.If(ok.output == True):
+        t = train(data_uri=data_uri)
+        e = evaluate(model=t.outputs[&quot;model&quot;])
+        with dsl.If(e.output &gt;= min_auc):
+            ...  # registrar no Registry e mover alias &quot;production&quot;
+
+compiler.Compiler().compile(pipeline, &quot;churn_pipeline.json&quot;)</code></pre>
+<h3 id="projeto-4--rag-corporativo-em-escala">Projeto 4 — RAG corporativo em escala</h3>
+<ul>
+<li><strong>Problema:</strong> responder perguntas sobre documentos de toda a empresa.</li>
+<li><strong>Arquitetura:</strong> ingestão → chunking → embeddings → <strong>Vector Search</strong> → Gemini (Flash por padrão) → resposta com citações.</li>
+<li><strong>Segurança:</strong> controle de acesso por documento; DLP na ingestão; Model Armor na entrada/saída.</li>
+<li><strong>Avaliação:</strong> conjunto fixo de perguntas; AutoSxS entre versões de prompt/modelo; teste adversarial (jailbreak) antes de produção.</li>
+<li><strong>Custos:</strong> Flash + cache de perguntas frequentes; limites de tokens.</li>
+<li><strong>Critério:</strong> precisão das respostas, latência e custo por consulta.</li>
+</ul>
+<h3 id="projeto-5--moderação-de-imagens-com-bloqueio">Projeto 5 — Moderação de imagens com bloqueio</h3>
+<ul>
+<li><strong>Problema:</strong> impedir upload de imagem explícita.</li>
+<li><strong>Opção rápida:</strong> Vision API (SafeSearch) no fluxo de upload (Cloud Storage → Cloud Run) para bloquear antes de publicar.</li>
+<li><strong>Opção customizada (quando o critério é específico):</strong> dataset rotulado → treino → endpoint integrado ao upload, com monitoramento e retreino.</li>
+<li><strong>Critério:</strong> taxa de falsos positivos/negativos e tempo de bloqueio.</li>
+</ul>
+<h3 id="projeto-6--laboratório-de-treino-distribuído">Projeto 6 — Laboratório de treino distribuído</h3>
+<ul>
+<li><strong>Objetivo:</strong> comparar DDP e FSDP/model parallelism para um modelo que não cabe em 1 GPU.</li>
+<li><strong>Passos:</strong> medir uso de memória; aplicar sharding; comparar throughput e custo; documentar.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ARIMA_PLUS</td>
+<td>ARIMA_PLUS</td>
+<td>Modelo de séries temporais do BigQuery ML com sazonalidade, feriados e anomalias</td>
+<td>Previsão por depósito</td>
+<td>BigQuery ML</td>
+</tr>
+<tr class="even">
+<td>AutoML</td>
+<td>AutoML</td>
+<td>Treino automatizado de modelos a partir de dados rotulados</td>
+<td>Classificador de sentimento</td>
+<td>Low-code</td>
+</tr>
+<tr class="odd">
+<td>AutoSxS</td>
+<td>Comparação lado a lado automática</td>
+<td>Avaliação em que um LLM juiz compara respostas de dois modelos</td>
+<td>Novo vs produção</td>
+<td>Avaliação GenAI</td>
+</tr>
+<tr class="even">
+<td>Alias</td>
+<td>Alias</td>
+<td>Rótulo móvel que aponta para uma versão do modelo</td>
+<td><code>production</code></td>
+<td>Model Registry</td>
+</tr>
+<tr class="odd">
+<td>Autoscaling</td>
+<td>Escalonamento automático</td>
+<td>Ajuste do número de réplicas conforme métrica</td>
+<td>Por GPU duty cycle</td>
+<td>Serving</td>
+</tr>
+<tr class="even">
+<td>Batch prediction</td>
+<td>Predição em lote</td>
+<td>Inferência em grande volume sem endpoint online</td>
+<td>Churn semanal</td>
+<td>Serving</td>
+</tr>
+<tr class="odd">
+<td>bfloat16</td>
+<td>bfloat16</td>
+<td>Formato de 16 bits com a faixa de expoente do float32</td>
+<td>Treino de SDXL</td>
+<td>Treino</td>
+</tr>
+<tr class="even">
+<td>Canary</td>
+<td>Lançamento canário</td>
+<td>Envio de pequena fração do tráfego à nova versão</td>
+<td>90/10</td>
+<td>Deploy</td>
+</tr>
+<tr class="odd">
+<td>Concept drift</td>
+<td>Deriva de conceito</td>
+<td>A relação entrada → saída mudou ao longo do tempo</td>
+<td>Fraude muda de padrão</td>
+<td>Monitoramento</td>
+</tr>
+<tr class="even">
+<td>CPR (Custom Prediction Routine)</td>
+<td>Rotina de predição customizada</td>
+<td>Classe Predictor com pré/pós-processamento empacotada em contêiner</td>
+<td>Tokenização</td>
+<td>Serving</td>
+</tr>
+<tr class="odd">
+<td>Data leakage</td>
+<td>Vazamento de dados</td>
+<td>Uso de informação indisponível no momento real da predição</td>
+<td>Feature calculada com dados futuros</td>
+<td>Dados</td>
+</tr>
+<tr class="even">
+<td>Data parallelism</td>
+<td>Paralelismo de dados</td>
+<td>Replica o modelo e divide os dados entre dispositivos</td>
+<td>DDP</td>
+<td>Treino</td>
+</tr>
+<tr class="odd">
+<td>De-identification</td>
+<td>Desidentificação</td>
+<td>Remover ou transformar dados pessoais</td>
+<td>Redigir CPF</td>
+<td>DLP</td>
+</tr>
+<tr class="even">
+<td>DLP / Sensitive Data Protection</td>
+<td>Proteção de dados sensíveis</td>
+<td>Serviço de inspeção e desidentificação</td>
+<td>PII em chat</td>
+<td>Segurança</td>
+</tr>
+<tr class="odd">
+<td>Document AI</td>
+<td>Document AI</td>
+<td>Extração estruturada de documentos</td>
+<td>Faturas</td>
+<td>APIs prontas</td>
+</tr>
+<tr class="even">
+<td>Drift</td>
+<td>Deriva</td>
+<td>Mudança da distribuição ao longo do tempo</td>
+<td>Perfil de clientes</td>
+<td>Monitoramento</td>
+</tr>
+<tr class="odd">
+<td>Embedding</td>
+<td>Embedding</td>
+<td>Vetor numérico que representa um conteúdo</td>
+<td>Busca semântica</td>
+<td>RAG</td>
+</tr>
+<tr class="even">
+<td>Experiments</td>
+<td>Experimentos</td>
+<td>Registro e comparação de execuções</td>
+<td>Comparar hiperparâmetros</td>
+<td>MLOps</td>
+</tr>
+<tr class="odd">
+<td>Feature Store</td>
+<td>Repositório de features</td>
+<td>Armazena e serve features offline e online</td>
+<td></td>
+<td>Dados</td>
+</tr>
+<tr class="even">
+<td>Fine-tuning</td>
+<td>Ajuste fino</td>
+<td>Treino adicional de um modelo base</td>
+<td>Gemini Flash</td>
+<td>GenAI</td>
+</tr>
+<tr class="odd">
+<td>FSDP</td>
+<td>Paralelismo de dados totalmente fragmentado</td>
+<td>Divide parâmetros, gradientes e estados do otimizador</td>
+<td>LLM 100B</td>
+<td>Treino</td>
+</tr>
+<tr class="even">
+<td>GPU duty cycle</td>
+<td>Ciclo de trabalho da GPU</td>
+<td>Fração de tempo em que a GPU está ativa</td>
+<td>Métrica de autoscaling</td>
+<td>Serving</td>
+</tr>
+<tr class="odd">
+<td>Idle shutdown</td>
+<td>Desligamento por inatividade</td>
+<td>Desliga a instância ociosa</td>
+<td>Workbench</td>
+<td>Custos</td>
+</tr>
+<tr class="even">
+<td>Jailbreak</td>
+<td>Jailbreak</td>
+<td>Prompt que burla as proteções do modelo</td>
+<td>Teste adversarial</td>
+<td>Segurança</td>
+</tr>
+<tr class="odd">
+<td>KFP</td>
+<td>Kubeflow Pipelines</td>
+<td>SDK/formato para definir pipelines de ML</td>
+<td></td>
+<td>MLOps</td>
+</tr>
+<tr class="even">
+<td>LIME</td>
+<td>LIME</td>
+<td>Explicação local independente de modelo</td>
+<td></td>
+<td>Interpretabilidade</td>
+</tr>
+<tr class="odd">
+<td>LLM-as-a-judge</td>
+<td>LLM como juiz</td>
+<td>Usar um LLM para avaliar saídas</td>
+<td>AutoSxS</td>
+<td>Avaliação</td>
+</tr>
+<tr class="even">
+<td>Managed Lustre</td>
+<td>Lustre gerenciado</td>
+<td>Sistema de arquivos paralelo de alto desempenho</td>
+<td></td>
+<td>HPC</td>
+</tr>
+<tr class="odd">
+<td>Model Armor</td>
+<td>Model Armor</td>
+<td>Proteção de prompts e respostas em tempo de execução</td>
+<td>Filtro de jailbreak</td>
+<td>Segurança</td>
+</tr>
+<tr class="even">
+<td>Model Garden</td>
+<td>Model Garden</td>
+<td>Catálogo de modelos fundacionais e abertos</td>
+<td></td>
+<td>GenAI</td>
+</tr>
+<tr class="odd">
+<td>Model Monitoring</td>
+<td>Monitoramento de modelo</td>
+<td>Detecta skew e drift em endpoints</td>
+<td></td>
+<td>Monitoramento</td>
+</tr>
+<tr class="even">
+<td>Model parallelism</td>
+<td>Paralelismo de modelo</td>
+<td>Divide o modelo entre dispositivos</td>
+<td></td>
+<td>Treino</td>
+</tr>
+<tr class="odd">
+<td>Model Registry</td>
+<td>Registro de modelos</td>
+<td>Versiona e organiza modelos</td>
+<td></td>
+<td>MLOps</td>
+</tr>
+<tr class="even">
+<td>Open-weight model</td>
+<td>Modelo de pesos abertos</td>
+<td>Modelo cujos pesos são publicados</td>
+<td>Gemma</td>
+<td>GenAI</td>
+</tr>
+<tr class="odd">
+<td>Point-in-time lookup</td>
+<td>Consulta pontual no tempo</td>
+<td>Retorna o valor da feature em um instante passado</td>
+<td></td>
+<td>Feature Store</td>
+</tr>
+<tr class="even">
+<td>RAG</td>
+<td>Geração aumentada por recuperação</td>
+<td>LLM consulta uma base antes de responder</td>
+<td></td>
+<td>GenAI</td>
+</tr>
+<tr class="odd">
+<td>Sample rate</td>
+<td>Taxa de amostragem</td>
+<td>Fração do tráfego monitorada</td>
+<td></td>
+<td>Monitoramento</td>
+</tr>
+<tr class="even">
+<td>SHAP</td>
+<td>Valores de Shapley</td>
+<td>Atribuição da contribuição de cada feature</td>
+<td></td>
+<td>Interpretabilidade</td>
+</tr>
+<tr class="odd">
+<td>Slurm</td>
+<td>Slurm</td>
+<td>Agendador de jobs HPC</td>
+<td></td>
+<td>HPC</td>
+</tr>
+<tr class="even">
+<td>Training-serving skew</td>
+<td>Skew treino-serving</td>
+<td>Diferença entre dados/transformações do treino e do serving</td>
+<td></td>
+<td>Monitoramento</td>
+</tr>
+<tr class="odd">
+<td>TPU</td>
+<td>Unidade de processamento tensorial</td>
+<td>Acelerador da Google para ML</td>
+<td>v5e</td>
+<td>Hardware</td>
+</tr>
+<tr class="even">
+<td>Vector Search</td>
+<td>Busca vetorial</td>
+<td>Busca aproximada de vizinhos mais próximos</td>
+<td></td>
+<td>RAG</td>
+</tr>
+<tr class="odd">
+<td>VPC Service Controls</td>
+<td>Controles de serviço da VPC</td>
+<td>Perímetro contra exfiltração de dados</td>
+<td></td>
+<td>Segurança</td>
+</tr>
+<tr class="even">
+<td>Windowing</td>
+<td>Janelamento</td>
+<td>Agrupar eventos por janelas de tempo</td>
+<td>Dataflow</td>
+<td>Streaming</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<ol type="1">
+<li><strong>Comece simples.</strong> API pronta → AutoML → BQML → customizado. Só suba de nível com justificativa.</li>
+<li><strong>Mesma lógica de transformação no treino e no serving</strong> (previne skew).</li>
+<li><strong>Features com correção temporal</strong> (point-in-time) para evitar leakage.</li>
+<li><strong>Batch quando o consumo é periódico</strong>; online quando a latência exige.</li>
+<li><strong>Alias e versionamento</strong> para promover e reverter modelos sem mudar código.</li>
+<li><strong>Lançamento gradual</strong> (canary/A-B) com métricas de corte.</li>
+<li><strong>Escale pela métrica que realmente satura</strong> (GPU, não CPU, em modelos de GPU).</li>
+<li><strong>Monitore skew e drift com amostragem</strong> e conecte o alerta a uma ação automatizada.</li>
+<li><strong>Segurança em camadas:</strong> DLP, VPC-SC, IAM, Model Armor, imagens próprias.</li>
+<li><strong>Corrija a causa do viés nos dados</strong>, não só na saída.</li>
+<li><strong>Controle de custo:</strong> idle shutdown, Flash antes de Pro, batch, amostragem, PD/réplicas mínimas ajustadas.</li>
+<li><strong>Tudo como código:</strong> pipelines, imagens, infraestrutura, prompts.</li>
+</ol>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th style="text-align: center;">Fundamentos</th>
+<th style="text-align: center;">Intermediário</th>
+<th style="text-align: center;">Avançado</th>
+<th style="text-align: center;">Especialista</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL / BigQuery</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>BigQuery ML</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>APIs pré-treinadas e AutoML</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Engenharia de features / Feature Store</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Treino customizado (PyTorch/TF)</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Treino distribuído e hardware</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Pipelines / KFP</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>CI/CD de ML</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>Serving e autoscaling</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Monitoramento (skew/drift)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>IA generativa (fine-tuning, RAG, avaliação)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>Segurança e redes (IAM, VPC-SC)</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td>IA responsável</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>FinOps de ML</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Duração sugerida</th>
+<th>Foco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Base</td>
+<td>4 semanas</td>
+<td>Python, SQL, estatística, Docker, Git, IAM e VPC básicos</td>
+<td>Notebook de EDA em BigQuery</td>
+</tr>
+<tr class="even">
+<td>2. Low-code</td>
+<td>3 semanas</td>
+<td>APIs, AutoML, BigQuery ML, DLP, Document AI</td>
+<td>Projeto 1</td>
+</tr>
+<tr class="odd">
+<td>3. Dados e features</td>
+<td>3 semanas</td>
+<td>Dataflow, Pub/Sub, Feature Store, validação de dados</td>
+<td>Parte do Projeto 2</td>
+</tr>
+<tr class="even">
+<td>4. Treino e modelos</td>
+<td>4 semanas</td>
+<td>PyTorch, interpretabilidade, hardware, precisão numérica</td>
+<td>Treino com A100/bfloat16</td>
+</tr>
+<tr class="odd">
+<td>5. Serving</td>
+<td>3 semanas</td>
+<td>Endpoints, batch, CPR, autoscaling, canary</td>
+<td>Deploy com divisão de tráfego</td>
+</tr>
+<tr class="even">
+<td>6. MLOps</td>
+<td>4 semanas</td>
+<td>KFP, Pipelines, CI/CD, Registry, gatilhos</td>
+<td>Projeto 3</td>
+</tr>
+<tr class="odd">
+<td>7. GenAI</td>
+<td>4 semanas</td>
+<td>Model Garden, fine-tuning, RAG, AutoSxS, segurança</td>
+<td>Projetos 4 e 5</td>
+</tr>
+<tr class="even">
+<td>8. Escala e especialização</td>
+<td>4+ semanas</td>
+<td>Paralelismo, Slurm/Lustre, FinOps, governança</td>
+<td>Projeto 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os prazos são sugestões para quem trabalha com dados; ajuste ao seu histórico.</p>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Documentação do Google Cloud: BigQuery ML, Vertex AI (Agent Platform), Dataflow, Cloud Run, GKE, Document AI, Sensitive Data Protection, VPC Service Controls (docs.cloud.google.com)</li>
+<li>Kubeflow Pipelines: <a href="https://www.kubeflow.org/docs/components/pipelines/">https://www.kubeflow.org/docs/components/pipelines/</a></li>
+<li>SHAP: <a href="https://shap.readthedocs.io">https://shap.readthedocs.io</a></li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-data-engineer.html"><small>← Anterior</small><strong>Professional Data Engineer</strong></a><a class="next" href="gcp-cloud-developer.html"><small>Próximo →</small><strong>Professional Cloud Developer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

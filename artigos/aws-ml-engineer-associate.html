@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engenharia de ML na AWS: preparação de dados, treino, deploy, monitoramento, custo e segurança com SageMaker.">
+  <title>Certified Machine Learning Engineer – Associate | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>AWS</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/AWS-certified-ml-engineer-associate.png" alt="Selo Certified Machine Learning Engineer – Associate" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">AWS · Certified Machine Learning Engineer – Associate</p>
+        <h1>Certified Machine Learning Engineer – Associate</h1>
+        <p class="art-desc">Engenharia de ML na AWS: preparação de dados, treino, deploy, monitoramento, custo e segurança com SageMaker.</p>
+        <div class="art-meta"><span>5 min de leitura</span><span>5 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/9f8d9286-fa6a-4bf2-9e4f-968e98dd7667/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#aprofundamento-técnico-conceitos-chave">Aprofundamento técnico (conceitos-chave)</a></li><li class="l3"><a href="#tipos-de-inferência-no-sagemaker">Tipos de inferência no SageMaker</a></li><li class="l3"><a href="#padrões-de-endpoint">Padrões de endpoint</a></li><li class="l3"><a href="#sagemaker-clarify">SageMaker Clarify</a></li><li class="l3"><a href="#sagemaker-model-monitor">SageMaker Model Monitor</a></li><li class="l3"><a href="#tratamento-de-dados-desbalanceados">Tratamento de dados desbalanceados</a></li><li class="l3"><a href="#séries-temporais-e-data-leakage">Séries temporais e data leakage</a></li><li class="l3"><a href="#hyperparameter-tuning-amt">Hyperparameter tuning (AMT)</a></li><li class="l3"><a href="#treino-distribuído-e-performance">Treino distribuído e performance</a></li><li class="l3"><a href="#rag-e-vector-stores">RAG e vector stores</a></li><li class="l3"><a href="#custo-e-governança">Custo e governança</a></li><li class="l2"><a href="#matriz-de-competências-hard-skills">Matriz de competências (hard skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a></li><li class="l3"><a href="#projeto-1--plataforma-de-detecção-de-fraude-em-tempo-real">Projeto 1 — Plataforma de detecção de fraude em tempo real</a></li><li class="l3"><a href="#projeto-2--assistente-rag-corporativo">Projeto 2 — Assistente RAG corporativo</a></li><li class="l3"><a href="#projeto-3--pipeline-de-scoring-em-lote-multi-modelo">Projeto 3 — Pipeline de scoring em lote multi-modelo</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-limitações-e-trilha-de-aprendizado">Boas práticas, limitações e trilha de aprendizado</a></li><li class="l3"><a href="#boas-práticas">Boas práticas</a></li><li class="l3"><a href="#limitações--riscos">Limitações / riscos</a></li><li class="l3"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l3"><a href="#referências-oficiais-para-consulta">Referências (oficiais, para consulta)</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#aprofundamento-técnico-conceitos-chave">Aprofundamento técnico (conceitos-chave)</a><ul><li><a href="#tipos-de-inferência-no-sagemaker">Tipos de inferência no SageMaker</a></li><li><a href="#padrões-de-endpoint">Padrões de endpoint</a></li><li><a href="#sagemaker-clarify">SageMaker Clarify</a></li><li><a href="#sagemaker-model-monitor">SageMaker Model Monitor</a></li><li><a href="#tratamento-de-dados-desbalanceados">Tratamento de dados desbalanceados</a></li><li><a href="#séries-temporais-e-data-leakage">Séries temporais e data leakage</a></li><li class="mais">+4 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#matriz-de-competências-hard-skills">Matriz de competências (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a><ul><li><a href="#projeto-1--plataforma-de-detecção-de-fraude-em-tempo-real">Projeto 1 — Plataforma de detecção de fraude em tempo real</a></li><li><a href="#projeto-2--assistente-rag-corporativo">Projeto 2 — Assistente RAG corporativo</a></li><li><a href="#projeto-3--pipeline-de-scoring-em-lote-multi-modelo">Projeto 3 — Pipeline de scoring em lote multi-modelo</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas-limitações-e-trilha-de-aprendizado">Boas práticas, limitações e trilha de aprendizado</a><ul><li><a href="#boas-práticas">Boas práticas</a></li><li><a href="#limitações--riscos">Limitações / riscos</a></li><li><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li><a href="#referências-oficiais-para-consulta">Referências (oficiais, para consulta)</a></li></ul></div>
+</div>
+        <h2 id="aprofundamento-técnico-conceitos-chave">Aprofundamento técnico (conceitos-chave)</h2>
+<p>Cada bloco segue: <strong>o que é → por que existe → quando usar → limitações</strong>.</p>
+<h3 id="tipos-de-inferência-no-sagemaker">Tipos de inferência no SageMaker</h3>
+<ul>
+<li><strong>Real-time endpoint:</strong> instância sempre ativa, baixa latência. <em>Quando:</em> previsões síncronas constantes. <em>Limite:</em> custo de instância ociosa.</li>
+<li><strong>Serverless inference:</strong> escala a zero, paga por uso. <em>Quando:</em> tráfego intermitente/imprevisível, payload pequeno (&lt; ~4 MB), tolera cold start. <em>Limite:</em> não ideal para altíssimo volume contínuo.</li>
+<li><strong>Asynchronous inference:</strong> fila interna, payloads grandes (até GB), processamento longo. <em>Quando:</em> arquivos grandes, pode esperar. <em>Limite:</em> não é síncrono.</li>
+<li><strong>Batch transform:</strong> job sob demanda sobre dataset inteiro em S3. <em>Quando:</em> scoring offline de grandes volumes. <em>Limite:</em> não serve tempo real.</li>
+</ul>
+<h3 id="padrões-de-endpoint">Padrões de endpoint</h3>
+<ul>
+<li><strong>Multi-model endpoint (MME):</strong> muitos modelos atrás de um endpoint, carregados sob demanda de um mesmo prefixo S3. <em>Problema que resolve:</em> custo de hospedar 50+ modelos. <em>Boas práticas:</em> modelos no mesmo container/framework.</li>
+<li><strong>Shadow / production variants:</strong> roteia % do tráfego para a nova versão sem afetar o usuário. <em>Problema:</em> validar modelo novo em produção com risco controlado.</li>
+</ul>
+<h3 id="sagemaker-clarify">SageMaker Clarify</h3>
+<ul>
+<li><em>Pre-training bias:</em> CI, DPL (mede antes de treinar).</li>
+<li><em>Post-training / explainability:</em> SHAP feature attributions.</li>
+<li><em>Problema que resolve:</em> detectar viés e explicar predições (governança, compliance).</li>
+</ul>
+<h3 id="sagemaker-model-monitor">SageMaker Model Monitor</h3>
+<ul>
+<li>Monitora data quality, model quality, bias drift, feature attribution drift.</li>
+<li>Integra com CloudWatch → dispara alarme → aciona pipeline de re-treino.</li>
+</ul>
+<h3 id="tratamento-de-dados-desbalanceados">Tratamento de dados desbalanceados</h3>
+<ul>
+<li><strong>SMOTE:</strong> gera amostras sintéticas da classe minoritária (tabular). Aplicar <strong>apenas no treino</strong>, nunca em validação/teste (evita leakage).</li>
+<li><strong>Imagens:</strong> usar <em>data augmentation</em> (rotação, flip), não SMOTE.</li>
+<li><strong>Métrica correta:</strong> F1 (não acurácia) quando há desbalanceamento.</li>
+</ul>
+<h3 id="séries-temporais-e-data-leakage">Séries temporais e data leakage</h3>
+<ul>
+<li>Imputar com <strong>forward fill</strong> (valor anterior) — nunca média/mediana do dataset inteiro, que vaza o futuro.</li>
+</ul>
+<h3 id="hyperparameter-tuning-amt">Hyperparameter tuning (AMT)</h3>
+<ul>
+<li><strong>Bayesian optimization:</strong> aprende dos trials anteriores → converge mais rápido. <em>Quando</em> há espaço grande e custo por trial.</li>
+<li><strong>Grid/Random:</strong> não usam histórico; grid cresce combinatorialmente.</li>
+</ul>
+<h3 id="treino-distribuído-e-performance">Treino distribuído e performance</h3>
+<ul>
+<li><strong>SMDDP:</strong> data parallelism entre múltiplas instâncias/GPUs.</li>
+<li><strong>SageMaker Profiler:</strong> instrumenta o script e gera relatório de uso de GPU/CPU → diagnostica subutilização.</li>
+<li><strong>Inter-container traffic encryption:</strong> criptografa comunicação entre nós do job distribuído.</li>
+</ul>
+<h3 id="rag-e-vector-stores">RAG e vector stores</h3>
+<ul>
+<li><strong>Aurora PostgreSQL + pgvector:</strong> vector DB com SQL, baixo esforço de dev.</li>
+<li><strong>OpenSearch / S3 Vectors:</strong> busca vetorial em escala; S3 Vectors indexa embeddings automaticamente.</li>
+<li><strong>Amazon Kendra:</strong> busca semântica totalmente gerenciada (conector S3), sem gerir embeddings manualmente.</li>
+</ul>
+<h3 id="custo-e-governança">Custo e governança</h3>
+<ul>
+<li><strong>AWS Budgets:</strong> quota mensal + alerta por threshold (correto para "avisar ao ultrapassar limite").</li>
+<li><strong>Cost Explorer:</strong> análise histórica (não alerta por limite).</li>
+<li><strong>Spot Instances:</strong> treino tolerante a interrupção, barato.</li>
+<li><strong>Resource tags:</strong> metadata chave-valor para organizar/alocar custo.</li>
+<li><strong>Model Registry:</strong> cataloga modelos (model groups + versões) — não confundir com ECR (imagens de container).</li>
+</ul>
+<h2 id="matriz-de-competências-hard-skills">Matriz de competências (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Python, SQL, estatística básica, conceitos de ML (treino/validação/teste, over/underfitting), S3, IAM básico</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Feature engineering, encoding, SMOTE, métricas de avaliação, SageMaker training jobs, Data Wrangler, batch transform</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>HPO (AMT/Bayesian), treino distribuído (SMDDP), Pipelines CI/CD, multi-model/shadow endpoints, Model Monitor, Clarify</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Arquitetura ponta-a-ponta com custo/segurança otimizados, RAG em produção, governança e detecção de drift automatizada, otimização de performance (Profiler)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Competências por atividade: <strong>projetar</strong> (escolher tipo de inferência, vector store, estratégia de deploy), <strong>implementar</strong> (pipelines, encoding, endpoints), <strong>administrar</strong> (IAM, encryption, auto scaling), <strong>otimizar</strong> (custo com Spot/serverless, performance com Profiler/SMDDP), <strong>solucionar problemas</strong> (drift, learning rate, data leakage).</p>
+<h2 id="aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</h2>
+<h3 id="projeto-1--plataforma-de-detecção-de-fraude-em-tempo-real">Projeto 1 — Plataforma de detecção de fraude em tempo real</h3>
+<ul>
+<li><strong>Problema:</strong> classificar transações como fraude com baixa latência.</li>
+<li><strong>Arquitetura:</strong> Kinesis → Feature Store (online+offline) → SageMaker real-time endpoint → Model Monitor → CloudWatch → re-treino automático.</li>
+<li><strong>Segurança:</strong> IAM mínimo, encryption em repouso/trânsito. <strong>Custo:</strong> auto scaling. <strong>Sucesso:</strong> F1 e latência p99.</li>
+</ul>
+<h3 id="projeto-2--assistente-rag-corporativo">Projeto 2 — Assistente RAG corporativo</h3>
+<ul>
+<li><strong>Problema:</strong> responder perguntas sobre documentos internos.</li>
+<li><strong>Arquitetura:</strong> ingestão S3 → embeddings → OpenSearch/S3 Vectors ou Kendra → Bedrock (geração).</li>
+<li><strong>Critérios:</strong> relevância da recuperação, custo por consulta.</li>
+</ul>
+<h3 id="projeto-3--pipeline-de-scoring-em-lote-multi-modelo">Projeto 3 — Pipeline de scoring em lote multi-modelo</h3>
+<ul>
+<li><strong>Problema:</strong> hospedar 50+ modelos com custo controlado + scoring noturno.</li>
+<li><strong>Arquitetura:</strong> multi-model endpoint + batch transform agendado via Pipelines/EventBridge.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição / contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Serverless Inference</td>
+<td>Inferência sem servidor</td>
+<td>Endpoint que escala a zero; paga por uso. Tráfego intermitente.</td>
+</tr>
+<tr class="even">
+<td>Batch Transform</td>
+<td>Transformação em lote</td>
+<td>Scoring offline de dataset inteiro em S3.</td>
+</tr>
+<tr class="odd">
+<td>Asynchronous Inference</td>
+<td>Inferência assíncrona</td>
+<td>Fila interna para payloads grandes / processamento longo.</td>
+</tr>
+<tr class="even">
+<td>Multi-Model Endpoint</td>
+<td>Endpoint multi-modelo</td>
+<td>Vários modelos atrás de um endpoint; reduz custo.</td>
+</tr>
+<tr class="odd">
+<td>Shadow Variant</td>
+<td>Variante sombra</td>
+<td>Testa nova versão com parte do tráfego real.</td>
+</tr>
+<tr class="even">
+<td>SMOTE</td>
+<td>Sobreamostragem sintética da minoria</td>
+<td>Gera amostras sintéticas da classe minoritária (tabular, só treino).</td>
+</tr>
+<tr class="odd">
+<td>Data Leakage</td>
+<td>Vazamento de dados</td>
+<td>Uso de informação futura/do teste no treino; infla métricas.</td>
+</tr>
+<tr class="even">
+<td>Forward Fill</td>
+<td>Preenchimento para frente</td>
+<td>Imputa ausentes com o último valor válido (séries temporais).</td>
+</tr>
+<tr class="odd">
+<td>DPL</td>
+<td>Diferença de proporções de rótulos</td>
+<td>Métrica de viés pré-treino (Clarify).</td>
+</tr>
+<tr class="even">
+<td>Class Imbalance (CI)</td>
+<td>Desbalanceamento de classes</td>
+<td>Métrica de viés pré-treino (Clarify).</td>
+</tr>
+<tr class="odd">
+<td>AMT</td>
+<td>Ajuste automático de modelo</td>
+<td>Hyperparameter tuning gerenciado do SageMaker.</td>
+</tr>
+<tr class="even">
+<td>Bayesian Optimization</td>
+<td>Otimização bayesiana</td>
+<td>HPO que aprende dos trials anteriores.</td>
+</tr>
+<tr class="odd">
+<td>SMDDP</td>
+<td>Biblioteca de paralelismo de dados</td>
+<td>Treino distribuído entre instâncias.</td>
+</tr>
+<tr class="even">
+<td>SageMaker Profiler</td>
+<td>Profiler do SageMaker</td>
+<td>Relatório de uso de GPU/CPU no treino.</td>
+</tr>
+<tr class="odd">
+<td>Model Monitor</td>
+<td>Monitor de modelo</td>
+<td>Detecta drift de dados/qualidade.</td>
+</tr>
+<tr class="even">
+<td>Clarify</td>
+<td>—</td>
+<td>Viés pré-treino e explicabilidade (SHAP).</td>
+</tr>
+<tr class="odd">
+<td>Model Registry</td>
+<td>Registro de modelos</td>
+<td>Cataloga modelos por grupos e versões.</td>
+</tr>
+<tr class="even">
+<td>Feature Store</td>
+<td>Loja de features</td>
+<td>Armazena features online (tempo real) e offline (treino).</td>
+</tr>
+<tr class="odd">
+<td>Data Wrangler</td>
+<td>—</td>
+<td>Ferramenta low-code de preparação/importação de dados.</td>
+</tr>
+<tr class="even">
+<td>AWS Budgets</td>
+<td>Orçamentos AWS</td>
+<td>Threshold de custo + alerta.</td>
+</tr>
+<tr class="odd">
+<td>S3 Vectors</td>
+<td>—</td>
+<td>Armazenamento vetorial em S3 com indexação automática.</td>
+</tr>
+<tr class="even">
+<td>Amazon Kendra</td>
+<td>—</td>
+<td>Busca semântica gerenciada (conector S3).</td>
+</tr>
+<tr class="odd">
+<td>pgvector</td>
+<td>—</td>
+<td>Extensão de vetores para PostgreSQL/Aurora.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-limitações-e-trilha-de-aprendizado">Boas práticas, limitações e trilha de aprendizado</h2>
+<h3 id="boas-práticas">Boas práticas</h3>
+<ul>
+<li>Escolher o tipo de inferência pelo <strong>padrão de tráfego e tamanho de payload</strong>, não por hábito.</li>
+<li>Aplicar transformações de balanceamento <strong>só no conjunto de treino</strong>.</li>
+<li>Em séries temporais, <strong>nunca</strong> usar estatísticas globais para imputar.</li>
+<li>Preferir serviços gerenciados (Clarify, Model Monitor, Budgets) ao invés de scripts custom quando o requisito é "menor esforço operacional".</li>
+<li>Converter CSV para <strong>Parquet</strong> antes de consultas analíticas.</li>
+</ul>
+<h3 id="limitações--riscos">Limitações / riscos</h3>
+<ul>
+<li>Serverless: cold start; não ideal para latência ultrabaixa constante.</li>
+<li>Multi-model: todos os modelos devem compartilhar runtime.</li>
+<li>SMOTE: pode criar ruído se a minoria for muito pequena.</li>
+</ul>
+<h3 id="trilha-de-aprendizado">Trilha de aprendizado</h3>
+<ol type="1">
+<li>Dominar os 4 domínios do guia oficial MLA-C01.</li>
+<li>Praticar laboratórios: training job + AMT + deploy real-time/serverless.</li>
+<li>Implementar um pipeline CI/CD com Model Registry + Model Monitor.</li>
+<li>Montar um RAG de ponta a ponta.</li>
+<li>Estudar segurança (IAM, VPC, encryption) e FinOps (Budgets, Spot, auto scaling).</li>
+</ol>
+<h3 id="referências-oficiais-para-consulta">Referências (oficiais, para consulta)</h3>
+<ul>
+<li>Amazon SageMaker AI Developer Guide.</li>
+<li>SageMaker Clarify, Model Monitor, Feature Store, AMT — documentação de serviço.</li>
+<li>AWS Well-Architected — Machine Learning Lens.</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="aws-data-engineer-associate.html"><small>← Anterior</small><strong>Certified Data Engineer – Associate</strong></a><a class="next" href="aws-ai-business-strategist.html"><small>Próximo →</small><strong>Certified AI Business Strategist</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

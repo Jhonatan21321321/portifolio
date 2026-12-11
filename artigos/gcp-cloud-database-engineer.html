@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud SQL, AlloyDB, Spanner, Bigtable, Memorystore e Firestore: alta disponibilidade, migração e desempenho.">
+  <title>Professional Cloud Database Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-cloud-database-engineer.png" alt="Selo Professional Cloud Database Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Cloud Database Engineer</p>
+        <h1>Professional Cloud Database Engineer</h1>
+        <p class="art-desc">Cloud SQL, AlloyDB, Spanner, Bigtable, Memorystore e Firestore: alta disponibilidade, migração e desempenho.</p>
+        <div class="art-meta"><span>9 min de leitura</span><span>8 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/6ed49e25-cfc2-443a-8258-319afa80dfd3/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#deep-technical-knowledge">Deep Technical Knowledge</a></li><li class="l3"><a href="#cloud-sql-mysql-postgresql-sql-server">Cloud SQL (MySQL, PostgreSQL, SQL Server)</a></li><li class="l3"><a href="#alloydb-for-postgresql-e-alloydb-omni">AlloyDB for PostgreSQL (e AlloyDB Omni)</a></li><li class="l3"><a href="#cloud-spanner">Cloud Spanner</a></li><li class="l3"><a href="#cloud-bigtable">Cloud Bigtable</a></li><li class="l3"><a href="#memorystore-redis">Memorystore (Redis)</a></li><li class="l3"><a href="#migração-de-dados">Migração de dados</a></li><li class="l3"><a href="#observabilidade-e-performance">Observabilidade e performance</a></li><li class="l3"><a href="#rede-e-segurança">Rede e segurança</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a></li><li class="l3"><a href="#projeto-a--migração-oracle--alloydb-com-dms-híbrido">Projeto A — Migração Oracle → AlloyDB com DMS (híbrido)</a></li><li class="l3"><a href="#projeto-b--plataforma-de-telemetria-global-com-bigtable">Projeto B — Plataforma de telemetria global com Bigtable</a></li><li class="l3"><a href="#projeto-c--e-commerce-global-com-spanner--análise-em-bigquery">Projeto C — E-commerce global com Spanner + análise em BigQuery</a></li><li class="l3"><a href="#projeto-d--busca-semântica-de-produtos-no-cloud-sql-for-mysql">Projeto D — Busca semântica de produtos no Cloud SQL for MySQL</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#deep-technical-knowledge">Deep Technical Knowledge</a><ul><li><a href="#cloud-sql-mysql-postgresql-sql-server">Cloud SQL (MySQL, PostgreSQL, SQL Server)</a></li><li><a href="#alloydb-for-postgresql-e-alloydb-omni">AlloyDB for PostgreSQL (e AlloyDB Omni)</a></li><li><a href="#cloud-spanner">Cloud Spanner</a></li><li><a href="#cloud-bigtable">Cloud Bigtable</a></li><li><a href="#memorystore-redis">Memorystore (Redis)</a></li><li><a href="#migração-de-dados">Migração de dados</a></li><li class="mais">+2 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a><ul><li><a href="#projeto-a--migração-oracle--alloydb-com-dms-híbrido">Projeto A — Migração Oracle → AlloyDB com DMS (híbrido)</a></li><li><a href="#projeto-b--plataforma-de-telemetria-global-com-bigtable">Projeto B — Plataforma de telemetria global com Bigtable</a></li><li><a href="#projeto-c--e-commerce-global-com-spanner--análise-em-bigquery">Projeto C — E-commerce global com Spanner + análise em BigQuery</a></li><li><a href="#projeto-d--busca-semântica-de-produtos-no-cloud-sql-for-mysql">Projeto D — Busca semântica de produtos no Cloud SQL for MySQL</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="deep-technical-knowledge">Deep Technical Knowledge</h2>
+<h3 id="cloud-sql-mysql-postgresql-sql-server">Cloud SQL (MySQL, PostgreSQL, SQL Server)</h3>
+<p><strong>Definição.</strong> Serviço gerenciado de banco relacional do Google Cloud. Opera MySQL, PostgreSQL e SQL Server sem exigir que você administre SO, patches e backups.</p>
+<p><strong>Por que existe.</strong> Eliminar trabalho operacional de DBA (instalação, patching, backup, replicação) para cargas relacionais convencionais.</p>
+<p><strong>Fundamentos e arquitetura.</strong></p>
+<ul>
+<li><strong>Réplicas de leitura:</strong> assíncronas; escalam leitura. Cross-region protege contra falha regional e pode ser promovida (promote).</li>
+<li><strong>Réplica DR (Enterprise Plus):</strong> réplica cross-region designada para DR; permite <strong>switchover</strong> (troca planejada, sem perda de dados) e <strong>failover</strong> (emergência, pode haver perda).</li>
+</ul>
+<p><strong>Boas práticas.</strong></p>
+<ul>
+<li>Definir RTO/RPO antes de escolher HA, réplica ou backup.</li>
+<li>Backups em local compatível com residência de dados (Organization Policy de localização de recursos).</li>
+<li>Testar failover/switchover periodicamente.</li>
+<li>Usar Query Insights antes de aumentar máquina.</li>
+</ul>
+<p><strong>Limitações e riscos.</strong> HA dobra o custo de computação; réplica cross-region é assíncrona (RPO &gt; 0 em failover); vertical scaling pode causar reinício; escrita não escala horizontalmente.</p>
+<p><strong>Alternativas.</strong> AlloyDB (mais desempenho PostgreSQL/HTAP), Spanner (escala global de escrita), bancos autogerenciados em GCE (mais controle, mais operação).</p>
+<pre class="bash"><code># Exemplo ilustrativo: habilitar PITR e retenção de logs (valide flags no gcloud atual)
+gcloud sql instances patch minha-instancia \
+  --enable-point-in-time-recovery \
+  --retained-transaction-log-days=7
+
+# Switchover de réplica DR (Enterprise Plus)
+gcloud sql instances switchover minha-replica-dr</code></pre>
+<h3 id="alloydb-for-postgresql-e-alloydb-omni">AlloyDB for PostgreSQL (e AlloyDB Omni)</h3>
+<p><strong>Definição.</strong> Banco compatível com PostgreSQL do Google com armazenamento desacoplado da computação, voltado a OLTP exigente e análises (HTAP).</p>
+<p><strong>Componentes.</strong></p>
+<ul>
+<li><strong>Cluster:</strong> primário, opcionalmente standby de HA (outra zona) e <strong>read pool instances</strong> para leitura escalável.</li>
+</ul>
+<p><strong>Quando usar.</strong> PostgreSQL que satura em OLTP + relatórios; precisa isolar leitura analítica em read pools; exige alta disponibilidade com baixo RTO.</p>
+<p><strong>Boas práticas.</strong> Separar OLAP em read pool; dimensionar read pool de forma incremental; monitorar com Query Insights; usar <code>pg_hba</code>/IAM com Auth Proxy.</p>
+<p><strong>Limitações.</strong> Somente PostgreSQL; custo acima do Cloud SQL para cargas simples.</p>
+<h3 id="cloud-spanner">Cloud Spanner</h3>
+<p><strong>Definição.</strong> Banco relacional distribuído globalmente com consistência forte e escala horizontal (SQL, transações ACID).</p>
+<p><strong>Fundamentos.</strong></p>
+<ul>
+<li><strong>Interleaving:</strong> co-localiza linhas filhas com pai; útil para reduzir transações entre nós.</li>
+</ul>
+<pre class="sql"><code>-- Exemplo ilustrativo (adapte endpoint e esquema)
+CREATE MODEL ModeloGenAI
+INPUT (prompt STRING(MAX))
+OUTPUT (content STRING(MAX))
+REMOTE OPTIONS (endpoint = &#39;//aiplatform.googleapis.com/projects/P/locations/L/publishers/google/models/M&#39;);
+
+SELECT content
+FROM ML.PREDICT(MODEL ModeloGenAI, (SELECT CONCAT(&#39;Responda: &#39;, @pergunta) AS prompt));</code></pre>
+<p><strong>Quando usar.</strong> Escrita global, consistência forte, zero downtime, crescimento rápido. <strong>Quando evitar.</strong> Cargas pequenas e simples onde Cloud SQL basta (custo).</p>
+<h3 id="cloud-bigtable">Cloud Bigtable</h3>
+<p><strong>Definição.</strong> Banco NoSQL wide-column de baixa latência e altíssima vazão (séries temporais, IoT, clickstream, telemetria).</p>
+<p><strong>Fundamentos.</strong></p>
+<ul>
+<li><strong>Instância → clusters → nós.</strong> Cada cluster fica em uma zona; replicação entre clusters é eventual.</li>
+<li><strong>Row key:</strong> o desenho da chave é o fator dominante de desempenho; evite hotspots (ex.: timestamp no início da chave). O Key Visualizer ajuda a diagnosticar.</li>
+<li><strong>Autoscaling:</strong> ajusta nós conforme CPU/armazenamento.</li>
+</ul>
+<p><strong>Limitações.</strong> Sem SQL relacional/joins nativos, sem transações multi-linha; consistência eventual entre clusters.</p>
+<h3 id="memorystore-redis">Memorystore (Redis)</h3>
+<p><strong>Definição.</strong> Cache/estrutura de dados em memória gerenciado.</p>
+<p><strong>Fundamentos.</strong></p>
+<h3 id="migração-de-dados">Migração de dados</h3>
+<p><strong>Database Migration Service (DMS).</strong></p>
+<p><strong>Boas práticas.</strong> Validar compatibilidade de versão, planejar corte (cutover), testar aplicação no destino, manter origem até validação, usar conectividade privada.</p>
+<h3 id="observabilidade-e-performance">Observabilidade e performance</h3>
+<ul>
+<li><strong>Locks e deadlocks (PostgreSQL):</strong> <code>log_lock_waits</code>, métricas de deadlock, logs; depois ajustar índices e transações.</li>
+</ul>
+<h3 id="rede-e-segurança">Rede e segurança</h3>
+<ul>
+<li><strong>Auth Proxy:</strong> autenticação IAM + TLS sem IP público.</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências profissionais (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>SQL, modelagem relacional, ACID, índices, backup/restore, noções de redes (VPC, IP privado), IAM, conceito de RTO/RPO</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Cloud SQL (HA, réplicas, PITR), Memorystore, Firestore, DMS homogêneo, Cloud Monitoring, Query Insights, gcloud/Terraform básico</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>AlloyDB (read pools, columnar), Spanner (chaves, interleaving, change streams), Bigtable (row key, app profiles, replicação), PSA/PSC em VPC compartilhada, DMS heterogêneo e conversion workspace, Dataflow</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Arquitetura multirregional com RTO/RPO formais, FinOps de bancos, desenho de DR testado (game days), vetores/IA em bancos, migrações críticas com cutover, governança e residência de dados</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por atividade:</strong></p>
+<ul>
+<li><em>Projetar:</em> mapear requisitos (consistência, latência, escala, RTO/RPO, custo, residência) ao serviço.</li>
+<li><em>Implementar:</em> IaC (Terraform), redes privadas, parâmetros/flags, backup e PITR.</li>
+<li><em>Administrar:</em> patching/manutenção, alertas, rotinas de export, controle de acesso.</li>
+<li><em>Otimizar:</em> Query Insights, índices, schema, read pools, dimensionamento.</li>
+<li><em>Solucionar problemas:</em> locks/deadlocks, evicção, hotspots, falha de replicação no CDC, erros de rede (Service Networking).</li>
+</ul>
+<h2 id="aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</h2>
+<h3 id="projeto-a--migração-oracle--alloydb-com-dms-híbrido">Projeto A — Migração Oracle → AlloyDB com DMS (híbrido)</h3>
+<ul>
+<li><strong>Problema:</strong> banco Oracle legado com muitas procedures; custo de licença e baixa agilidade.</li>
+<li><strong>Arquitetura:</strong> Oracle on-prem → DMS (conversion workspace + CDC) → AlloyDB (HA + read pool) → aplicação via Auth Proxy.</li>
+<li><strong>Tecnologias:</strong> DMS, AlloyDB, Cloud VPN/Interconnect, Secret Manager, Cloud Monitoring.</li>
+<li><strong>Implementação (roteiro):</strong> 1) avaliar esquema e objetos; 2) criar conversion workspace e revisar conversões; 3) conectividade privada; 4) job de migração com backfill + CDC; 5) validar contagens e performance; 6) cutover e promoção.</li>
+<li><strong>Segurança:</strong> IP privado, IAM, CMEK, TLS.</li>
+<li><strong>Monitoramento:</strong> lag do CDC, Query Insights, alertas de CPU/conexões.</li>
+<li><strong>Custos:</strong> AlloyDB HA + read pool dimensionado de forma incremental.</li>
+<li><strong>Escalabilidade:</strong> adicionar nós ao read pool conforme carga.</li>
+<li><strong>Critérios de sucesso:</strong> downtime de minutos, paridade de dados, queries críticas ≤ baseline.</li>
+</ul>
+<h3 id="projeto-b--plataforma-de-telemetria-global-com-bigtable">Projeto B — Plataforma de telemetria global com Bigtable</h3>
+<ul>
+<li><strong>Problema:</strong> ingestão contínua de sensores/clickstream com picos e usuários em 3 continentes.</li>
+<li><strong>Arquitetura:</strong> Pub/Sub → Dataflow → Bigtable (instância única, cluster por continente, autoscaling) → app profiles por região.</li>
+<li><strong>Implementação:</strong> desenhar row key (<code>dispositivo#timestamp_reverso</code>), criar clusters e app profiles, testes de carga, Key Visualizer.</li>
+<li><strong>Segurança:</strong> IAM por app profile, VPC Service Controls.</li>
+<li><strong>Monitoramento:</strong> CPU por cluster, latência p99, hotspots.</li>
+<li><strong>Critérios de sucesso:</strong> latência p99 abaixo da meta, sem hotspots, custo por milhão de gravações estável.</li>
+</ul>
+<pre class="bash"><code># Ilustrativo: app profile de produção (single-cluster) e batch em outro cluster
+gcloud bigtable app-profiles create prod --instance=telemetria \
+  --route-to=cluster-sa --description=&quot;producao&quot;
+gcloud bigtable app-profiles create batch --instance=telemetria \
+  --route-to=cluster-us --description=&quot;analytics batch&quot;</code></pre>
+<h3 id="projeto-c--e-commerce-global-com-spanner--análise-em-bigquery">Projeto C — E-commerce global com Spanner + análise em BigQuery</h3>
+<ul>
+<li><strong>Problema:</strong> picos de escrita em promoções; parceiros precisam de relatórios sem afetar reservas.</li>
+<li><strong>Arquitetura:</strong> Spanner multirregional (autoscaler) → change stream → Dataflow → BigQuery → Looker; visões IAM por parceiro no BigQuery.</li>
+<li><strong>Implementação:</strong> PK com <code>GENERATE_UUID()</code>, interleaving de pedidos/itens, leader-aware routing no cliente, change stream.</li>
+<li><strong>Segurança:</strong> IAM por dataset/visão, auditoria.</li>
+<li><strong>Custos:</strong> limite máximo do autoscaler alinhado ao pico de escrita.</li>
+<li><strong>Critérios de sucesso:</strong> sem hotspots, consultas de parceiros isoladas do OLTP, disponibilidade multirregional.</li>
+</ul>
+<h3 id="projeto-d--busca-semântica-de-produtos-no-cloud-sql-for-mysql">Projeto D — Busca semântica de produtos no Cloud SQL for MySQL</h3>
+<ul>
+<li>Coluna de embeddings na tabela de produtos, geração via modelo Vertex AI, ANN para consulta; chatbot consulta por similaridade. Métricas: relevância, latência, custo por consulta.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RTO (Recovery Time Objective)</td>
+<td>Objetivo de tempo de recuperação</td>
+<td>Tempo máximo tolerado de indisponibilidade</td>
+<td>RTO de 1 dia</td>
+<td>DR</td>
+</tr>
+<tr class="even">
+<td>RPO (Recovery Point Objective)</td>
+<td>Objetivo de ponto de recuperação</td>
+<td>Perda máxima de dados tolerada</td>
+<td>RPO &lt; 5 min</td>
+<td>DR</td>
+</tr>
+<tr class="odd">
+<td>High Availability (HA)</td>
+<td>Alta disponibilidade</td>
+<td>Standby em outra zona com failover automático</td>
+<td>Cloud SQL HA</td>
+<td>Resiliência zonal</td>
+</tr>
+<tr class="even">
+<td>Failover</td>
+<td>Failover</td>
+<td>Troca de emergência para réplica/standby</td>
+<td>Falha da primária</td>
+<td>DR</td>
+</tr>
+<tr class="odd">
+<td>Switchover</td>
+<td>Troca planejada</td>
+<td>Inversão de papéis sem perda de dados</td>
+<td><code>gcloud sql instances switchover</code></td>
+<td>DR Enterprise Plus</td>
+</tr>
+<tr class="even">
+<td>Read replica</td>
+<td>Réplica de leitura</td>
+<td>Cópia assíncrona para leituras</td>
+<td>Relatórios</td>
+<td>Escala de leitura</td>
+</tr>
+<tr class="odd">
+<td>Read pool</td>
+<td>Pool de leitura</td>
+<td>Conjunto de nós de leitura no AlloyDB</td>
+<td>Carga analítica</td>
+<td>AlloyDB</td>
+</tr>
+<tr class="even">
+<td>PITR</td>
+<td>Recuperação em ponto no tempo</td>
+<td>Restauração a um instante via backup + logs</td>
+<td>Antes da corrupção</td>
+<td>Backup</td>
+</tr>
+<tr class="odd">
+<td>WAL</td>
+<td>Write-Ahead Log</td>
+<td>Log de transações do PostgreSQL</td>
+<td>Base do PITR</td>
+<td>PostgreSQL</td>
+</tr>
+<tr class="even">
+<td>Binary log</td>
+<td>Log binário</td>
+<td>Log de alterações do MySQL</td>
+<td>Replicação/PITR</td>
+<td>MySQL</td>
+</tr>
+<tr class="odd">
+<td>CDC (Change Data Capture)</td>
+<td>Captura de dados alterados</td>
+<td>Replicação contínua de mudanças</td>
+<td>DMS</td>
+<td>Migração</td>
+</tr>
+<tr class="even">
+<td>Conversion workspace</td>
+<td>Área de conversão</td>
+<td>Ferramenta do DMS para converter esquema/código</td>
+<td>Oracle → PostgreSQL</td>
+<td>Migração</td>
+</tr>
+<tr class="odd">
+<td>Backfill</td>
+<td>Carga inicial</td>
+<td>Cópia do estado atual antes do CDC</td>
+<td>Job de migração</td>
+<td>DMS</td>
+</tr>
+<tr class="even">
+<td>Hotspot</td>
+<td>Ponto quente</td>
+<td>Concentração de carga em poucas partições</td>
+<td>Chave monotônica</td>
+<td>Spanner/Bigtable</td>
+</tr>
+<tr class="odd">
+<td>Row key</td>
+<td>Chave de linha</td>
+<td>Identificador ordenado da linha no Bigtable</td>
+<td><code>device#ts</code></td>
+<td>Bigtable</td>
+</tr>
+<tr class="even">
+<td>App profile</td>
+<td>Perfil de aplicação</td>
+<td>Define roteamento e isolamento de tráfego</td>
+<td>Batch × prod</td>
+<td>Bigtable</td>
+</tr>
+<tr class="odd">
+<td>Single-cluster routing</td>
+<td>Roteamento de cluster único</td>
+<td>Todo o tráfego vai a um cluster</td>
+<td>Baixa latência previsível</td>
+<td>Bigtable</td>
+</tr>
+<tr class="even">
+<td>Multi-cluster routing</td>
+<td>Roteamento multi-cluster</td>
+<td>Tráfego com failover entre clusters</td>
+<td>Alta disponibilidade</td>
+<td>Bigtable</td>
+</tr>
+<tr class="odd">
+<td>Change stream</td>
+<td>Fluxo de alterações</td>
+<td>Captura de mudanças no Spanner</td>
+<td>Para BigQuery</td>
+<td>Spanner</td>
+</tr>
+<tr class="even">
+<td>Leader-aware routing</td>
+<td>Roteamento com ciência do líder</td>
+<td>Cliente direciona ao líder da réplica</td>
+<td>Menos latência</td>
+<td>Spanner</td>
+</tr>
+<tr class="odd">
+<td>Interleaved table</td>
+<td>Tabela intercalada</td>
+<td>Filhas armazenadas junto ao pai</td>
+<td>Pedido/itens</td>
+<td>Spanner</td>
+</tr>
+<tr class="even">
+<td>Processing unit</td>
+<td>Unidade de processamento</td>
+<td>Fração de nó do Spanner</td>
+<td>100 PUs</td>
+<td>Capacidade</td>
+</tr>
+<tr class="odd">
+<td>Evicted keys</td>
+<td>Chaves removidas</td>
+<td>Chaves descartadas por falta de memória</td>
+<td>Cache cheio</td>
+<td>Memorystore</td>
+</tr>
+<tr class="even">
+<td>TTL</td>
+<td>Tempo de vida</td>
+<td>Expiração de chave</td>
+<td><code>EXPIRE</code></td>
+<td>Redis</td>
+</tr>
+<tr class="odd">
+<td>Columnar engine</td>
+<td>Motor colunar</td>
+<td>Cache colunar para analítica</td>
+<td>Agregações</td>
+<td>AlloyDB</td>
+</tr>
+<tr class="even">
+<td>Auth Proxy</td>
+<td>Proxy de autenticação</td>
+<td>Conexão segura via IAM/TLS</td>
+<td>GKE → AlloyDB</td>
+<td>Conectividade</td>
+</tr>
+<tr class="odd">
+<td>Private Service Access</td>
+<td>Acesso a serviços privados</td>
+<td>Peering com VPC de serviços</td>
+<td>Cloud SQL IP privado</td>
+<td>Rede</td>
+</tr>
+<tr class="even">
+<td>Private Service Connect</td>
+<td>Conexão a serviços privados</td>
+<td>Endpoint privado por serviço</td>
+<td>Várias VPCs</td>
+<td>Rede</td>
+</tr>
+<tr class="odd">
+<td>Shared VPC</td>
+<td>VPC compartilhada</td>
+<td>Rede de um projeto host usada por outros</td>
+<td>Service Networking</td>
+<td>Rede</td>
+</tr>
+<tr class="even">
+<td>Query Insights</td>
+<td>Insights de consultas</td>
+<td>Painel de consultas lentas</td>
+<td>Cloud SQL/AlloyDB</td>
+<td>Performance</td>
+</tr>
+<tr class="odd">
+<td>Federated query</td>
+<td>Consulta federada</td>
+<td>Consulta externa sem mover dados</td>
+<td>BigQuery → Cloud SQL</td>
+<td>Integração</td>
+</tr>
+<tr class="even">
+<td>Embedding</td>
+<td>Vetor semântico</td>
+<td>Representação numérica de texto</td>
+<td>Busca semântica</td>
+<td>IA</td>
+</tr>
+<tr class="odd">
+<td>ANN</td>
+<td>Vizinho mais próximo aproximado</td>
+<td>Busca vetorial aproximada</td>
+<td>Recomendação</td>
+<td>IA</td>
+</tr>
+<tr class="even">
+<td>Unlogged table</td>
+<td>Tabela sem log</td>
+<td>Tabela PostgreSQL sem WAL</td>
+<td>Dados temporários</td>
+<td>PostgreSQL</td>
+</tr>
+<tr class="odd">
+<td>Organization Policy</td>
+<td>Política da organização</td>
+<td>Restrições globais (ex.: localização)</td>
+<td>Residência</td>
+<td>Governança</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<ol type="1">
+<li><strong>Comece pelos requisitos:</strong> RTO, RPO, consistência, latência, escala, residência, custo.</li>
+<li><strong>HA ≠ DR:</strong> HA cobre zona; DR exige outra região e teste.</li>
+<li><strong>Prefira ferramentas gerenciadas</strong> (DMS, Query Insights, autoscaling) a soluções manuais.</li>
+<li><strong>Desenhe chaves para evitar hotspots</strong> (Spanner, Bigtable).</li>
+<li><strong>Isole cargas</strong> (read pools, clusters + app profiles, change streams) em vez de dimensionar tudo para o pico.</li>
+<li><strong>Redes privadas por padrão;</strong> escolha PSA ou PSC conforme o número de redes consumidoras.</li>
+<li><strong>Teste restauração e failover</strong> periodicamente.</li>
+<li><strong>Meça antes de escalar:</strong> diagnostique consultas e locks.</li>
+<li><strong>Backups com localização conforme a política de residência.</strong></li>
+<li><strong>Documente decisões</strong> (ADR) e custo estimado.</li>
+</ol>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th style="text-align: center;">Fund.</th>
+<th style="text-align: center;">Inter.</th>
+<th style="text-align: center;">Avanç.</th>
+<th style="text-align: center;">Esp.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL e modelagem</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Cloud SQL HA/réplicas/PITR</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>AlloyDB (read pools, columnar, Omni)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Spanner (chaves, escala, change streams)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Bigtable (row key, app profiles)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Memorystore/Firestore</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>DMS homogêneo</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>DMS heterogêneo/conversion workspace</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>Redes (PSA/PSC/Auth Proxy)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>Observabilidade e tuning</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td>DR multirregional e FinOps</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td>IA/vetores em bancos</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Duração sugerida</th>
+<th>Foco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Fundamentos</td>
+<td>1–2 semanas</td>
+<td>SQL, VPC, IAM, RTO/RPO</td>
+<td>Diagrama de requisitos</td>
+</tr>
+<tr class="even">
+<td>2. Cloud SQL</td>
+<td>2 semanas</td>
+<td>HA, réplicas, backup, PITR, rede privada</td>
+<td>Lab de DR com switchover</td>
+</tr>
+<tr class="odd">
+<td>3. AlloyDB</td>
+<td>1–2 semanas</td>
+<td>Read pools, columnar, Auth Proxy, Omni</td>
+<td>Lab OLTP + relatório</td>
+</tr>
+<tr class="even">
+<td>4. Spanner</td>
+<td>2 semanas</td>
+<td>Chaves, autoscaling, change streams</td>
+<td>Projeto C</td>
+</tr>
+<tr class="odd">
+<td>5. Bigtable</td>
+<td>1–2 semanas</td>
+<td>Row key, app profiles, replicação</td>
+<td>Projeto B</td>
+</tr>
+<tr class="even">
+<td>6. Migração</td>
+<td>2 semanas</td>
+<td>DMS, conversion workspace, Dataflow</td>
+<td>Projeto A</td>
+</tr>
+<tr class="odd">
+<td>7. Operação e custo</td>
+<td>1 semana</td>
+<td>Query Insights, alertas, FinOps</td>
+<td>Dashboard de observabilidade</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Página oficial da certificação: <a href="https://cloud.google.com/certification/cloud-database-engineer">https://cloud.google.com/certification/cloud-database-engineer</a></li>
+<li>Curso oficial "Preparing for Your Professional Cloud Database Engineer Journey" (Coursera): <a href="https://www.coursera.org/learn/preparing-for-your-professional-cloud-database-engineer-journey">https://www.coursera.org/learn/preparing-for-your-professional-cloud-database-engineer-journey</a></li>
+<li>Documentação oficial: Cloud SQL, AlloyDB, Spanner, Bigtable, Memorystore, Firestore, Database Migration Service em <a href="https://cloud.google.com/docs">https://cloud.google.com/docs</a></li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-cloud-security-engineer.html"><small>← Anterior</small><strong>Professional Cloud Security Engineer</strong></a><a class="next" href="gcp-security-operations-engineer.html"><small>Próximo →</small><strong>Professional Security Operations Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

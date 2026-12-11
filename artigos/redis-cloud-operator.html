@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arquitetura e sharding, alta disponibilidade, segurança, conectividade privada e automação no Redis Cloud.">
+  <title>Redis Cloud Operator | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Redis</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/redis%20cloud%20operator.png" alt="Selo Redis Cloud Operator" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Redis · Redis Cloud Operator</p>
+        <h1>Redis Cloud Operator</h1>
+        <p class="art-desc">Arquitetura e sharding, alta disponibilidade, segurança, conectividade privada e automação no Redis Cloud.</p>
+        <div class="art-meta"><span>21 min de leitura</span><span>14 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credential.net/f9a20326-e06d-4aad-95a5-b9718b83ed9c" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#arquitetura-sharding-e-o-proxy-dmc">Arquitetura, sharding e o proxy DMC</a></li><li class="l2"><a href="#subscriptions-planos-e-isolamento">Subscriptions, planos e isolamento</a></li><li class="l2"><a href="#alta-disponibilidade-persistência-e-recuperação">Alta disponibilidade, persistência e recuperação</a></li><li class="l2"><a href="#segurança">Segurança</a></li><li class="l2"><a href="#conectividade-privada">Conectividade privada</a></li><li class="l2"><a href="#observabilidade">Observabilidade</a></li><li class="l2"><a href="#automação-e-infraestrutura-como-código">Automação e infraestrutura como código</a></li><li class="l2"><a href="#estruturas-de-dados-e-modelagem">Estruturas de dados e modelagem</a></li><li class="l2"><a href="#caching-cache-aside-invalidação-ttl">Caching: cache-aside, invalidação, TTL</a></li><li class="l2"><a href="#cliente-redis-py">Cliente redis-py</a></li><li class="l2"><a href="#protocolo-resp-e-fundamentos-do-core">Protocolo RESP e fundamentos do core</a></li><li class="l2"><a href="#matriz-de-competências-hard-skills">Matriz de competências (hard skills)</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l3"><a href="#fontes-e-trilha-oficial">Fontes e trilha oficial</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#arquitetura-sharding-e-o-proxy-dmc">Arquitetura, sharding e o proxy DMC</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#subscriptions-planos-e-isolamento">Subscriptions, planos e isolamento</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#alta-disponibilidade-persistência-e-recuperação">Alta disponibilidade, persistência e recuperação</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#segurança">Segurança</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#conectividade-privada">Conectividade privada</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#observabilidade">Observabilidade</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#automação-e-infraestrutura-como-código">Automação e infraestrutura como código</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#estruturas-de-dados-e-modelagem">Estruturas de dados e modelagem</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#caching-cache-aside-invalidação-ttl">Caching: cache-aside, invalidação, TTL</a></div>
+<div class="art-mapa-card"><span class="n">10</span><a class="t" href="#cliente-redis-py">Cliente redis-py</a></div>
+<div class="art-mapa-card"><span class="n">11</span><a class="t" href="#protocolo-resp-e-fundamentos-do-core">Protocolo RESP e fundamentos do core</a></div>
+<div class="art-mapa-card"><span class="n">12</span><a class="t" href="#matriz-de-competências-hard-skills">Matriz de competências (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">13</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">14</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a><ul><li><a href="#fontes-e-trilha-oficial">Fontes e trilha oficial</a></li></ul></div>
+</div>
+        <h2 id="arquitetura-sharding-e-o-proxy-dmc">Arquitetura, sharding e o proxy DMC</h2>
+<p>O modelo de escala do Redis Cloud é <strong>sharding</strong>: o Redis Cloud calcula quantos shards são necessários a partir do limite de memória e do throughput exigido, e particiona o keyspace entre eles. Cada shard é um processo Redis single-threaded que detém um subconjunto dos <strong>16.384 hash slots</strong>; a chave é mapeada a um slot por <code>CRC16(key) mod 16384</code>.</p>
+<p><strong>O proxy DMC é o que esconde a topologia.</strong> O Data Management Controller fica entre o cliente e os shards. A aplicação sempre fala com um único <em>database endpoint</em>; o proxy roteia cada comando ao shard correto. Depois de um resharding, o proxy atualiza o mapa internamente — a aplicação continua no mesmo endpoint, sem mudança de cliente. Esse é o motivo pelo qual um cliente <em>não</em> cluster-aware funciona no Redis Cloud por padrão.</p>
+<p><strong>Hash tags para transações.</strong> <code>WATCH</code>/<code>MULTI</code>/<code>EXEC</code> e scripts só funcionam quando todas as chaves estão no mesmo shard. Em um banco clusterizado (acima de ~25 GB), a aplicação precisa de uma estratégia de <strong>hash tags</strong>: envolver parte do nome da chave em chaves (<code>user:{42}:cart</code>, <code>user:{42}:wishlist</code>) força o Redis a calcular o slot apenas sobre o que está entre <code>{}</code>, garantindo co-localização.</p>
+<p><strong>Réplicas não aumentam capacidade de escrita.</strong> Adicionar replica shards melhora disponibilidade (failover) e pode servir leituras, mas a capacidade gravável de cada primary permanece a mesma — a réplica é uma cópia, não uma extensão. Num deployment com replicação, o requisito de memória <strong>dobra</strong>: 60 GB de dataset + HA ≈ 120 GB.</p>
+<p><strong>Falha de um primary.</strong> O Redis Cloud promove automaticamente a réplica a primary e continua servindo pelo <strong>mesmo endpoint</strong> — failover transparente, sem reconfiguração do cliente.</p>
+<p>[embedded content: arquitetura Redis Cloud · app → endpoint/DMC → shards]</p>
+<p>O cliente nunca endereça um shard: o endpoint e o proxy DMC fazem o roteamento. Ligar a OSS Cluster API remove essa camada e transfere o roteamento para o cliente.</p>
+<h2 id="subscriptions-planos-e-isolamento">Subscriptions, planos e isolamento</h2>
+<p>Uma <strong>subscription</strong> é a unidade de faturamento e de infraestrutura; dentro dela vivem um ou mais <strong>databases</strong>. A escolha do plano decide quais recursos existem.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Recurso</th>
+<th>Essentials (Free)</th>
+<th>Essentials (Paid)</th>
+<th>Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Custo / caso de uso</td>
+<td>Grátis, cache pequeno interno</td>
+<td>Cargas leves</td>
+<td>Produção, enterprise</td>
+</tr>
+<tr class="even">
+<td>Múltiplos databases por subscription</td>
+<td>Não</td>
+<td>Limitado</td>
+<td>Sim</td>
+</tr>
+<tr class="odd">
+<td>Conectividade privada (VPC peering / PrivateLink / Transit Gateway)</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr class="even">
+<td>Active-Active (multi-região gravável)</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr class="odd">
+<td>Endpoint Prometheus / Grafana</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regra prática de escolha.</strong> Cache pequeno, menor custo, sem conectividade privada → Essentials (Free). Produção com múltiplos bancos e conectividade privada → Pro. Qualquer necessidade de VPC peering, Active-Active ou multi-database de verdade <strong>exige Pro</strong>.</p>
+<p><strong>Isolamento = subscriptions separadas.</strong> Para separar billing, planejamento de capacidade e <em>blast radius</em> — por exemplo, um banco de inventário business-critical, ou dois business units não relacionados, ou dev/QA/prod — a orientação da Redis é <strong>uma subscription Pro dedicada por ambiente/unidade</strong>. Mesmo que cada database tenha configurações próprias, todos os bancos de uma subscription compartilham a mesma infraestrutura subjacente e competem pelos mesmos recursos físicos; por isso sobrecarregar uma subscription Pro com muitos bancos ainda gera contenção.</p>
+<p><strong>Active-Active começa na criação.</strong> Uma carga que precisa nascer multi-região gravável deve ser criada como um novo banco Pro com <em>Custom settings</em> e Active-Active (Multi-region) habilitado, selecionando as regiões no setup. Active-Active usa <strong>CRDTs</strong> (Conflict-free Replicated Data Types) para permitir escrita simultânea em várias regiões com convergência automática.</p>
+<p><strong>Não confundir com Multi-AZ.</strong> Multi-AZ distribui primary e réplica em zonas de disponibilidade diferentes dentro de <em>uma</em> região (resiliência a falha de zona). Active-Active é <em>entre regiões</em>, com escrita em todas. Multi-AZ não dá escrita geo-distribuída.</p>
+<h2 id="alta-disponibilidade-persistência-e-recuperação">Alta disponibilidade, persistência e recuperação</h2>
+<p>Três mecanismos distintos, muitas vezes confundidos: <strong>replicação/HA</strong> (continuidade em falha), <strong>persistência</strong> (sobreviver a restart) e <strong>remote backup</strong> (recuperação a partir de cópias externas).</p>
+<p><strong>Dimensione pela natureza do dado.</strong> Dados efêmeros e reconstruíveis (sessão, respostas de API a partir do sistema de registro) → comece <em>sem</em> replicação nem persistência, a menos que um requisito de disponibilidade justifique; pagar por durabilidade seria desperdício. Dado operacional primário (carrinho, perfil) → habilite HA e persistência desde o início.</p>
+<p><strong>Opções de persistência (trade-off durabilidade × overhead):</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Opção</th>
+<th>Perda possível</th>
+<th>Overhead de escrita</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AOF <code>appendfsync always</code></td>
+<td>Mínima (cada write em disco)</td>
+<td>Alto</td>
+<td>Máxima durabilidade de writes confirmados</td>
+</tr>
+<tr class="even">
+<td>AOF <code>appendfsync everysec</code></td>
+<td>Até ~1 s</td>
+<td>Médio</td>
+<td>Bom equilíbrio durabilidade/custo</td>
+</tr>
+<tr class="odd">
+<td>Snapshot (RDB) a cada 1 h</td>
+<td>Até 1 h</td>
+<td>Baixo (background)</td>
+<td>Restart rápido, cache que tolera perda de minutos</td>
+</tr>
+<tr class="even">
+<td>Sem persistência</td>
+<td>Tudo no restart</td>
+<td>Nenhum</td>
+<td>Dado puramente efêmero</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Escolha de persistência para cache.</strong> Se o Redis não é fonte da verdade e perder alguns minutos é aceitável, mas você quer evitar <em>cold cache</em> no restart com writes leves e carga rápida → <strong>RDB snapshots</strong> em intervalos. AOF <code>always</code> daria durabilidade máxima, mas com overhead por operação desnecessário aqui.</p>
+<p><strong>Multi-AZ para resiliência de zona.</strong> Escolhido na criação do banco, mantém primary e réplica em zonas diferentes; se uma zona cai, o failover automático promove a réplica e o tráfego continua.</p>
+<p><strong>Remote backup ≠ persistência.</strong> Quando a política de DR exige restaurar a partir de cópias agendadas armazenadas <em>fora</em> do deployment ativo, em object-storage suportado (S3, GCS, Azure Blob) → configure <strong>remote backup</strong> para um destino externo. AOF/RDB ficam no deployment ativo; Active-Passive é replicação contínua, não backup agendado.</p>
+<p><strong>Active-Passive (Replica Of).</strong> Um banco réplica continuamente sincronizado com a origem para DR, onde só a origem aceita writes e a réplica fica somente-leitura. Diferente de Active-Active, onde todas as regiões gravam.</p>
+<p><strong>Eviction quando a memória enche.</strong> A política depende do <code>maxmemory-policy</code>:</p>
+<ul>
+<li><code>allkeys-lru</code> — considera <strong>todas</strong> as chaves; remove as menos usadas. Ideal para cache com muitas chaves sem TTL, quando se prefere evictar a falhar writes.</li>
+<li><code>volatile-lru</code> — só remove chaves <strong>com TTL</strong>; arriscado se poucas chaves têm expiração.</li>
+<li><code>noeviction</code> — <strong>rejeita writes</strong> que excederiam o limite (leituras continuam). Trate todo dado como primário.</li>
+<li><code>volatile-ttl</code> — remove a chave com TTL mais próximo de expirar.</li>
+</ul>
+<h2 id="segurança">Segurança</h2>
+<p>Segurança no Redis Cloud opera em duas camadas: <strong>acesso ao console</strong> (quem administra a conta) e <strong>acesso ao database</strong> (quem e o quê pode rodar contra os dados).</p>
+<p><strong>Roles de console.</strong> O role <strong>Viewer</strong> é o de menor privilégio com acesso somente leitura — vê subscriptions e bancos sem alterar. <strong>Owner</strong> administra a conta, incluindo políticas de segurança como exigir <strong>MFA</strong> no login de usuários de contas locais (não-SSO). <strong>Manager</strong> fica entre os dois.</p>
+<p><strong>SSO quando já há IdP.</strong> Empresa que centraliza autenticação em um provedor (ex.: Okta) deve configurar <strong>SAML SSO</strong> para governar o acesso ao Redis Cloud pelo mesmo IdP. <strong>Converter um usuário existente para social login é irreversível</strong> — avise antes.</p>
+<p><strong>ACLs de database (modelo de segurança dos dados).</strong> Usuários são atribuídos a <strong>roles</strong>, e roles são definidos por <strong>regras de ACL</strong> que restringem quais comandos podem rodar e sobre quais chaves (por padrão de nome). É o mecanismo para dar a uma aplicação apenas comandos aprovados sobre um subconjunto de chaves.</p>
+<ul>
+<li>Depois de criar usuários/roles nomeados e atualizar a aplicação, <strong>desabilite o usuário default</strong> do banco — ele tem acesso amplo e é uma vulnerabilidade.</li>
+<li>No serviço gerenciado, as ACLs são suportadas, mas <strong>algumas operações de ACL são restritas</strong> porque a plataforma é gerenciada (diferente do OSS self-managed).</li>
+</ul>
+<p><strong>Endpoint público com segurança.</strong> Se é preciso manter o endpoint público por ora: <strong>habilite TLS</strong> (criptografia em trânsito) e <strong>restrinja por CIDR allow list</strong> (só IPs autorizados conectam). Nunca deixe público sem allow list.</p>
+<p><strong>Criptografia at-rest.</strong> Deployments do Redis Cloud são <strong>sempre criptografados em repouso</strong>; os dados são gravados em disco quando a persistência está habilitada. É independente de TLS (que protege o trânsito) e do tipo de endpoint.</p>
+<p><strong>Patching do SO.</strong> No modelo gerenciado, <strong>a Redis</strong> é responsável por operar e manter a infraestrutura, incluindo o patch dos sistemas operacionais subjacentes. O cliente cuida da configuração dos seus bancos e dados.</p>
+<h2 id="conectividade-privada">Conectividade privada</h2>
+<p>Todas as opções privadas são <strong>exclusivas do Pro</strong> — Essentials não oferece endpoint privado. O objetivo é tirar o tráfego do banco da internet pública, mantendo-o na rede interna do cloud provider.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Opção</th>
+<th>Modelo</th>
+<th>Tolera CIDR sobreposto?</th>
+<th>Exposição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VPC Peering</td>
+<td>VPC-para-VPC (ponto a ponto)</td>
+<td>Não — CIDRs devem ser distintos</td>
+<td>Acesso de rede irrestrito entre as duas VPCs</td>
+</tr>
+<tr class="even">
+<td>PrivateLink (AWS) / Private Service Connect (GCP)</td>
+<td>Endpoint de serviço</td>
+<td>Sim</td>
+<td>Só o endpoint do serviço necessário</td>
+</tr>
+<tr class="odd">
+<td>Transit Gateway (AWS)</td>
+<td>Hub-and-spoke regional</td>
+<td>Depende do roteamento</td>
+<td>Várias VPCs via hub central; mais flexível, mais caro</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>VPC peering e suas armadilhas.</strong> Exige intervalos CIDR <strong>não sobrepostos</strong>; se as faixas do Redis Cloud e da VPC da app colidem, o peering não se estabelece — causa comum de falha. Depois de iniciar o peering pelo Redis Cloud e <strong>aceitar a request na AWS</strong>, ainda falta <strong>atualizar as route tables</strong> da VPC da aplicação para que o CIDR da VPC do Redis Cloud roteie pela conexão; sem as rotas, o tráfego não chega. A limitação de segurança do peering é que ele cria confiança <strong>VPC-para-VPC</strong> (acesso de rede irrestrito entre as duas VPCs), não acesso limitado a um endpoint.</p>
+<p><strong>PrivateLink / Private Service Connect.</strong> Resolvem os dois incômodos do peering: toleram <strong>CIDRs sobrepostos</strong> (não dependem de roteamento entre VPCs) e expõem <strong>apenas o endpoint do serviço</strong>, não a VPC inteira. É a escolha quando a equipe de segurança recusa exposição VPC-para-VPC total ou quando há sobreposição de CIDR.</p>
+<p><strong>Transit Gateway.</strong> Modelo hub-and-spoke regional que conecta <strong>múltiplas VPCs</strong> ao Redis Cloud por um hub central. Mais flexível que o peering ponto a ponto, ao custo mais alto — a escolha quando se quer conectar muitas VPCs e paga-se pela flexibilidade.</p>
+<p><strong>Por que preferir privado em produção.</strong> Endpoints privados mantêm o tráfego na rede interna do provider em vez de expô-lo à internet pública — menor superfície de ataque. Quando a app roda no mesmo provider da subscription Pro, o endpoint privado é a recomendação direta.</p>
+<h2 id="observabilidade">Observabilidade</h2>
+<p>O Redis Cloud expõe métricas via <strong>endpoint Prometheus</strong>, e o fluxo pronto é <strong>Prometheus → Grafana</strong> com dashboards da Redis. Esse workflow é um recurso <strong>Pro</strong> — não está disponível em Essentials.</p>
+<p><strong>O endpoint de métricas é interno.</strong> O target correto do Prometheus é o <strong>endereço interno do cluster via HTTPS na porta 8070</strong> — não a URL do console, nem o endpoint público do banco, nem a REST API. Ele <strong>não é exposto na internet pública</strong>: para coletar, o Prometheus precisa rodar em uma rede que alcance o endereço interno pela <strong>conexão privada</strong> já configurada. Scrape a partir de um laptop fora da rede falha; o fix é mover o Prometheus para uma rede com essa conectividade.</p>
+<p><strong>Fluxo de montagem:</strong></p>
+<ol type="1">
+<li>Configurar conectividade privada (Pro).</li>
+<li>Posicionar o Prometheus em rede que alcance o endereço interno do cluster.</li>
+<li>Apontar o scrape para <code>https://&lt;endereço-interno&gt;:8070</code>.</li>
+<li>Com as métricas chegando, adicionar o <strong>Prometheus como data source no Grafana</strong>.</li>
+<li>Importar os <strong>dashboards prontos da Redis</strong> para status de banco e de subscription.</li>
+</ol>
+<p><strong>Para alerting e capacidade de longo prazo.</strong> Querendo alertas por threshold, visibilidade histórica de capacidade e correlação com o resto do stack → <strong>faça o scrape do endpoint Prometheus e envie as métricas para o stack de monitoramento/alerta externo</strong> da equipe. Isso integra o Redis à observabilidade existente, com retenção, alertas e correlação centralizados — melhor que depender do console ou de <code>redis-cli</code> em loop.</p>
+<blockquote>
+<p>Resumo dos erros comuns: usar a URL do console, o endpoint público ou a porta errada como target; tentar scrape da internet pública; ou esperar o workflow em Essentials.</p>
+</blockquote>
+<h2 id="automação-e-infraestrutura-como-código">Automação e infraestrutura como código</h2>
+<p><strong>A REST API é a base.</strong> A <strong>Redis Cloud REST API</strong> é a primeira a suportar recursos recém-lançados; os providers de IaC (Terraform, Pulumi) são construídos sobre ela e sempre têm um atraso até cobrir o novo recurso. Para automatizar uma capacidade nova antes do suporte de IaC existir, use a REST API.</p>
+<p><strong>Operações assíncronas e task polling.</strong> Um <code>POST</code> para criar uma subscription Pro retorna com sucesso e um <strong>Task ID</strong> (operação de longa duração). A forma correta de acompanhar até a conclusão é fazer <strong>polling em <code>GET /tasks/{taskId}</code></strong> até a task completar — não reenviar o <code>POST</code>, não inferir pela lista de subscriptions, não testar o endpoint.</p>
+<p><strong>CIDR allow list também protege a API key.</strong> Se um job de CI cria recursos a partir do laptop do engenheiro mas falha num runner compartilhado, a causa provável é que o <strong>IP do runner não está na CIDR allow list da API key</strong>. Apertar a segurança da chave restringe quais IPs podem usá-la.</p>
+<p><strong>Escolha da ferramenta de IaC.</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Necessidade</th>
+<th>Ferramenta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python / JavaScript, sem aprender HCL</td>
+<td><strong>Pulumi</strong></td>
+</tr>
+<tr class="even">
+<td>Ecossistema Terraform, HCL aceitável</td>
+<td><strong>Terraform</strong></td>
+</tr>
+<tr class="odd">
+<td>Automatizar recurso recém-lançado antes do provider</td>
+<td><strong>REST API</strong> direta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boas práticas de Terraform.</strong></p>
+<ul>
+<li>Rode <strong><code>terraform plan</code></strong> antes de provisionar para revisar (preview) o que será criado, alterado ou destruído.</li>
+<li>Para referenciar um objeto <strong>existente</strong> criado fora do módulo (ex.: um payment method), use um <strong><code>data source</code></strong> — não um <code>resource</code> (que cria e gerencia).</li>
+<li>Infraestrutura repetível, revisável antes da execução e versionada → gerencie com <strong>IaC (Terraform ou Pulumi)</strong>, não passos manuais no console.</li>
+</ul>
+<h2 id="estruturas-de-dados-e-modelagem">Estruturas de dados e modelagem</h2>
+<p>A escolha da estrutura segue o <strong>formato dos dados e o padrão de acesso</strong>, não a contagem de registros.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Estrutura</th>
+<th>Melhor para</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>String</strong></td>
+<td>Resultado pré-computado, response cacheado (JSON serializado)</td>
+<td>Lê/escreve como unidade; binary-safe; sem acesso a campo</td>
+</tr>
+<tr class="even">
+<td><strong>Hash</strong></td>
+<td>Objeto de campos planos (perfil: nome, email, tier)</td>
+<td><code>HGET</code>/<code>HSET</code> por campo sem ler o objeto todo; <code>HSETNX</code> grava só na 1ª vez</td>
+</tr>
+<tr class="odd">
+<td><strong>JSON</strong> (RedisJSON)</td>
+<td>Documento com objetos/arrays aninhados</td>
+<td>Lê/atualiza caminho <code>$.dimensions.weight</code>; preserva hierarquia</td>
+</tr>
+<tr class="even">
+<td><strong>Set</strong></td>
+<td>Usuários únicos, dedupe, membership</td>
+<td>Só valores únicos; <code>SISMEMBER</code> O</td>
+</tr>
+<tr class="odd">
+<td><strong>Sorted Set</strong></td>
+<td>Leaderboard, ranking por score</td>
+<td>Ordenação automática por score; <code>ZADD</code>/<code>ZRANGE</code></td>
+</tr>
+<tr class="even">
+<td><strong>Bitmap</strong></td>
+<td>Flag booleana por usuário em escala de milhões</td>
+<td>1 bit por usuário; máxima eficiência de memória</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Hash vs String para estoque:</strong> se o <code>stock</code> muda muito, o Hash vence porque atualiza o campo com <code>HSET</code>/<code>HINCRBY</code> sem deserializar e reescrever o registro inteiro.</li>
+<li><strong><code>HSET</code> e TTL:</strong> <code>HSET</code> modifica a chave existente e <strong>preserva o TTL</strong> — ao contrário de <code>SET</code> numa String, que recria a chave e descarta o TTL. Cuidado: reescrever com <code>SET</code> sem <code>EX</code>/<code>KEEPTTL</code> torna a chave permanente.</li>
+<li><strong><code>HSET</code> retorna só campos novos:</strong> criar 4 campos → retorna 4; atualizar um existente → retorna 0.</li>
+<li><strong><code>HDEL</code> do último campo apaga a chave:</strong> não existe Hash vazio no Redis.</li>
+<li><strong>JSONPath com <code>$</code>:</strong> pode retornar <strong>array de matches</strong> mesmo quando há um só valor; a app precisa extrair do array. <code>JSON.SET</code> com path aninhado atualiza só aquele campo; com <code>$</code> substitui o nó inteiro. <code>JSON.DEL $.tags</code> remove o campo por completo (não esvazia).</li>
+<li><strong><code>HMGET</code></strong> busca campos específicos de um Hash em um round trip (melhor que <code>HGETALL</code>, que traz tudo).</li>
+</ul>
+<p><strong>Modelar relacionamentos.</strong> O Redis não tem joins nem foreign keys. Use <strong>nomes de chave e estruturas</strong> para representar vínculos: padrões como <code>user:123:orders</code>, Sets com IDs de referência, Hashes com referências. E <strong>divida valores muito grandes</strong> (big keys) em pedaços lógicos por múltiplas chaves — big keys causam latência porque bloqueiam o shard single-threaded.</p>
+<h2 id="caching-cache-aside-invalidação-ttl">Caching: cache-aside, invalidação, TTL</h2>
+<p><strong>Cache-aside (lazy loading)</strong> é orquestrado pela aplicação, com o banco relacional como fonte da verdade. Em um cache miss, a sequência é:</p>
+<ol type="1">
+<li>App lê do Redis e recebe <strong>miss</strong>.</li>
+<li>App consulta o <strong>banco de dados</strong>.</li>
+<li>App <strong>grava o resultado no Redis</strong> (serializado, com TTL).</li>
+<li>App <strong>retorna</strong> o resultado ao caller.</li>
+</ol>
+<p>Não é o Redis que consulta o banco (isso seria read-through). Chaves evictadas ou expiradas simplesmente viram misses e são repopuladas no próximo read — a aplicação continua funcionando normalmente.</p>
+<p><strong>Invalidação na escrita: delete, não update.</strong> Ao mudar um dado no banco, <strong>delete a chave</strong> em vez de reescrever o cache. Deletar força o próximo read a repopular da fonte da verdade, evitando inconsistência no write-path. Reescrever o cache diretamente arrisca divergência (writes concorrentes, ou cache gravado enquanto o banco falha).</p>
+<p><strong>Armadilha de ordem (race condition).</strong> Se você deleta o cache <strong>antes</strong> de atualizar o banco, um <code>get</code> concorrente entre o delete e a escrita lê o valor <strong>antigo</strong> e re-cacheia. Resultado: dado stale. A ordem segura é <strong>atualizar o banco primeiro, depois invalidar o cache</strong>.</p>
+<p><strong>TTL e seu trade-off.</strong> Reduzir o TTL (ex.: 5 min → 15 s) deixa os dados mais frescos, mas <strong>derruba o hit rate</strong>: mais resultados expiram antes do reuso, mais leituras caem no banco. É troca de frescor por carga no banco.</p>
+<p><strong><code>EXPIRETIME</code> e códigos:</strong> <code>-1</code> = a chave existe mas não tem TTL (persistente); <code>-2</code> = a chave não existe; valor positivo = timestamp Unix de expiração. Um <code>GET</code> <strong>não</strong> reseta TTL.</p>
+<p><strong>Cache quente sob flash sale.</strong> Uma chave requisitada centenas de vezes por segundo, com até 60 s de staleness tolerável: use <strong>stale-while-revalidate com soft e hard TTL</strong> — serve o valor levemente stale enquanto <strong>um único worker</strong> atualiza em background. Mantém latência baixa e evita o <em>database spike</em> (só um worker vai ao banco). TTL jitter resolve expirações espalhadas entre chaves distintas, não o stampede de uma chave única; estender o TTL para horas violaria o limite de staleness.</p>
+<h2 id="cliente-redis-py">Cliente redis-py</h2>
+<p><strong>Decodificação de respostas.</strong> Por padrão o redis-py retorna <code>bytes</code>; <code>r.get(...)</code> devolve <code>b'Widget Pro'</code>. Para receber <code>str</code>, configure <strong><code>decode_responses=True</code></strong> no construtor. O cliente <strong>não</strong> decodifica automaticamente.</p>
+<p><strong>Connection pools.</strong> Um pool com <code>max_connections=N</code> é um <strong>limite rígido</strong> de conexões ativas simultâneas. Sob carga, quando as N conexões estão em uso, chamadas adicionais lançam <strong><code>ConnectionError</code></strong> — o pool se recusa a criar mais. Para fazer as threads <strong>esperarem</strong> por uma conexão livre em vez de falhar, use <strong><code>BlockingConnectionPool</code></strong> (o <code>ConnectionPool</code> padrão é fail-fast). <code>socket_timeout</code> e <code>decode_responses</code> não mudam esse comportamento.</p>
+<p><strong>Isolamento de databases.</strong> <code>SELECT</code> opera na <strong>conexão</strong>, não no objeto cliente. Com um pool compartilhado, emitir <code>SELECT 0</code>/<code>SELECT 1</code> antes de cada comando não é confiável (a conexão sorteada pode não ser a que recebeu o <code>SELECT</code>). O correto é <strong>criar clientes separados por database</strong> (<code>db=0</code>, <code>db=1</code>), cada um com seu pool.</p>
+<p><strong>Cliente assíncrono.</strong> <code>redis.asyncio.Redis</code> requer <strong>desconexão explícita</strong>: no shutdown, chame <strong><code>await client.aclose()</code></strong> — isso fecha o cliente e, por padrão, o pool interno. O event loop não faz cleanup automático.</p>
+<p><strong>Pipeline vs transação.</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Pipeline (<code>transaction=False</code>)</th>
+<th>Transação (<code>MULTI</code>/<code>EXEC</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Objetivo</td>
+<td>Reduzir round-trips agrupando comandos</td>
+<td>Execução atômica, sem interleaving</td>
+</tr>
+<tr class="even">
+<td>Atômico?</td>
+<td>Não — outros clientes podem intercalar</td>
+<td>Sim — enfileira e executa em bloco</td>
+</tr>
+<tr class="odd">
+<td>Quando usar</td>
+<td>Operações independentes (fetch + incr counter + check wishlist)</td>
+<td>Operações que precisam ser uma unidade</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pipeline <strong>não</strong> é atômico — é só batching de rede. Para três operações independentes que não dependem do resultado uma da outra, <code>pipeline(transaction=False)</code> é o ideal: ganha eficiência sem o overhead de uma transação. Pipelines suportam leituras e escritas.</p>
+<h2 id="protocolo-resp-e-fundamentos-do-core">Protocolo RESP e fundamentos do core</h2>
+<p><strong>RESP (REdis Serialization Protocol)</strong> é o protocolo aberto e padrão de comunicação cliente-servidor. É <strong>prefixado por tipo</strong>: o primeiro byte indica o tipo no wire — <code>+</code> simple string, <code>-</code> erro, <code>:</code> inteiro, <code>$</code> bulk string, <code>*</code> array. Isso permite ao parser saber como ler cada resposta.</p>
+<ul>
+<li>Clientes enviam comandos como <strong>arrays de bulk strings</strong>: <code>SET mykey myvalue</code> vira um array de três bulk strings (<code>SET</code>, <code>mykey</code>, <code>myvalue</code>).</li>
+<li>RESP é legível e pode ser inspecionado com ferramentas de rede padrão (tcpdump, Wireshark). <strong>Não criptografa</strong> — TLS é configurado à parte.</li>
+</ul>
+<p><strong>Modelo de execução.</strong> O Redis executa comandos em uma <strong>única thread principal</strong> (não em paralelo). Operações individuais como <code>RPUSH</code>/<code>LPUSH</code> (append a lista), <code>INCR</code> (incrementar contador) e <code>UNLINK</code> (remover chave) são <strong>atômicas</strong>.</p>
+<p><strong>Transações.</strong> <code>MULTI</code> <strong>enfileira</strong> comandos; <code>EXEC</code> os executa sequencialmente, sem interleaving de outros clientes (atômico). O Redis <strong>não tem rollback</strong> estilo SQL — se um comando falha na execução, os demais ainda rodam. <code>MULTI</code> não bloqueia outros clientes; apenas inicia o enfileiramento naquela conexão.</p>
+<p><strong>Pipeline não é atômico.</strong> Executar comandos em pipeline só agrupa para reduzir round-trips; outros clientes podem intercalar e não há garantia de atomicidade do conjunto (para isso, <code>MULTI</code>/<code>EXEC</code>).</p>
+<p><strong>Fundamentos de memória e chaves.</strong></p>
+<ul>
+<li>O Redis guarda dados <strong>primariamente em RAM</strong> → latência menor que bancos em disco.</li>
+<li>Suporta <strong>persistência configurável</strong> (RDB/AOF) para sobreviver a restart.</li>
+<li>Chaves são <strong>binary-safe</strong>, limite padrão de <strong>512 MB</strong>: uma string vazia, bytes de um PDF de 120 KB, um emoji e uma chave de 512 MB são válidas; um dump de ~1 GB <strong>excede</strong> o limite.</li>
+</ul>
+<p><strong>Comportamento sob <code>maxmemory</code>.</strong> Quando o limite é atingido, a ação depende da política (<code>allkeys-lru</code>, <code>noeviction</code>, etc. — ver §5). Com <code>noeviction</code>, writes falham mas leituras continuam.</p>
+<h2 id="matriz-de-competências-hard-skills">Matriz de competências (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Entender RAM vs disco, RESP, atomicidade, tipos de dados básicos; criar um banco Essentials; ler/escrever com <code>redis-cli</code> e <code>redis-py</code>; TTL e <code>EXPIRETIME</code></td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Escolher a estrutura certa (String/Hash/JSON/Set/Sorted Set/Bitmap); implementar cache-aside com invalidação correta; configurar persistência (AOF/RDB) e eviction; connection pools no redis-py; <code>MULTI</code>/<code>EXEC</code> vs pipeline</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Dimensionar sharding por memória × throughput; hash tags para transações clusterizadas; OSS Cluster API e clientes cluster-aware; Multi-AZ e failover; escolher plano e isolar subscriptions; stale-while-revalidate</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Projetar conectividade privada (peering vs PrivateLink/PSC vs Transit Gateway) resolvendo CIDR e exposição; Active-Active multi-região com CRDTs; observabilidade via Prometheus/Grafana integrada ao stack; automação com REST API + Terraform/Pulumi; ACLs e SSO/MFA enterprise</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Competências transversais do operador.</strong></p>
+<ul>
+<li><strong>Projetar:</strong> escolher plano, topologia, persistência e conectividade a partir de requisitos de memória, throughput, durabilidade e segurança.</li>
+<li><strong>Implementar:</strong> provisionar via console ou IaC; configurar HA, backup, ACLs e endpoints.</li>
+<li><strong>Administrar:</strong> gerir usuários/roles, SSO/MFA, allow lists, rotação do usuário default.</li>
+<li><strong>Otimizar:</strong> ajustar Query Performance Factor, dividir big keys, afinar TTL e eviction, escalar throughput independente de memória.</li>
+<li><strong>Diagnosticar:</strong> ler métricas do Prometheus, identificar contenção de subscription, race conditions de cache, falhas de peering por CIDR, erros de pool no cliente.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shard</td>
+<td>Fragmento</td>
+<td>Processo Redis single-threaded que detém um subconjunto dos 16.384 hash slots</td>
+</tr>
+<tr class="even">
+<td>Hash slot</td>
+<td>Slot de hash</td>
+<td>Uma das 16.384 posições para onde <code>CRC16(key) mod 16384</code> mapeia uma chave</td>
+</tr>
+<tr class="odd">
+<td>Hash tag</td>
+<td>Tag de hash</td>
+<td>Parte da chave entre <code>{}</code> usada no cálculo do slot, para co-localizar chaves no mesmo shard</td>
+</tr>
+<tr class="even">
+<td>DMC Proxy</td>
+<td>Proxy DMC</td>
+<td>Data Management Controller; roteia comandos do endpoint único ao shard correto</td>
+</tr>
+<tr class="odd">
+<td>OSS Cluster API</td>
+<td>—</td>
+<td>Modo em que o cliente fala direto com os shards e precisa ser cluster-aware</td>
+</tr>
+<tr class="even">
+<td>Cluster-aware client</td>
+<td>Cliente ciente de cluster</td>
+<td>Cliente que entende hash slots e segue redirects <code>MOVED</code>/<code>ASK</code></td>
+</tr>
+<tr class="odd">
+<td>Subscription</td>
+<td>Assinatura</td>
+<td>Unidade de billing e infraestrutura que contém databases</td>
+</tr>
+<tr class="even">
+<td>Active-Active</td>
+<td>—</td>
+<td>Deployment multi-região gravável em todas as regiões, via CRDTs</td>
+</tr>
+<tr class="odd">
+<td>CRDT</td>
+<td>—</td>
+<td>Conflict-free Replicated Data Type; estrutura que converge sem conflito entre réplicas</td>
+</tr>
+<tr class="even">
+<td>Multi-AZ</td>
+<td>—</td>
+<td>Primary e réplica em zonas de disponibilidade distintas, numa região</td>
+</tr>
+<tr class="odd">
+<td>Replica shard</td>
+<td>Shard réplica</td>
+<td>Cópia de um primary para failover e leitura; não aumenta capacidade de escrita</td>
+</tr>
+<tr class="even">
+<td>AOF</td>
+<td>—</td>
+<td>Append-Only File; persistência que registra cada write</td>
+</tr>
+<tr class="odd">
+<td>RDB</td>
+<td>—</td>
+<td>Snapshot point-in-time da memória em disco</td>
+</tr>
+<tr class="even">
+<td>Eviction</td>
+<td>Despejo</td>
+<td>Remoção de chaves quando a memória atinge <code>maxmemory</code></td>
+</tr>
+<tr class="odd">
+<td>Remote backup</td>
+<td>Backup remoto</td>
+<td>Cópias agendadas em object-storage externo para DR</td>
+</tr>
+<tr class="even">
+<td>Active-Passive (Replica Of)</td>
+<td>—</td>
+<td>Réplica somente-leitura continuamente sincronizada com a origem</td>
+</tr>
+<tr class="odd">
+<td>ACL</td>
+<td>—</td>
+<td>Access Control List; regras de comandos e chaves por role/usuário</td>
+</tr>
+<tr class="even">
+<td>CIDR allow list</td>
+<td>Lista de permissão CIDR</td>
+<td>Conjunto de IPs/faixas autorizados a conectar</td>
+</tr>
+<tr class="odd">
+<td>VPC Peering</td>
+<td>—</td>
+<td>Conexão privada VPC-para-VPC; exige CIDRs não sobrepostos</td>
+</tr>
+<tr class="even">
+<td>PrivateLink / PSC</td>
+<td>—</td>
+<td>Endpoint de serviço privado; tolera CIDR sobreposto, expõe só o serviço</td>
+</tr>
+<tr class="odd">
+<td>Transit Gateway</td>
+<td>—</td>
+<td>Hub regional que conecta várias VPCs ao Redis Cloud</td>
+</tr>
+<tr class="even">
+<td>Query Performance Factor</td>
+<td>—</td>
+<td>Ajuste que adiciona poder de processamento de queries de Search and Query</td>
+</tr>
+<tr class="odd">
+<td>RESP</td>
+<td>—</td>
+<td>REdis Serialization Protocol; protocolo wire prefixado por tipo</td>
+</tr>
+<tr class="even">
+<td>Cache-aside</td>
+<td>—</td>
+<td>Padrão em que a app lê o cache, e no miss consulta o banco e repopula</td>
+</tr>
+<tr class="odd">
+<td>Stale-while-revalidate</td>
+<td>—</td>
+<td>Servir valor levemente stale enquanto um worker o atualiza em background</td>
+</tr>
+<tr class="even">
+<td>TTL</td>
+<td>Tempo de vida</td>
+<td>Prazo após o qual a chave expira</td>
+</tr>
+<tr class="odd">
+<td>Big key</td>
+<td>Chave grande</td>
+<td>Valor muito grande que causa latência por bloquear o shard</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<p><strong>Trilha de estudo em quatro fases.</strong></p>
+<ol type="1">
+<li><strong>Core e estruturas</strong> — tipos de dados, RESP, atomicidade, <code>MULTI</code>/<code>EXEC</code>, TTL. Pratique no <code>redis-cli</code> e com <code>redis-py</code>. Lacuna a fechar: Auto Tiering (Redis on Flash).</li>
+<li><strong>Operação de plataforma</strong> — criar subscriptions Essentials e Pro, dimensionar sharding, Multi-AZ, persistência, eviction, remote backup. Lacuna: limites de rate/connection por plano, billing por uso.</li>
+<li><strong>Segurança e conectividade</strong> — ACLs e roles, SSO/MFA, TLS, criptografia at-rest; peering vs PrivateLink/PSC vs Transit Gateway, resolução de CIDR. Lacuna: migração de dados com RIOT.</li>
+<li><strong>Automação e observabilidade</strong> — REST API e task polling, Terraform (<code>plan</code>, <code>data source</code>) e Pulumi; Prometheus na porta 8070, Grafana e dashboards; Active-Active com CRDTs.</li>
+</ol>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Projeto</th>
+<th>Problema de negócio</th>
+<th>Exercita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cache-aside para catálogo</td>
+<td>Reduzir carga no banco relacional em página de produto</td>
+<td>Cache-aside, invalidação por delete, TTL, stale-while-revalidate</td>
+</tr>
+<tr class="even">
+<td>Leaderboard em tempo real</td>
+<td>Ranking de jogadores que atualiza com frequência</td>
+<td>Sorted Set, throughput independente de memória</td>
+</tr>
+<tr class="odd">
+<td>Sessões efêmeras</td>
+<td>Store de sessão reconstruível, menor custo</td>
+<td>Dimensionar sem persistência, eviction <code>allkeys-lru</code></td>
+</tr>
+<tr class="even">
+<td>Plataforma multi-região</td>
+<td>App gravável em duas regiões</td>
+<td>Active-Active, CRDTs, Pro + Custom settings</td>
+</tr>
+<tr class="odd">
+<td>IaC do ambiente</td>
+<td>Dev/QA/prod versionados e repetíveis</td>
+<td>Terraform/Pulumi, subscriptions isoladas, REST API</td>
+</tr>
+<tr class="even">
+<td>Observabilidade integrada</td>
+<td>Alertas e capacidade de longo prazo</td>
+<td>Scrape do Prometheus → stack externo, dashboards Grafana</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fontes-e-trilha-oficial">Fontes e trilha oficial</h3>
+<ul>
+<li><a href="https://university.redis.io/">Redis University</a> — cursos e trilha de certificação</li>
+<li><a href="https://redis.io/docs/latest/operate/rc/">Redis Cloud docs</a> — subscriptions, conectividade, segurança, observabilidade</li>
+<li><a href="https://redis.io/docs/latest/operate/rc/api/">Redis Cloud REST API</a> — automação e task polling</li>
+<li><a href="https://redis.io/docs/latest/develop/data-types/">Redis data types</a> — estruturas e comandos</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="redis-associate-developer.html"><small>← Anterior</small><strong>Redis Associate Developer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

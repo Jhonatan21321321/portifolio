@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Identidade e acesso, perímetros de rede, proteção de dados, operações de segurança e conformidade.">
+  <title>Professional Cloud Security Engineer | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Google Cloud</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/GCP-cloud-security-engineer.png" alt="Selo Professional Cloud Security Engineer" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Google Cloud · Professional Cloud Security Engineer</p>
+        <h1>Professional Cloud Security Engineer</h1>
+        <p class="art-desc">Identidade e acesso, perímetros de rede, proteção de dados, operações de segurança e conformidade.</p>
+        <div class="art-meta"><span>16 min de leitura</span><span>8 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/98d51fbb-7359-4831-bd4e-6520e9247a0a/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de domínios</a></li><li class="l2"><a href="#deep-technical-knowledge">Deep Technical Knowledge</a></li><li class="l3"><a href="#hierarquia-de-recursos-iam-e-organization-policy">Hierarquia de recursos, IAM e Organization Policy</a></li><li class="l3"><a href="#federação-de-identidade-workforce-vs-workload">Federação de identidade: Workforce vs Workload</a></li><li class="l3"><a href="#autenticação-forte-sessões-e-acesso-contextual">Autenticação forte, sessões e acesso contextual</a></li><li class="l3"><a href="#vpc-service-controls-vpc-sc">VPC Service Controls (VPC-SC)</a></li><li class="l3"><a href="#firewalls-vpc-e-hierárquico-cloud-ngfw">Firewalls (VPC e hierárquico), Cloud NGFW</a></li><li class="l3"><a href="#cloud-armor-cloud-ids-packet-mirroring">Cloud Armor, Cloud IDS, Packet Mirroring</a></li><li class="l3"><a href="#acesso-privado-a-apis-e-proxies">Acesso privado a APIs e proxies</a></li><li class="l3"><a href="#cloud-kms-cmek-csek-ekm-hsm">Cloud KMS, CMEK, CSEK, EKM, HSM</a></li><li class="l3"><a href="#sensitive-data-protection-cloud-dlp">Sensitive Data Protection (Cloud DLP)</a></li><li class="l3"><a href="#confidential-computing">Confidential Computing</a></li><li class="l3"><a href="#supply-chain-binary-authorization-artifact-registry-scanning">Supply chain: Binary Authorization, Artifact Registry, scanning</a></li><li class="l3"><a href="#logging-siem-e-detecção">Logging, SIEM e detecção</a></li><li class="l3"><a href="#conformidade-e-soberania">Conformidade e soberania</a></li><li class="l3"><a href="#segurança-de-ia-generativa-vertex-ai--gemini">Segurança de IA generativa (Vertex AI / Gemini)</a></li><li class="l3"><a href="#pki-e-certificados">PKI e certificados</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a></li><li class="l3"><a href="#projeto-a--landing-zone-segura-com-guardrails">Projeto A — Landing zone segura com guardrails</a></li><li class="l3"><a href="#projeto-b--perímetro-de-dados-com-vpc-sc-para-bigqueryvertex-ai">Projeto B — Perímetro de dados com VPC-SC para BigQuery/Vertex AI</a></li><li class="l3"><a href="#projeto-c--pipeline-cicd-sem-chaves--supply-chain">Projeto C — Pipeline CI/CD sem chaves + supply chain</a></li><li class="l3"><a href="#projeto-d--chatbot-interno-com-ia-protegida">Projeto D — Chatbot interno com IA protegida</a></li><li class="l3"><a href="#projeto-e--conformidade-regional-eu-e-soberania">Projeto E — Conformidade regional (EU) e soberania</a></li><li class="l3"><a href="#projeto-f--acesso-de-terceiros-via-federação">Projeto F — Acesso de terceiros via federação</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#referências-confirme-sempre-as-páginas-atuais">Referências (confirme sempre as páginas atuais)</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de domínios</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#deep-technical-knowledge">Deep Technical Knowledge</a><ul><li><a href="#hierarquia-de-recursos-iam-e-organization-policy">Hierarquia de recursos, IAM e Organization Policy</a></li><li><a href="#federação-de-identidade-workforce-vs-workload">Federação de identidade: Workforce vs Workload</a></li><li><a href="#autenticação-forte-sessões-e-acesso-contextual">Autenticação forte, sessões e acesso contextual</a></li><li><a href="#vpc-service-controls-vpc-sc">VPC Service Controls (VPC-SC)</a></li><li><a href="#firewalls-vpc-e-hierárquico-cloud-ngfw">Firewalls (VPC e hierárquico), Cloud NGFW</a></li><li><a href="#cloud-armor-cloud-ids-packet-mirroring">Cloud Armor, Cloud IDS, Packet Mirroring</a></li><li class="mais">+9 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</a><ul><li><a href="#projeto-a--landing-zone-segura-com-guardrails">Projeto A — Landing zone segura com guardrails</a></li><li><a href="#projeto-b--perímetro-de-dados-com-vpc-sc-para-bigqueryvertex-ai">Projeto B — Perímetro de dados com VPC-SC para BigQuery/Vertex AI</a></li><li><a href="#projeto-c--pipeline-cicd-sem-chaves--supply-chain">Projeto C — Pipeline CI/CD sem chaves + supply chain</a></li><li><a href="#projeto-d--chatbot-interno-com-ia-protegida">Projeto D — Chatbot interno com IA protegida</a></li><li><a href="#projeto-e--conformidade-regional-eu-e-soberania">Projeto E — Conformidade regional (EU) e soberania</a></li><li><a href="#projeto-f--acesso-de-terceiros-via-federação">Projeto F — Acesso de terceiros via federação</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#referências-confirme-sempre-as-páginas-atuais">Referências (confirme sempre as páginas atuais)</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de domínios</h2>
+<ol type="1">
+<li><strong>Configuring access</strong> — Cloud Identity, IAM, federação, service accounts, org policies, hierarquia.</li>
+<li><strong>Securing communications and establishing boundary protection</strong> — VPC, firewall, VPC-SC, Cloud Armor, IDS, NAT, proxy, conectividade híbrida, certificados.</li>
+<li><strong>Ensuring data protection</strong> — KMS, CMEK/CSEK/EKM, Sensitive Data Protection, Confidential Computing, segredos, storage/BigQuery.</li>
+<li><strong>Managing operations</strong> — logging, monitoring, SCC, vulnerabilidades, supply chain, resposta a incidentes.</li>
+<li><strong>Supporting compliance requirements</strong> — Assured Workloads, Access Transparency/Approval, residência, auditoria, normas (PCI, GDPR, etc.).</li>
+</ol>
+<h2 id="deep-technical-knowledge">Deep Technical Knowledge</h2>
+<p>Cada tópico segue: definição, por que existe, funcionamento, componentes, uso, boas práticas, limitações, alternativas.</p>
+<h3 id="hierarquia-de-recursos-iam-e-organization-policy">Hierarquia de recursos, IAM e Organization Policy</h3>
+<ul>
+<li><strong>Definição:</strong> recursos Google Cloud formam uma árvore (Organization → Folders → Projects → recursos). IAM policies e org policies são <strong>herdadas</strong> para baixo.</li>
+<li><strong>IAM:</strong> <code>principal + role + resource (+ condition)</code>. Policies são <strong>aditivas</strong> (permissões somadas ao descer). Para negar, use <strong>IAM Deny policies</strong>.</li>
+<li><strong>Org Policy:</strong> <em>constraints</em> que limitam <strong>o que pode ser configurado</strong> (não quem). Exemplos: <code>iam.allowedPolicyMemberDomains</code>, <code>gcp.resourceLocations</code>, <code>gcp.restrictServiceUsage</code>, <code>gcp.restrictNonCmekServices</code> / <code>gcp.restrictCmekCryptoKeyProjects</code>, <code>compute.restrictSharedVPCHostProjects</code>, <code>run.allowedBinaryAuthorizationPolicies</code>.</li>
+<li><strong>Herança de org policy:</strong> por padrão a policy do filho <strong>combina/substitui</strong> conforme a constraint; <code>inheritFromParent</code> (em constraints de lista) controla se valores do pai são herdados; <code>reset</code> volta ao padrão. Saber se a pasta herda ou não do pai define a resposta.</li>
+<li><strong>Boas práticas:</strong> aplicar no <strong>menor nível que cubra o requisito</strong> (pasta para escopo parcial, organização para regra global); grupos em vez de usuários; papéis predefinidos/custom mínimos; evitar roles básicos (Owner/Editor); IAM Recommender para remover excesso.</li>
+<li><strong>Limitações:</strong> org policy não substitui IAM; constraints só atuam em criação/alteração (podem não corrigir recursos existentes — exige migrar instâncias já criadas).</li>
+<li><strong>Exemplo:</strong></li>
+</ul>
+<pre class="bash"><code>gcloud resource-manager org-policies set-policy policy.yaml --folder=FOLDER_ID
+# policy.yaml
+constraint: constraints/gcp.resourceLocations
+listPolicy:
+  allowedValues:
+    - in:eu-locations</code></pre>
+<h3 id="federação-de-identidade-workforce-vs-workload">Federação de identidade: Workforce vs Workload</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Workforce Identity Federation</th>
+<th>Workload Identity Federation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quem</td>
+<td>Pessoas (funcionários, parceiros, fornecedores)</td>
+<td>Cargas/aplicações (GitHub Actions, AWS, Azure, K8s externos)</td>
+</tr>
+<tr class="even">
+<td>Resultado</td>
+<td>Acesso ao console/gcloud/APIs sem criar usuários no Cloud Identity</td>
+<td>Troca de token do IdP por credencial curta de service account, <strong>sem chave</strong></td>
+</tr>
+<tr class="odd">
+<td>Mecanismos</td>
+<td>OIDC/SAML, <strong>attribute mapping com CEL</strong>, pool + provider</td>
+<td>Pool + provider, <code>attribute.condition</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Por que existe:</strong> evitar sincronizar/gerenciar identidades duplicadas e eliminar <strong>service account keys</strong> (credencial de longa duração, risco de vazamento).</li>
+<li><strong>Funcionamento:</strong> o IdP emite token → STS do Google valida → mapeia atributos (<code>google.subject</code>, <code>attribute.*</code>) → concede acesso via IAM em <code>principalSet://...</code>.</li>
+<li><strong>Boas práticas:</strong> <code>attribute.condition</code> restringindo repositório/branch no GitHub; sessão curta; mapear grupos do IdP para papéis IAM.</li>
+<li><strong>Exemplo (GitHub):</strong></li>
+</ul>
+<pre class="bash"><code>gcloud iam workload-identity-pools create gh-pool --location=global
+gcloud iam workload-identity-pools providers create-oidc gh-prov \
+  --location=global --workload-identity-pool=gh-pool \
+  --issuer-uri=&quot;https://token.actions.githubusercontent.com&quot; \
+  --attribute-mapping=&quot;google.subject=assertion.sub,attribute.repository=assertion.repository&quot; \
+  --attribute-condition=&quot;assertion.repository==&#39;org/repo&#39;&quot;</code></pre>
+<h3 id="autenticação-forte-sessões-e-acesso-contextual">Autenticação forte, sessões e acesso contextual</h3>
+<ul>
+<li><strong>MFA:</strong> ordem de força contra phishing/MitM: <strong>chave FIDO2/security key</strong> &gt; app/prompt &gt; TOTP &gt; SMS/voz. Security keys validam o domínio de origem, então páginas falsas não obtêm a resposta.</li>
+<li><strong>Session control (reauthentication):</strong> define a frequência de reautenticação de usuários para console/CLI. Diferente de constraints de service account (tempo de vida de chaves/credenciais).</li>
+<li><strong>Context-Aware Access / BeyondCorp Enterprise:</strong> decisões por <strong>identidade + contexto</strong> (dispositivo, certificado, IP, localização). Componentes: <strong>Access Context Manager</strong> (access policies, access levels), <strong>Endpoint Verification</strong>..</li>
+<li><strong>Access policy com escopo (scoped):</strong> permite delegar administração ao nível de pasta/projeto, evitando conceder controle da policy da organização.</li>
+</ul>
+<h3 id="vpc-service-controls-vpc-sc">VPC Service Controls (VPC-SC)</h3>
+<ul>
+<li><strong>Definição:</strong> perímetro de <strong>API</strong> em torno de projetos/serviços para mitigar <strong>exfiltração</strong> e acesso não autorizado a serviços gerenciados (BigQuery, Cloud Storage, Vertex AI...).</li>
+<li><strong>Funcionamento:</strong> requisições a serviços protegidos são avaliadas contra o perímetro; <strong>ingress/egress rules</strong> liberam exceções por identidade, origem, access level e serviço; <strong>dry-run</strong> para testar.</li>
+<li><strong>Componentes:</strong> Access Policy (org ou scoped), Service Perimeter, Access Levels (IP, dispositivo, geolocalização), ingress/egress rules, bridges.</li>
+<li><strong>Casos:</strong> (Vertex AI), (BigQuery por pasta), (admin só de certos países), (BigQuery só de IPs autorizados).</li>
+<li><strong>Boas práticas:</strong> começar em <strong>dry-run</strong>, monitorar violações em Cloud Logging, perímetros por ambiente, regras mínimas.</li>
+<li><strong>Limitações:</strong> não protege tráfego de rede L3/L4 (isso é firewall); alguns serviços têm restrições; complexidade de exceções.</li>
+<li><strong>Diferença chave:</strong> VPC-SC controla <strong>chamadas de API</strong>; firewall controla <strong>pacotes</strong>; IAM controla <strong>quem</strong>; org policy controla <strong>o que pode ser configurado</strong>.</li>
+</ul>
+<h3 id="firewalls-vpc-e-hierárquico-cloud-ngfw">Firewalls (VPC e hierárquico), Cloud NGFW</h3>
+<ul>
+<li><strong>Camadas:</strong> hierarchical firewall policy (organização/pasta) → VPC firewall rules/policies (rede) → regional policies.</li>
+<li><strong>Ações:</strong> <code>allow</code>, <code>deny</code>, <code>go_to_next</code> (delegar ao próximo nível,, <code>apply_security_profile_group</code> (NGFW Enterprise/IPS).</li>
+<li><strong>FQDN e geolocalização</strong> em regras, citado também como alternativas).</li>
+<li><strong>Boas práticas:</strong> deny-all explícito de egress em ambientes sensíveis + allowlist por FQDN; delegar regras de time via <code>go_to_next</code>; tags seguras (secure tags) em vez de tags de rede.</li>
+<li>** (Cloud Run + egress):** controle granular de saída em ambientes não produtivos combinando hierarchical deny na pasta, allowlists FQDN por VPC e Cloud NAT.</li>
+</ul>
+<h3 id="cloud-armor-cloud-ids-packet-mirroring">Cloud Armor, Cloud IDS, Packet Mirroring</h3>
+<ul>
+<li><strong>:</strong> firewall de VPC não vê IP original de cliente atrás de proxy LB; Cloud Armor aplica no backend service.</li>
+<li><strong>:</strong> ajustar <strong>somente assinaturas ruidosas</strong> (severidade/exceções) após analisar logs preserva cobertura.</li>
+<li><strong>Limitações:</strong> IDS é detecção (combine com firewall/Cloud Armor para prevenção); Packet Mirroring aumenta tráfego e custo.</li>
+</ul>
+<h3 id="acesso-privado-a-apis-e-proxies">Acesso privado a APIs e proxies</h3>
+<ul>
+<li><strong>Private Google Access (PGA):</strong> VMs <strong>sem IP externo</strong> acessam APIs Google pela rede interna, habilitado <strong>por sub-rede</strong>.</li>
+<li><strong>PGA para on-premises:</strong> hosts alcançam APIs via Interconnect/VPN usando DNS para <code>private.googleapis.com</code> (199.36.153.8/30) ou <code>restricted.googleapis.com</code> (199.36.153.4/30, compatível com VPC-SC).</li>
+<li><strong>Private Service Connect:</strong> endpoints privados para APIs Google ou serviços publicados.</li>
+<li><strong>Cloud NAT:</strong> egress para internet sem IP externo (<strong>não</strong> é acesso privado a APIs Google).</li>
+<li><strong>Secure Web Proxy (SWP):</strong> proxy de saída gerenciado com políticas por URL/identidade/TLS inspection. Em modo <strong>explícito</strong>, o cliente precisa apontar para o endereço do proxy.</li>
+</ul>
+<h3 id="cloud-kms-cmek-csek-ekm-hsm">Cloud KMS, CMEK, CSEK, EKM, HSM</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Modelo</th>
+<th>Chave</th>
+<th>Gerenciamento</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Padrão Google</td>
+<td>Google</td>
+<td>Google</td>
+<td>Padrão, sem controle adicional</td>
+</tr>
+<tr class="even">
+<td><strong>CMEK</strong></td>
+<td>Cloud KMS na sua conta</td>
+<td>Você controla rotação, desabilitar/destruir, IAM, localização</td>
+<td>Conformidade, revogação, chaves regionais</td>
+</tr>
+<tr class="odd">
+<td><strong>CSEK</strong></td>
+<td>Você fornece a chave na requisição</td>
+<td>Você guarda; Google não a armazena</td>
+<td>Apenas Cloud Storage/Compute Engine; maior carga operacional</td>
+</tr>
+<tr class="even">
+<td><strong>Cloud EKM</strong></td>
+<td>Chave fica em sistema <strong>externo</strong></td>
+<td>Parceiro/seu KMS; Google usa por requisição</td>
+<td>Separação de provedor, soberania</td>
+</tr>
+<tr class="odd">
+<td>Cloud HSM</td>
+<td>HSM FIPS 140-2 L3</td>
+<td>Gerenciado</td>
+<td>Requisito de hardware</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Key Access Justifications (KAJ):</strong> com EKM, cada requisição de uso inclui uma <strong>justificativa</strong>; o sistema externo pode <strong>aprovar/negar</strong>.</li>
+<li><strong>Access Approval ≠ KAJ:</strong> Access Approval aprova acesso humano de <strong>pessoal do Google</strong> a dados/configs; KAJ trata de <strong>uso criptográfico da chave</strong>.</li>
+<li><strong>Org policies para CMEK:</strong> <code>restrictNonCmekServices</code> (exige CMEK em serviços listados), <code>restrictCmekCryptoKeyProjects</code> (quais projetos fornecem chaves).</li>
+<li><strong>Boas práticas:</strong> projeto dedicado de chaves, key rings regionais, rotação automática, separação de funções (admin de chave ≠ usuário de chave), Cloud Audit Logs de dados de KMS.</li>
+<li><strong>Riscos:</strong> destruir chave = perda irreversível de dados; EKM tem latência e dependência de disponibilidade externa.</li>
+</ul>
+<h3 id="sensitive-data-protection-cloud-dlp">Sensitive Data Protection (Cloud DLP)</h3>
+<ul>
+<li><strong>Funções:</strong> <strong>inspeção</strong> (infoTypes, likelihood), <strong>de-identificação</strong> (mascaramento, tokenização, FPE, hashing, bucketing), <strong>análise de risco</strong>, <strong>discovery</strong> contínuo (perfis de dados, também de segredos).</li>
+<li><strong>Uso em IA:</strong> inspecionar/transformar prompts e respostas antes/depois do modelo.</li>
+<li><strong>Uso em ingestão:</strong> inspecionar <strong>antes</strong> de gravar para impedir persistência de PII.</li>
+<li><strong>Segredos em env vars:</strong> discovery e perfis; complemente com <strong>Secret Manager</strong> (remoção de segredos de código/configuração).</li>
+<li><strong>Boas práticas:</strong> de-id na borda, templates reutilizáveis, resultado em BigQuery/SCC, acesso mínimo aos achados.</li>
+<li><strong>Limitações:</strong> falsos positivos/negativos, custo por volume, latência em fluxo síncrono.</li>
+</ul>
+<h3 id="confidential-computing">Confidential Computing</h3>
+<ul>
+<li><strong>Problema:</strong> dados em <strong>uso</strong> (memória) ficam em claro na RAM; admins/hipervisor poderiam acessar.</li>
+<li><strong>Solução:</strong> Confidential VMs (AMD SEV/SEV-SNP, Intel TDX) criptografam memória por hardware; <strong>Confidential GKE Nodes</strong>, Confidential Dataflow/Dataproc etc.</li>
+<li><strong>:</strong> requisito "dados em uso, proteger de administradores privilegiados" → Confidential Computing. IAM/VPC-SC não protegem memória.</li>
+<li><strong>Limitações:</strong> suporte por tipo de máquina/região, overhead modesto, não substitui criptografia em repouso/trânsito.</li>
+</ul>
+<h3 id="supply-chain-binary-authorization-artifact-registry-scanning">Supply chain: Binary Authorization, Artifact Registry, scanning</h3>
+<ul>
+<li><strong>Binary Authorization:</strong> política de admissão para <strong>GKE, Cloud Run, Anthos</strong>: só implanta imagens com <strong>attestations</strong> exigidas e pode usar resultado de vulnerability scanning.</li>
+<li><strong>Fluxo típico:</strong> build (Cloud Build) → scan (Artifact Analysis/Container Analysis) → attestor assina se OK → admissão valida assinatura.</li>
+<li><strong>Cloud Run:</strong> habilitar BinAuthz no serviço/job e <strong>impor por org policy</strong> (<code>run.allowedBinaryAuthorizationPolicies</code>) para os desenvolvedores não contornarem. <strong>Breakglass</strong> existe para emergências, mas contorna a política (usar com auditoria).</li>
+<li><strong>Boas práticas:</strong> assinar por ambiente, dry-run primeiro, imagens por digest, SBOM, provenance (SLSA).</li>
+</ul>
+<h3 id="logging-siem-e-detecção">Logging, SIEM e detecção</h3>
+<ul>
+<li><strong>Log Router:</strong> logs passam por <strong>sinks</strong> com filtros → destinos: Logging buckets, BigQuery, Cloud Storage, <strong>Pub/Sub</strong> (integra SIEM em quase tempo real,, outro projeto. Exclusion filters evitam ingestão/custo.</li>
+<li><strong>Sinks padrão:</strong> <code>_Required</code> (não editável, Admin Activity) e <code>_Default</code>. Para mudar o destino do <code>_Default</code>, <strong>edite o sink</strong>.</li>
+<li><strong>Audit Logs:</strong> Admin Activity (sempre ligado), Data Access (precisa habilitar, exceto BigQuery), System Event, Policy Denied.</li>
+<li><strong>Security Command Center:</strong> Premium/Enterprise: <strong>Security Health Analytics</strong> (misconfigurations), <strong>Event Threat Detection</strong>, <strong>Container Threat Detection</strong>, <strong>VM Threat Detection</strong>, <strong>Security Posture</strong> (templates e detecção de drift,, integração com Gemini/IA.</li>
+<li><strong>Boas práticas:</strong> agregar logs em projeto central, retenção por tipo, alertas em métricas baseadas em logs, SIEM via Pub/Sub ou Google SecOps.</li>
+</ul>
+<h3 id="conformidade-e-soberania">Conformidade e soberania</h3>
+<ul>
+<li><strong>Assured Workloads:</strong> pastas com <strong>programa de conformidade</strong> (FedRAMP, PCI DSS, CJIS, EU Regions and Support, etc.), restrições automáticas por <strong>org policies</strong>: localização, serviços permitidos, criptografia, e suporte por pessoal elegível.</li>
+<li><strong>Access Transparency:</strong> <strong>logs</strong> de ações do pessoal do Google nos seus dados.</li>
+<li><strong>Org policy de localização:</strong> <code>gcp.resourceLocations</code> com value groups (<code>in:eu-locations</code>). Atua na criação; para recursos já criados é preciso <strong>migrar</strong>.</li>
+<li><strong>IA e retenção:</strong> para Gemini, controles de <strong>data caching</strong>/retenção e uso de dados são configuráveis; consulte documentação de privacidade/zero data retention da versão utilizada.</li>
+<li><strong>Boas práticas:</strong> mapear controles a requisitos de norma, evidências em Audit Logs/SCC, revisões periódicas.</li>
+</ul>
+<h3 id="segurança-de-ia-generativa-vertex-ai--gemini">Segurança de IA generativa (Vertex AI / Gemini)</h3>
+<ul>
+<li><strong>Model Armor:</strong> filtra <strong>prompts e respostas</strong> (prompt injection, jailbreak, dados sensíveis, URLs maliciosas, conteúdo nocivo); integra com Sensitive Data Protection.</li>
+<li><strong>Controles combinados:</strong> VPC-SC no projeto, CMEK em dados/modelos, DLP em fluxo, SCC para postura, audit logs, controle de retenção.</li>
+<li><strong>Riscos:</strong> vazamento de PII, injeção de prompt, exfiltração via modelo, uso indevido de dados de treino.</li>
+<li><strong>Extrapolação:</strong> consulte as páginas atuais de Vertex AI security controls e AI Protection do SCC.</li>
+</ul>
+<h3 id="pki-e-certificados">PKI e certificados</h3>
+<ul>
+<li><strong>Certificate Authority Service (CAS):</strong> CA privada gerenciada, pode ser <strong>subordinada</strong> de uma raiz on-premises sugere essa integração).</li>
+<li><strong>Certificate Manager:</strong> provisiona e rotaciona certificados (gerenciados pelo Google ou próprios) para load balancers.</li>
+<li><strong>Quando:</strong> PKI interna com cadeia de confiança existente → CAS subordinada; domínio público com emissão automática → certificado gerenciado pelo Google.</li>
+<li><strong>Atenção:</strong> a leitura foi parcial; revise a documentação de "CA Service with external root".</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências profissionais (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Hierarquia de recursos; IAM (roles, bindings, service accounts); VPC, sub-redes, firewall; criptografia em repouso/trânsito; Cloud Logging e Audit Logs; modelo de responsabilidade compartilhada; <code>gcloud</code> e Terraform básico</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Org policies; federação (OIDC/SAML); Shared VPC; Cloud Armor; Cloud KMS/CMEK; Sensitive Data Protection; SCC; Secret Manager; sinks para SIEM; Binary Authorization básico</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>VPC Service Controls com ingress/egress; Context-Aware Access; hierarchical firewall + NGFW; Cloud EKM/KAJ; Assured Workloads; CA Service; Confidential Computing; detecção de drift com posture; IaC com policy-as-code</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Arquitetura de landing zone segura multi-ambiente; zero trust corporativo; estratégia de chaves e soberania; resposta a incidentes e forense em nuvem; segurança de IA (Model Armor, AI Protection); mapeamento a normas (PCI, GDPR, FedRAMP); automação em escala</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Projetar:</strong> hierarquia, perímetros, estratégia de chaves, identidade. <strong>Implementar:</strong> Terraform/gcloud, pipelines seguros. <strong>Administrar:</strong> rotação, revisão de acessos, tuning de alertas. <strong>Otimizar:</strong> menos regras, menos falsos positivos, custos de logging. <strong>Solucionar:</strong> logs de VPC-SC (violations), Policy Troubleshooter, Policy Simulator, Network Intelligence, Cloud Audit Logs.</p>
+<h2 id="aplicações-e-projetos-de-portfólio">Aplicações e projetos de portfólio</h2>
+<h3 id="projeto-a--landing-zone-segura-com-guardrails">Projeto A — Landing zone segura com guardrails</h3>
+<ul>
+<li><strong>Problema:</strong> empresa quer ambientes dev/prod com controles consistentes e rastreáveis.</li>
+<li><strong>Arquitetura:</strong> Organization → pastas <code>prod</code>, <code>nonprod</code>, <code>security</code>, <code>networking</code>; projetos de log e de chaves dedicados.</li>
+<li><strong>Tecnologias:</strong> Terraform, org policies (locations, service usage, CMEK, shared VPC), hierarchical firewall, SCC Premium, Log Router central.</li>
+<li><strong>Implementação:</strong> módulos Terraform por pasta; CI com validação de policy (OPA/Config Validator); posture templates.</li>
+<li><strong>Integrações:</strong> SIEM via Pub/Sub; Cloud Build.</li>
+<li><strong>Segurança:</strong> menor privilégio, grupos, break-glass auditado.</li>
+<li><strong>Monitoramento:</strong> alertas por log-based metrics; relatório SHA.</li>
+<li><strong>Custos:</strong> controlar volume de logs (exclusion filters), SCC por tier.</li>
+<li><strong>Escalabilidade:</strong> policies herdadas por pasta.</li>
+<li><strong>Critérios de sucesso:</strong> nenhum recurso fora das regiões permitidas; 0 service account keys; drift detectado em minutos.</li>
+</ul>
+<p>Script mental (esqueleto):</p>
+<pre class="text"><code>1. Criar estrutura de pastas e projetos (Terraform)
+2. Aplicar org policies: resourceLocations, restrictServiceUsage,
+   iam.disableServiceAccountKeyCreation, restrictNonCmekServices
+3. Criar sink org-level -&gt; Pub/Sub (SIEM) + bucket de retenção
+4. Hierarchical firewall: deny baseline + go_to_next para times
+5. Habilitar SCC + posture; validar em dry-run</code></pre>
+<h3 id="projeto-b--perímetro-de-dados-com-vpc-sc-para-bigqueryvertex-ai">Projeto B — Perímetro de dados com VPC-SC para BigQuery/Vertex AI</h3>
+<ul>
+<li><strong>Problema:</strong> evitar exfiltração de dados sensíveis para projetos externos.</li>
+<li><strong>Arquitetura:</strong> perímetro com BigQuery, Storage, Vertex AI; access level por IP/dispositivo; ingress rules específicas.</li>
+<li><strong>Implementação:</strong> dry-run → análise de violações → enforce.</li>
+<li><strong>Segurança:</strong> CMEK, DLP, Audit Logs de dados.</li>
+<li><strong>Monitoramento:</strong> log de violações de VPC-SC com alertas.</li>
+<li><strong>Sucesso:</strong> zero cópias para fora do perímetro; exceções documentadas.</li>
+</ul>
+<p>Script mental:</p>
+<pre class="text"><code>1. Criar access policy (scoped, por pasta)
+2. Criar perímetro em dry-run com serviços alvo
+3. Coletar violações por 2 semanas -&gt; criar ingress/egress mínimas
+4. Enforce e acompanhar métricas</code></pre>
+<h3 id="projeto-c--pipeline-cicd-sem-chaves--supply-chain">Projeto C — Pipeline CI/CD sem chaves + supply chain</h3>
+<ul>
+<li><strong>Problema:</strong> GitHub Actions precisa implantar no Cloud Run com segurança e só imagens verificadas.</li>
+<li><strong>Arquitetura:</strong> Workload Identity Federation → Cloud Build/Artifact Registry → scan → attestor → Binary Authorization → Cloud Run.</li>
+<li><strong>Segurança:</strong> <code>attribute.condition</code> por repositório/branch; org policy impondo BinAuthz.</li>
+<li><strong>Sucesso:</strong> deploy fora do pipeline bloqueado; sem chaves de service account.</li>
+</ul>
+<h3 id="projeto-d--chatbot-interno-com-ia-protegida">Projeto D — Chatbot interno com IA protegida</h3>
+<ul>
+<li><strong>Problema:</strong> chatbot Gemini/Vertex AI sem vazamento de PII.</li>
+<li><strong>Arquitetura:</strong> Model Armor + Sensitive Data Protection no fluxo, VPC-SC, CMEK, logging.</li>
+<li><strong>Sucesso:</strong> PII mascarada em entrada/saída, testes de prompt injection documentados.</li>
+</ul>
+<h3 id="projeto-e--conformidade-regional-eu-e-soberania">Projeto E — Conformidade regional (EU) e soberania</h3>
+<ul>
+<li><strong>Problema:</strong> dados e suporte restritos à UE, auditoria de acessos do fornecedor.</li>
+<li><strong>Arquitetura:</strong> pasta Assured Workloads (EU), Access Approval, Access Transparency, EKM com KAJ opcional.</li>
+<li><strong>Sucesso:</strong> evidências mensais de acessos e localização.</li>
+</ul>
+<h3 id="projeto-f--acesso-de-terceiros-via-federação">Projeto F — Acesso de terceiros via federação</h3>
+<ul>
+<li><strong>Problema:</strong> parceiros usam seus próprios IdPs, sem criar contas.</li>
+<li><strong>Arquitetura:</strong> Workforce pools por parceiro, mapeamento por atributos/grupos, roles mínimos no projeto.</li>
+<li><strong>Sucesso:</strong> onboarding/offboarding no IdP do parceiro sem ação no Google.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição / explicação técnica</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Access Transparency</td>
+<td>Transparência de acesso</td>
+<td>Logs de ações do pessoal do Google</td>
+<td>Log de acesso a bucket</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Access Context Manager</td>
+<td>—</td>
+<td>Define access policies e access levels</td>
+<td>Nível "dispositivo corporativo"</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Access Level</td>
+<td>Nível de acesso</td>
+<td>Condições (IP, dispositivo, região) para permitir acesso</td>
+<td>IP do escritório</td>
+<td>VPC-SC, CAA</td>
+</tr>
+<tr class="even">
+<td>Assured Workloads</td>
+<td>Cargas de trabalho garantidas</td>
+<td>Pasta com controles de conformidade</td>
+<td>Pasta PCI</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Binary Authorization</td>
+<td>Autorização binária</td>
+<td>Admissão de imagens por política/atestações</td>
+<td>Bloquear imagem sem assinatura</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>BeyondCorp Enterprise</td>
+<td>—</td>
+<td>Zero trust por contexto de usuário/dispositivo</td>
+<td>Console só de máquinas corporativas</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Breakglass</td>
+<td>Acesso de emergência</td>
+<td>Contorna política com auditoria</td>
+<td>Deploy emergencial no Cloud Run</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>CEL (Common Expression Language)</td>
+<td>Linguagem de expressões comuns</td>
+<td>Linguagem para mapear atributos/condições</td>
+<td><code>assertion.sub</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>CMEK</td>
+<td>Chave gerenciada pelo cliente</td>
+<td>Chave KMS sua protegendo dados do serviço</td>
+<td>Bucket com CMEK</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>CSEK</td>
+<td>Chave fornecida pelo cliente</td>
+<td>Você envia a chave a cada requisição</td>
+<td>Objeto com CSEK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Cloud EKM</td>
+<td>KMS externo</td>
+<td>Usa chave mantida fora do Google</td>
+<td>Thales/Fortanix</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Cloud IDS</td>
+<td>—</td>
+<td>Detecção de intrusão em tráfego espelhado</td>
+<td>Alerta de exploit</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Cloud NAT</td>
+<td>NAT em nuvem</td>
+<td>Saída para internet sem IP externo</td>
+<td>VM privada baixando pacotes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Confidential VM</td>
+<td>VM confidencial</td>
+<td>Memória criptografada por hardware</td>
+<td>Cálculo sensível</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Context-Aware Access</td>
+<td>Acesso sensível ao contexto</td>
+<td>Acesso baseado em identidade + contexto</td>
+<td>Bloquear dispositivo sem certificado</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>DLP / Sensitive Data Protection</td>
+<td>Prevenção de perda de dados</td>
+<td>Inspeção e de-identificação de dados sensíveis</td>
+<td>Mascarar CPF</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Deny policy</td>
+<td>Política de negação</td>
+<td>Nega permissões acima de allow</td>
+<td>Negar delete de projeto</td>
+<td>IAM</td>
+</tr>
+<tr class="even">
+<td>FIDO2 / Security key</td>
+<td>Chave de segurança</td>
+<td>MFA resistente a phishing</td>
+<td>YubiKey</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Hierarchical firewall policy</td>
+<td>Política de firewall hierárquica</td>
+<td>Regras em organização/pasta</td>
+<td>Deny geral + go_to_next</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Identity pool</td>
+<td>Pool de identidades</td>
+<td>Agrupa provedores externos</td>
+<td>Pool do GitHub</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Key Access Justifications</td>
+<td>Justificativas de acesso a chaves</td>
+<td>Justificativa por uso de chave com EKM</td>
+<td>Negar decrypt sem motivo válido</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Log Router / Sink</td>
+<td>Roteador / destino de logs</td>
+<td>Direciona logs por filtro</td>
+<td>Sink para Pub/Sub</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Model Armor</td>
+<td>—</td>
+<td>Filtra prompts/respostas de IA</td>
+<td>Bloquear prompt injection</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Organization Policy</td>
+<td>Política da organização</td>
+<td>Restrições de configuração herdáveis</td>
+<td>Só regiões UE</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Packet Mirroring</td>
+<td>Espelhamento de pacotes</td>
+<td>Cópia de tráfego para análise</td>
+<td>Coletor atrás de ILB</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Private Google Access</td>
+<td>Acesso privado ao Google</td>
+<td>Acesso a APIs sem IP externo</td>
+<td>Sub-rede privada → Storage</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Private Service Connect</td>
+<td>—</td>
+<td>Endpoints privados para serviços</td>
+<td>Endpoint para APIs Google</td>
+<td>Rede</td>
+</tr>
+<tr class="even">
+<td>Secure Web Proxy</td>
+<td>Proxy web seguro</td>
+<td>Proxy de saída gerenciado</td>
+<td>Allowlist de URLs</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Security Command Center</td>
+<td>Central de comando de segurança</td>
+<td>Posture, findings, ameaças</td>
+<td>Alertas SHA</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Security Health Analytics</td>
+<td>—</td>
+<td>Detecta misconfigurations</td>
+<td>Bucket público</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Service perimeter</td>
+<td>Perímetro de serviço</td>
+<td>Fronteira de API do VPC-SC</td>
+<td>Perímetro de dados</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Session control</td>
+<td>Controle de sessão</td>
+<td>Reautenticação periódica</td>
+<td>1 h</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Shared VPC</td>
+<td>VPC compartilhada</td>
+<td>Rede central usada por projetos de serviço</td>
+<td>Host + service projects</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Workforce Identity Federation</td>
+<td>Federação de identidade de força de trabalho</td>
+<td>Acesso de pessoas via IdP externo</td>
+<td>Funcionários via Okta</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Workload Identity Federation</td>
+<td>Federação de identidade de carga de trabalho</td>
+<td>Cargas externas sem chave</td>
+<td>GitHub Actions</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<ol type="1">
+<li><strong>Hierarquia primeiro:</strong> aplique controles no nível mais alto que atenda o requisito sem afetar quem não deve (pasta vs organização).</li>
+<li><strong>Preventivo + detectivo:</strong> org policy/BinAuthz/VPC-SC (prevenir) + SCC/Logging/IDS (detectar).</li>
+<li><strong>Sem credenciais de longa duração:</strong> federação e impersonation em vez de chaves.</li>
+<li><strong>Menor privilégio e grupos:</strong> papéis predefinidos, revisão por IAM Recommender.</li>
+<li><strong>Dados:</strong> classificar, de-identificar na borda, CMEK/EKM conforme risco, memória protegida se exigido.</li>
+<li><strong>Rede em camadas:</strong> firewall → Cloud Armor → IDS → VPC-SC.</li>
+<li><strong>Dry-run antes de enforce</strong> (VPC-SC, Cloud Armor preview, BinAuthz dry-run).</li>
+<li><strong>Auditoria como requisito:</strong> Audit Logs, Access Transparency, retenção adequada.</li>
+<li><strong>IaC e policy-as-code</strong> para evitar drift.</li>
+</ol>
+<h2 id="referências-confirme-sempre-as-páginas-atuais">Referências (confirme sempre as páginas atuais)</h2>
+<ul>
+<li>Documentação: cloud.google.com/docs/security, /iam/docs, /vpc-service-controls/docs, /armor/docs, /kms/docs, /sensitive-data-protection/docs, /assured-workloads/docs, /security-command-center/docs, /binary-authorization/docs, /logging/docs, /certificate-authority-service/docs, /model-armor/docs</li>
+<li>Google Cloud Security Foundations Blueprint</li>
+<li>Google Cloud Architecture Framework: Security, privacy, and compliance</li>
+<li>Cloud Skills Boost: trilha Security Engineer</li>
+</ul>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Duração sugerida</th>
+<th>Foco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Fundamentos</td>
+<td>2–3 semanas</td>
+<td>Hierarquia, IAM, VPC, logging, KMS básico</td>
+<td>Lab: projeto com IAM mínimo e audit logs</td>
+</tr>
+<tr class="even">
+<td>2. Identidade e acesso</td>
+<td>2–3 semanas</td>
+<td>Federação, MFA, session control, CAA, org policy</td>
+<td>Lab: Workload Identity com GitHub</td>
+</tr>
+<tr class="odd">
+<td>3. Rede e perímetros</td>
+<td>3–4 semanas</td>
+<td>Firewall hierárquico, Cloud Armor, IDS, VPC-SC, PGA, SWP</td>
+<td>Projeto B</td>
+</tr>
+<tr class="even">
+<td>4. Dados e criptografia</td>
+<td>3 semanas</td>
+<td>KMS, CMEK, EKM, DLP, Confidential Computing</td>
+<td>Lab: CMEK + DLP</td>
+</tr>
+<tr class="odd">
+<td>5. Operações e supply chain</td>
+<td>3 semanas</td>
+<td>SCC, Log Router, BinAuthz, vulnerabilidades</td>
+<td>Projetos A e C</td>
+</tr>
+<tr class="even">
+<td>6. Conformidade e IA</td>
+<td>2–3 semanas</td>
+<td>Assured Workloads, Access Approval, Model Armor</td>
+<td>Projetos D e E</td>
+</tr>
+</tbody>
+</table></div>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="gcp-cloud-devops-engineer.html"><small>← Anterior</small><strong>Professional Cloud DevOps Engineer</strong></a><a class="next" href="gcp-cloud-database-engineer.html"><small>Próximo →</small><strong>Professional Cloud Database Engineer</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

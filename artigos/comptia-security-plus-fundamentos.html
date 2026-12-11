@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Categorias de controle, criptografia, ameaças e malware, arquiteturas de nuvem, resiliência e governança de risco.">
+  <title>Security+ — Controles, ameaças e operações | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>CompTIA</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/COMPTIA-Security%2B.png" alt="Selo Security+" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">CompTIA · Security+</p>
+        <h1>Security+ — Controles, ameaças e operações</h1>
+        <p class="art-desc">Categorias de controle, criptografia, ameaças e malware, arquiteturas de nuvem, resiliência e governança de risco.</p>
+        <div class="art-meta"><span>13 min de leitura</span><span>9 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/b1ad2eb7-23c6-4531-8b57-7a4df94fc32a/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#mapa-de-domínios">Mapa de domínios</a></li><li class="l2"><a href="#aprofundamento-técnico">Aprofundamento técnico</a></li><li class="l3"><a href="#categorias-e-tipos-de-controle">Categorias e tipos de controle</a></li><li class="l3"><a href="#gestão-de-mudanças">Gestão de mudanças</a></li><li class="l3"><a href="#criptografia-aplicada">Criptografia aplicada</a></li><li class="l3"><a href="#ameaças-e-malware">Ameaças e malware</a></li><li class="l3"><a href="#engenharia-social">Engenharia social</a></li><li class="l3"><a href="#agentes-de-ameaça">Agentes de ameaça</a></li><li class="l3"><a href="#arquiteturas-de-nuvem-e-virtualização">Arquiteturas de nuvem e virtualização</a></li><li class="l3"><a href="#segmentação-e-acesso-administrativo">Segmentação e acesso administrativo</a></li><li class="l3"><a href="#resiliência-e-continuidade">Resiliência e continuidade</a></li><li class="l3"><a href="#operações-de-segurança">Operações de segurança</a></li><li class="l3"><a href="#governança-risco-e-conformidade">Governança, risco e conformidade</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></li><li class="l2"><a href="#projetos-e-cenários-roteiros-para-portfólio">Projetos e cenários (roteiros para portfólio)</a></li><li class="l3"><a href="#projeto-1--siem-caseiro-com-detecção-de-brute-force-e-mfa-fatigue">Projeto 1 — SIEM caseiro com detecção de brute force e MFA fatigue</a></li><li class="l3"><a href="#projeto-2--acesso-administrativo-via-bastion-host">Projeto 2 — Acesso administrativo via bastion host</a></li><li class="l3"><a href="#projeto-3--programa-de-risco-e-conformidade">Projeto 3 — Programa de risco e conformidade</a></li><li class="l3"><a href="#projeto-4--pipeline-de-aplicação-segura-devsecops">Projeto 4 — Pipeline de aplicação segura (DevSecOps)</a></li><li class="l3"><a href="#projeto-5--programa-byod-com-mdm">Projeto 5 — Programa BYOD com MDM</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas">Boas práticas</a></li><li class="l2"><a href="#matriz-de-competências">Matriz de competências</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#mapa-de-domínios">Mapa de domínios</a></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#aprofundamento-técnico">Aprofundamento técnico</a><ul><li><a href="#categorias-e-tipos-de-controle">Categorias e tipos de controle</a></li><li><a href="#gestão-de-mudanças">Gestão de mudanças</a></li><li><a href="#criptografia-aplicada">Criptografia aplicada</a></li><li><a href="#ameaças-e-malware">Ameaças e malware</a></li><li><a href="#engenharia-social">Engenharia social</a></li><li><a href="#agentes-de-ameaça">Agentes de ameaça</a></li><li class="mais">+5 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#projetos-e-cenários-roteiros-para-portfólio">Projetos e cenários (roteiros para portfólio)</a><ul><li><a href="#projeto-1--siem-caseiro-com-detecção-de-brute-force-e-mfa-fatigue">Projeto 1 — SIEM caseiro com detecção de brute force e MFA fatigue</a></li><li><a href="#projeto-2--acesso-administrativo-via-bastion-host">Projeto 2 — Acesso administrativo via bastion host</a></li><li><a href="#projeto-3--programa-de-risco-e-conformidade">Projeto 3 — Programa de risco e conformidade</a></li><li><a href="#projeto-4--pipeline-de-aplicação-segura-devsecops">Projeto 4 — Pipeline de aplicação segura (DevSecOps)</a></li><li><a href="#projeto-5--programa-byod-com-mdm">Projeto 5 — Programa BYOD com MDM</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#boas-práticas">Boas práticas</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#matriz-de-competências">Matriz de competências</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">09</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="mapa-de-domínios">Mapa de domínios</h2>
+<p><strong>D1 Conceitos gerais:</strong> categorias e tipos de controles · gestão de mudanças · privilégio mínimo · honeypot (deception) · salting/hash · CIA e não repúdio · AAA · Zero Trust (planos de controle/dados) · PKI, certificados, TPM/HSM · gap analysis.</p>
+<p><strong>D2 Ameaças e mitigações:</strong> agentes de ameaça · engenharia social · malware · SQLi/XSS/buffer overflow · vulnerabilidades de hardware e mobile · ataques de rede (DNS, on-path, DoS detalhado) · ataques de senha (spraying, rainbow table) · vulnerabilidades de cadeia de suprimentos e zero-day · indicadores de comprometimento detalhados.</p>
+<p><strong>D3 Arquitetura:</strong> nuvem (serverless, shared responsibility) · containers/virtualização · segmentação (jump server, bastion, DMZ) · resiliência (sites, dispersão, capacidade, HA) · criptografia de dados e classificação · IaC, SDN, SD-WAN · IoT, ICS/SCADA, RTOS · backup, snapshots, replicação.</p>
+<p><strong>D4 Operações:</strong> logs e SIEM · ACL/firewall/filtro web · IAM (SSO, MFA) · gestão de ativos · resposta a incidentes (causa raiz) · tuning · DLP, EDR/XDR, NAC · forense digital e cadeia de custódia · automação (SOAR, scripts) · gestão de vulnerabilidades (CVSS, scans autenticados).</p>
+<p><strong>D5 Governança:</strong> SOW (e demais contratos) · risco: ARO, registro, transferência · pentest e bug bounty · conscientização · SLE/ALE, BIA, MTTR/RTO/RPO em profundidade · conformidade (LGPD, GDPR, PCI DSS), auditorias · MSA, SLA, MOU, NDA, BPA.</p>
+<h2 id="aprofundamento-técnico">Aprofundamento técnico</h2>
+<blockquote>
+<p>Cada tópico segue: definição, por que existe, funcionamento, componentes/ferramentas, uso empresarial, boas práticas, limitações/riscos, alternativas.</p>
+</blockquote>
+<h3 id="categorias-e-tipos-de-controle">Categorias e tipos de controle</h3>
+<ul>
+<li><strong>Categorias:</strong> técnico, gerencial, operacional, físico.</li>
+<li><strong>Tipos (função):</strong> preventivo, dissuasor, detectivo, corretivo, compensatório, diretivo.</li>
+<li><strong>Por que existe:</strong> permite planejar defesa em camadas e identificar lacunas.</li>
+<li><strong>Exemplos:</strong> AUP = diretivo/preventivo (gerencial); check-in de visitantes = físico; SIEM com revisão semanal = detectivo; restaurar backup = corretivo.</li>
+</ul>
+<h3 id="gestão-de-mudanças">Gestão de mudanças</h3>
+<ul>
+<li>Risco evitado: mudança de firewall derrubando produção (ex.: "deny any" aplicado sem teste).</li>
+<li>Boas práticas: testar em staging, plano de reversão, CAB, registro em CMDB.</li>
+</ul>
+<h3 id="criptografia-aplicada">Criptografia aplicada</h3>
+<ul>
+<li><strong>Hash:</strong> função unidirecional (SHA-256). Detecta alteração (integridade): a mudança no hash do <code>cmd.exe</code> sem patch indica adulteração (rootkit).</li>
+<li><strong>Salt:</strong> valor aleatório único por senha, guardado junto ao hash. Evita rainbow tables e hashes iguais para senhas iguais.</li>
+<li><strong>Key stretching:</strong> repete a função (PBKDF2, bcrypt, scrypt, Argon2) para tornar força bruta cara. Diferente de salting.</li>
+<li><strong>Criptografia de disco completo:</strong> BitLocker, FileVault, LUKS. Protege dado em repouso em notebooks perdidos. Usa TPM para guardar chaves.</li>
+<li><strong>Assimétrica:</strong> par de chaves, usada para troca de chave, assinatura digital, certificados.</li>
+<li><strong>Assinatura de código:</strong> garante autenticidade e integridade de binários (hash assinado com chave privada do publicador).</li>
+<li>Limitações: disco criptografado não protege com o sistema ligado e desbloqueado; gerenciar chaves é o ponto crítico.</li>
+</ul>
+<h3 id="ameaças-e-malware">Ameaças e malware</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Característica-chave</th>
+<th>Mitigação típica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Botnet/DDoS</td>
+<td>Várias fontes inundando (SYN flood)</td>
+<td>Proteção DDoS, CDN, rate limit</td>
+</tr>
+<tr class="even">
+<td>RAT</td>
+<td>Execução remota de comandos</td>
+<td>Desabilitar serviços de acesso remoto, EDR</td>
+</tr>
+<tr class="odd">
+<td>Worm</td>
+<td>Autopropaga e usa credenciais conhecidas</td>
+<td>Trocar senhas padrão, segmentar, patch</td>
+</tr>
+<tr class="even">
+<td>Keylogger</td>
+<td>Hardware/software que captura teclas</td>
+<td>2FA com push, inspeção física, EDR</td>
+</tr>
+<tr class="odd">
+<td>Backdoor</td>
+<td>Acesso oculto que ignora login</td>
+<td>Revisão de código, SAST</td>
+</tr>
+<tr class="even">
+<td>Rootkit</td>
+<td>Esconde-se no SO, altera binários</td>
+<td>Verificação de integridade (FIM), boot seguro</td>
+</tr>
+<tr class="odd">
+<td>Ransomware</td>
+<td>Criptografa e exige pagamento</td>
+<td>Backup offline, segmentação, EDR</td>
+</tr>
+<tr class="even">
+<td>Spyware/Adware</td>
+<td>Coleta/monetiza uso</td>
+<td>Antimalware, controle de aplicativos</td>
+</tr>
+<tr class="odd">
+<td>Bomba lógica</td>
+<td>Dispara por condição/data</td>
+<td>Revisão de código, separação de funções</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mobile:</strong> <em>jailbreaking/rooting</em> remove proteções; <em>sideloading</em> instala fora da loja oficial. Mitigação: MDM, bloqueio de dispositivos modificados.</li>
+<li><strong>Aplicação:</strong> SQLi (entrada que vira comando de banco), XSS (script no navegador da vítima), buffer overflow (memória). Mitigação: validação/sanitização, consultas parametrizadas, WAF, SAST/DAST.</li>
+<li><strong>Hardware:</strong> firmware desatualizado é vulnerabilidade específica de hardware (também UEFI/BIOS, EOL).</li>
+</ul>
+<h3 id="engenharia-social">Engenharia social</h3>
+<ul>
+<li><em>Phishing</em> (e-mail), <em>smishing</em> (SMS), <em>vishing</em> (voz), <em>pretexting</em> (cenário inventado), <em>typosquatting</em> (domínio parecido), <em>brand impersonation</em> (imitar marca), <em>BEC</em> (imitar executivo para obter pagamento ou credenciais), <em>watering hole</em>, <em>disinformation</em>.</li>
+<li>Defesa: treinamento e simulações, filtros de e-mail (SPF/DKIM/DMARC), MFA resistente a phishing (FIDO2), canal de denúncia.</li>
+<li>Métrica útil: taxa de cliques e taxa de denúncia; limite acima do aceitável → <strong>treinamento adicional</strong>.</li>
+</ul>
+<h3 id="agentes-de-ameaça">Agentes de ameaça</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Agente</th>
+<th>Motivação</th>
+<th>Recursos/sofisticação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Script kiddie (não qualificado)</td>
+<td>Curiosidade, reputação</td>
+<td>Baixos, ferramentas prontas</td>
+</tr>
+<tr class="even">
+<td>Hacktivista</td>
+<td>Ideologia</td>
+<td>Baixos a médios</td>
+</tr>
+<tr class="odd">
+<td>Crime organizado</td>
+<td>Lucro</td>
+<td>Médios a altos; pode ser contratado</td>
+</tr>
+<tr class="even">
+<td>Estado-nação</td>
+<td>Espionagem, geopolítica</td>
+<td><strong>Maiores recursos</strong>, APT</td>
+</tr>
+<tr class="odd">
+<td>Insider</td>
+<td>Vingança, lucro, erro</td>
+<td>Acesso legítimo</td>
+</tr>
+<tr class="even">
+<td>Shadow IT</td>
+<td>Conveniência</td>
+<td>Risco não intencional</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="arquiteturas-de-nuvem-e-virtualização">Arquiteturas de nuvem e virtualização</h3>
+<ul>
+<li><strong>Serverless (FaaS):</strong> pago por execução, sem gerir servidores (AWS Lambda, Azure Functions). Bom para cargas variáveis e baixo custo.</li>
+<li><strong>Containers:</strong> isolam apps compartilhando o kernel do host, reduzindo número de SOs; Docker, Kubernetes. Risco: imagens vulneráveis, escape de container.</li>
+<li><strong>VMs:</strong> cada VM tem seu SO; hypervisor tipo 1 (bare metal) ou 2. Risco: VM escape.</li>
+<li><strong>Shared responsibility:</strong> o cliente é sempre responsável por <strong>dados, identidades e configuração</strong>; provedor cuida da infraestrutura física. No IaaS o cliente assume mais; no SaaS, menos.</li>
+<li><strong>Alternativas:</strong> microsserviços (arquitetura de aplicação, não de isolamento), IaC (Terraform), SDN, SD-WAN.</li>
+</ul>
+<h3 id="segmentação-e-acesso-administrativo">Segmentação e acesso administrativo</h3>
+<ul>
+<li><strong>Jump server / bastion host:</strong> ponto único, reforçado e auditado de entrada para acesso administrativo; minimiza regras de firewall.</li>
+<li><strong>DMZ (rede de perímetro):</strong> hospeda serviços expostos ao público.</li>
+<li><strong>WAF:</strong> protege aplicações web contra OWASP Top 10.</li>
+<li><strong>Proxy / filtro de URL:</strong> bloqueia por padrão de URL (ex.: <code>http://</code> para exigir HTTPS).</li>
+<li>Boas práticas: MFA no bastion, gravação de sessão, privilégio mínimo, sem acesso direto da estação ao segmento de banco.</li>
+</ul>
+<h3 id="resiliência-e-continuidade">Resiliência e continuidade</h3>
+<ul>
+<li><strong>Sites de recuperação:</strong> <em>hot</em> (pronto, caro, RTO mínimo), <em>warm</em> (hardware pronto, dados parciais), <em>cold</em> (espaço vazio, barato, RTO de dias). RTO/RPO de ~2 dias → cold.</li>
+<li><strong>Dispersão geográfica:</strong> protege contra eventos regionais (clima).</li>
+<li><strong>Planejamento de capacidade:</strong> quanto de pessoas, tecnologia e infraestrutura para operar durante crise.</li>
+<li><strong>HA:</strong> redundância, failover, balanceamento, facilidade de recuperação, responsividade.</li>
+<li><strong>Teste de mesa (tabletop):</strong> simulação discursiva do plano.</li>
+<li><strong>Backup:</strong> regra 3-2-1, offline/imutável.</li>
+</ul>
+<h3 id="operações-de-segurança">Operações de segurança</h3>
+<ul>
+<li><strong>Logs:</strong> de endpoint (processos, arquivos, conexões locais), de rede, de aplicação, de IPS/IDS. Para investigar um notebook, use logs de <strong>endpoint</strong>.</li>
+<li><strong>SIEM:</strong> agrega, correlaciona e alerta. <strong>Tuning</strong> reduz falso positivo quando a atividade é normal.</li>
+<li><strong>Dashboard:</strong> visão executiva, ideal para conselho.</li>
+<li><strong>ACL:</strong> a ordem importa; regra específica de permit antes de deny geral.
+<pre><code>access-list outbound permit 10.50.10.25/32 0.0.0.0/0 port 53
+access-list outbound deny 0.0.0.0/0 0.0.0.0/0 port 53</code></pre>
+Para bloquear um IP malicioso de entrada: <code>deny ip source 10.1.4.9/32 destination 0.0.0.0/0</code>.</li>
+<li><strong>IAM:</strong> SSO (uma credencial, vários apps), MFA (segundo fator), privilégio mínimo. Logs com senha ok + MFA falhando repetidamente = credencial roubada e tentativa de contornar o segundo fator.</li>
+<li><strong>Gestão de ativos:</strong> inventário e etiquetas ligam dispositivo a dono → notificação em incidente e recuperação de dados na saída do funcionário.</li>
+<li><strong>Resposta a incidentes:</strong> preparação, detecção, contenção, erradicação, recuperação, lições aprendidas. <strong>Análise de causa raiz</strong> serve para prevenir recorrência.</li>
+<li><strong>Honeypot:</strong> isca isolada para observar atacantes sem afetar produção.</li>
+<li><strong>Forense, DLP, EDR/XDR, SOAR, NAC</strong>.</li>
+</ul>
+<h3 id="governança-risco-e-conformidade">Governança, risco e conformidade</h3>
+<ul>
+<li><strong>Estratégias de risco:</strong> aceitar, mitigar, transferir (seguro cibernético), evitar.</li>
+<li><strong>Quantitativo:</strong> SLE (perda por evento) × ARO (ocorrências/ano) = <strong>ALE</strong>. ARO é a frequência anual.</li>
+<li><strong>Registro de risco:</strong> documento vivo com riscos, responsáveis, impacto, tratamento.</li>
+<li><strong>Métricas de disponibilidade:</strong> MTTR (reparo), MTBF (entre falhas), RTO (tempo de recuperação), RPO (perda de dados aceitável).</li>
+<li><strong>Contratos:</strong> SOW (escopo, custo, prazo), MSA (termos gerais), SLA (nível de serviço), BPA (parceria).</li>
+<li><strong>Pentest:</strong> reconhecimento passivo (OSINT) vs ativo (scan de portas), red team (ofensivo), blue team (defensivo), purple team, <strong>bug bounty</strong> (programa aberto a pesquisadores externos).</li>
+<li><strong>Classificação de dados:</strong> público, privado, sensível, confidencial, restrito; dados de pacientes = sensível (LGPD/HIPAA); P&amp;D = propriedade intelectual.</li>
+<li><strong>Cadeia de suprimentos:</strong> hardware certificado exigido por lei → política de aquisição corporativa.</li>
+<li><strong>Conscientização:</strong> reportar phishing e atividade suspeita é o elemento de comunicação de um programa de treinamento.</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências profissionais (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fundamentos</td>
+<td>CIA, categorias de controles, tipos de malware, engenharia social, hashing/criptografia básica, TCP/IP, DNS, portas comuns (53, 80, 443, 445, 3389)</td>
+</tr>
+<tr class="even">
+<td>Intermediário</td>
+<td>Leitura de logs (firewall, endpoint, SIEM), ACLs, IAM/SSO/MFA, segmentação, nuvem e shared responsibility, gestão de mudanças, BIA, classificação de dados</td>
+</tr>
+<tr class="odd">
+<td>Avançado</td>
+<td>Projeto de arquitetura segura, Zero Trust, resposta a incidentes e forense, pentest, gestão de vulnerabilidades, IaC, hardening, modelagem de risco quantitativa</td>
+</tr>
+<tr class="even">
+<td>Especialista</td>
+<td>Threat hunting, engenharia de detecção, arquitetura de nuvem multi-conta, programa de GRC, conformidade multi-regulatória, red/purple team</td>
+</tr>
+</tbody>
+</table></div>
+<p>Projetar, implementar, administrar, otimizar e solucionar: projetar (arquitetura, risco), implementar (controles, ACLs, MFA), administrar (IAM, patches, ativos), otimizar (tuning, automação), solucionar (logs, causa raiz, forense).</p>
+<h2 id="projetos-e-cenários-roteiros-para-portfólio">Projetos e cenários (roteiros para portfólio)</h2>
+<h3 id="projeto-1--siem-caseiro-com-detecção-de-brute-force-e-mfa-fatigue">Projeto 1 — SIEM caseiro com detecção de brute force e MFA fatigue</h3>
+<ul>
+<li><strong>Problema:</strong> logins com senha correta e MFA falho passam despercebidos.</li>
+<li><strong>Arquitetura:</strong> Wazuh/ELK ou Splunk Free → regras de correlação → dashboard → alerta por e-mail.</li>
+<li><strong>Implementação:</strong> coletar logs de AD/Linux/Firewall; regra "N falhas de MFA em T minutos após senha OK"; teste com simulação.</li>
+<li><strong>Segurança/monitoramento:</strong> TLS no envio de logs, retenção, controle de acesso ao SIEM.</li>
+<li><strong>Custos:</strong> open source + VM pequena. <strong>Escala:</strong> shards/retention tiers.</li>
+<li><strong>Sucesso:</strong> alerta em &lt; 5 min, falso positivo reduzido por tuning.</li>
+</ul>
+<h3 id="projeto-2--acesso-administrativo-via-bastion-host">Projeto 2 — Acesso administrativo via bastion host</h3>
+<ul>
+<li><strong>Problema:</strong> admins acessando banco direto das estações.</li>
+<li><strong>Arquitetura:</strong> VPC com sub-rede pública (bastion) e privada (banco); security groups só liberando bastion → DB.</li>
+<li><strong>Implementação:</strong> Terraform, MFA no bastion, gravação de sessão, sem SSH direto.</li>
+<li><strong>Sucesso:</strong> zero acessos diretos, trilha de auditoria de 100% das sessões.</li>
+</ul>
+<h3 id="projeto-3--programa-de-risco-e-conformidade">Projeto 3 — Programa de risco e conformidade</h3>
+<ul>
+<li><strong>Entregáveis:</strong> risk register (planilha), cálculo de ALE, matriz de tratamento, política de classificação de dados, AUP, plano de BC/DR com RTO/RPO por sistema.</li>
+<li><strong>Sucesso:</strong> riscos com dono e prazo; revisão trimestral e dashboard para diretoria.</li>
+</ul>
+<h3 id="projeto-4--pipeline-de-aplicação-segura-devsecops">Projeto 4 — Pipeline de aplicação segura (DevSecOps)</h3>
+<ul>
+<li><strong>Implementação:</strong> SAST, SCA, DAST, assinatura de artefatos, container scan, política de bloqueio de merge.</li>
+<li><strong>Sucesso:</strong> 0 vulnerabilidades críticas em produção; build assinado e verificável.</li>
+</ul>
+<h3 id="projeto-5--programa-byod-com-mdm">Projeto 5 — Programa BYOD com MDM</h3>
+<ul>
+<li><strong>Implementação:</strong> Intune/Jamf, containerização de dados corporativos, bloqueio de jailbreak/root, wipe seletivo, MFA.</li>
+<li><strong>Sucesso:</strong> conformidade de dispositivos &gt; 95%.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Statement of Work (SOW)</td>
+<td>Declaração de escopo</td>
+<td>Documento com escopo, custo e prazo</td>
+<td>Contrato de pentest</td>
+<td>Governança</td>
+</tr>
+<tr class="even">
+<td>Master Service Agreement (MSA)</td>
+<td>Contrato-mestre de serviços</td>
+<td>Termos gerais entre partes</td>
+<td>MSA com fornecedor cloud</td>
+<td>Governança</td>
+</tr>
+<tr class="odd">
+<td>Service Level Agreement (SLA)</td>
+<td>Acordo de nível de serviço</td>
+<td>Métricas de serviço</td>
+<td>99,9% de uptime</td>
+<td>Operações</td>
+</tr>
+<tr class="even">
+<td>Salting</td>
+<td>Salga</td>
+<td>Valor aleatório somado à senha antes do hash</td>
+<td>bcrypt com salt</td>
+<td>Cripto</td>
+</tr>
+<tr class="odd">
+<td>Key stretching</td>
+<td>Esticamento de chave</td>
+<td>Repetir hash para encarecer força bruta</td>
+<td>PBKDF2</td>
+<td>Cripto</td>
+</tr>
+<tr class="even">
+<td>Full-disk encryption</td>
+<td>Criptografia de disco completo</td>
+<td>Cifra todo o volume</td>
+<td>BitLocker</td>
+<td>Dados em repouso</td>
+</tr>
+<tr class="odd">
+<td>Rootkit</td>
+<td>Rootkit</td>
+<td>Malware que oculta presença no SO</td>
+<td><code>cmd.exe</code> adulterado</td>
+<td>Malware</td>
+</tr>
+<tr class="even">
+<td>RAT</td>
+<td>Trojan de acesso remoto</td>
+<td>Controle remoto malicioso</td>
+<td>njRAT</td>
+<td>Malware</td>
+</tr>
+<tr class="odd">
+<td>Worm</td>
+<td>Verme</td>
+<td>Malware que se propaga sozinho</td>
+<td>WannaCry</td>
+<td>Malware</td>
+</tr>
+<tr class="even">
+<td>Botnet</td>
+<td>Rede de bots</td>
+<td>Dispositivos infectados controlados</td>
+<td>Mirai</td>
+<td>DDoS</td>
+</tr>
+<tr class="odd">
+<td>Backdoor</td>
+<td>Porta dos fundos</td>
+<td>Acesso oculto que burla autenticação</td>
+<td>Conta embutida</td>
+<td>Malware</td>
+</tr>
+<tr class="even">
+<td>Keylogger</td>
+<td>Registrador de teclas</td>
+<td>Captura digitação</td>
+<td>Dispositivo USB</td>
+<td>Credenciais</td>
+</tr>
+<tr class="odd">
+<td>Jailbreaking</td>
+<td>Jailbreak</td>
+<td>Remover restrições do SO móvel</td>
+<td>iPhone com jailbreak</td>
+<td>Mobile</td>
+</tr>
+<tr class="even">
+<td>Sideloading</td>
+<td>Instalação lateral</td>
+<td>Instalar app fora da loja oficial</td>
+<td>APK externo</td>
+<td>Mobile</td>
+</tr>
+<tr class="odd">
+<td>BYOD</td>
+<td>Traga seu próprio dispositivo</td>
+<td>Uso de aparelho pessoal</td>
+<td>Celular pessoal com e-mail corp</td>
+<td>Mobile</td>
+</tr>
+<tr class="even">
+<td>Brand impersonation</td>
+<td>Personificação de marca</td>
+<td>Imitar marca para enganar</td>
+<td>E-mail "do banco"</td>
+<td>Eng. social</td>
+</tr>
+<tr class="odd">
+<td>Business Email Compromise</td>
+<td>Comprometimento de e-mail comercial</td>
+<td>Golpe imitando executivo</td>
+<td>Pedido de gift cards</td>
+<td>Eng. social</td>
+</tr>
+<tr class="even">
+<td>Smishing / Vishing</td>
+<td>Phishing por SMS / voz</td>
+<td>Engenharia social por canal</td>
+<td>SMS do RH</td>
+<td>Eng. social</td>
+</tr>
+<tr class="odd">
+<td>Typosquatting</td>
+<td>Domínio com erro de digitação</td>
+<td>Domínio parecido para enganar</td>
+<td>gooogle.com</td>
+<td>Eng. social</td>
+</tr>
+<tr class="even">
+<td>Honeypot</td>
+<td>Pote de mel</td>
+<td>Sistema-isca</td>
+<td>Servidor falso</td>
+<td>Detecção</td>
+</tr>
+<tr class="odd">
+<td>SIEM</td>
+<td>Gestão de eventos e informação de segurança</td>
+<td>Agrega e correlaciona logs</td>
+<td>Splunk</td>
+<td>SOC</td>
+</tr>
+<tr class="even">
+<td>Tuning</td>
+<td>Ajuste</td>
+<td>Reduzir falso positivo</td>
+<td>Excluir tráfego legítimo</td>
+<td>SOC</td>
+</tr>
+<tr class="odd">
+<td>Bastion host / Jump server</td>
+<td>Host bastião / servidor de salto</td>
+<td>Ponto reforçado de acesso</td>
+<td>SSH bastion</td>
+<td>Rede</td>
+</tr>
+<tr class="even">
+<td>DMZ / Screened subnet</td>
+<td>Zona desmilitarizada</td>
+<td>Rede de serviços públicos</td>
+<td>Web server</td>
+<td>Rede</td>
+</tr>
+<tr class="odd">
+<td>WAF</td>
+<td>Firewall de aplicação web</td>
+<td>Filtra HTTP malicioso</td>
+<td>Cloudflare WAF</td>
+<td>Apps</td>
+</tr>
+<tr class="even">
+<td>SSO</td>
+<td>Login único</td>
+<td>Uma credencial para vários apps</td>
+<td>Okta</td>
+<td>IAM</td>
+</tr>
+<tr class="odd">
+<td>MFA</td>
+<td>Autenticação multifator</td>
+<td>Mais de um fator</td>
+<td>TOTP + senha</td>
+<td>IAM</td>
+</tr>
+<tr class="even">
+<td>Least privilege</td>
+<td>Privilégio mínimo</td>
+<td>Só o acesso necessário</td>
+<td>Console só para gerentes</td>
+<td>IAM</td>
+</tr>
+<tr class="odd">
+<td>ACL</td>
+<td>Lista de controle de acesso</td>
+<td>Regras de permit/deny</td>
+<td>access-list</td>
+<td>Rede</td>
+</tr>
+<tr class="even">
+<td>Serverless</td>
+<td>Sem servidor</td>
+<td>Execução sob demanda</td>
+<td>Lambda</td>
+<td>Nuvem</td>
+</tr>
+<tr class="odd">
+<td>Containerization</td>
+<td>Contêinerização</td>
+<td>Isolar apps compartilhando kernel</td>
+<td>Docker</td>
+<td>Nuvem</td>
+</tr>
+<tr class="even">
+<td>Shared responsibility</td>
+<td>Responsabilidade compartilhada</td>
+<td>Divisão cliente/provedor</td>
+<td>Dados = cliente</td>
+<td>Nuvem</td>
+</tr>
+<tr class="odd">
+<td>Hot / Warm / Cold site</td>
+<td>Site quente/morno/frio</td>
+<td>Níveis de DR</td>
+<td>Cold = dias</td>
+<td>Resiliência</td>
+</tr>
+<tr class="even">
+<td>RTO / RPO</td>
+<td>Objetivo de tempo / ponto de recuperação</td>
+<td>Tempo e perda de dados toleráveis</td>
+<td>RTO 2 dias</td>
+<td>BC/DR</td>
+</tr>
+<tr class="odd">
+<td>MTTR / MTBF</td>
+<td>Tempo médio de reparo / entre falhas</td>
+<td>Métricas de confiabilidade</td>
+<td>MTBF 10.000 h</td>
+<td>Disponibilidade</td>
+</tr>
+<tr class="even">
+<td>ARO / SLE / ALE</td>
+<td>Taxa anual / perda por evento / perda anual</td>
+<td>Risco quantitativo</td>
+<td>ALE = SLE × ARO</td>
+<td>Risco</td>
+</tr>
+<tr class="odd">
+<td>Risk register</td>
+<td>Registro de riscos</td>
+<td>Lista tratada de riscos</td>
+<td>Planilha</td>
+<td>GRC</td>
+</tr>
+<tr class="even">
+<td>Risk transfer</td>
+<td>Transferência de risco</td>
+<td>Passar impacto a terceiros</td>
+<td>Seguro cibernético</td>
+<td>Risco</td>
+</tr>
+<tr class="odd">
+<td>Bug bounty</td>
+<td>Recompensa por bugs</td>
+<td>Programa aberto a pesquisadores</td>
+<td>HackerOne</td>
+<td>AppSec</td>
+</tr>
+<tr class="even">
+<td>Red / Blue team</td>
+<td>Equipe vermelha / azul</td>
+<td>Ofensiva / defensiva</td>
+<td>Simulação de ataque</td>
+<td>Pentest</td>
+</tr>
+<tr class="odd">
+<td>Active / Passive recon</td>
+<td>Reconhecimento ativo / passivo</td>
+<td>Com ou sem interação com o alvo</td>
+<td>nmap vs OSINT</td>
+<td>Pentest</td>
+</tr>
+<tr class="even">
+<td>Root cause analysis</td>
+<td>Análise de causa raiz</td>
+<td>Descobrir origem de incidente</td>
+<td>Pós-incidente</td>
+<td>IR</td>
+</tr>
+<tr class="odd">
+<td>Change management</td>
+<td>Gestão de mudanças</td>
+<td>Processo controlado de alteração</td>
+<td>CAB</td>
+<td>ITSM</td>
+</tr>
+<tr class="even">
+<td>Data classification</td>
+<td>Classificação de dados</td>
+<td>Rotular por sensibilidade</td>
+<td>Sensível, público</td>
+<td>Dados</td>
+</tr>
+<tr class="odd">
+<td>Intellectual property</td>
+<td>Propriedade intelectual</td>
+<td>Patentes, projetos, segredos</td>
+<td>Design de P&amp;D</td>
+<td>Dados</td>
+</tr>
+<tr class="even">
+<td>Endpoint log</td>
+<td>Log de endpoint</td>
+<td>Eventos do dispositivo</td>
+<td>Sysmon</td>
+<td>SOC</td>
+</tr>
+<tr class="odd">
+<td>Capacity planning</td>
+<td>Planejamento de capacidade</td>
+<td>Dimensionar recursos</td>
+<td>Pessoal para BCP</td>
+<td>BC</td>
+</tr>
+<tr class="even">
+<td>Tabletop exercise</td>
+<td>Teste de mesa</td>
+<td>Simulação discursiva</td>
+<td>Exercício de crise</td>
+<td>BC</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas">Boas práticas</h2>
+<ol type="1">
+<li>Defesa em camadas e Zero Trust.</li>
+<li>Privilégio mínimo e separação de funções.</li>
+<li>MFA em todo acesso administrativo e remoto.</li>
+<li>Toda mudança passa por gestão de mudanças, com rollback.</li>
+<li>Backups 3-2-1, com cópia offline/imutável, e restauração testada.</li>
+<li>Logs centralizados, retidos e revisados; tuning contínuo.</li>
+<li>Segmentação de rede e acesso administrativo via bastion.</li>
+<li>Treinamento recorrente e simulação de phishing.</li>
+<li>Inventário de ativos atualizado e vinculado a donos.</li>
+<li>Risk register vivo, com revisão periódica.</li>
+</ol>
+<h2 id="matriz-de-competências">Matriz de competências</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Domínio</th>
+<th>Fundamentos</th>
+<th>Intermediário</th>
+<th>Avançado</th>
+<th>Especialista</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1 Conceitos</td>
+<td>CIA, AAA, controles</td>
+<td>Cripto aplicada, PKI</td>
+<td>Zero Trust</td>
+<td>Arquitetura criptográfica</td>
+</tr>
+<tr class="even">
+<td>D2 Ameaças</td>
+<td>Tipos de malware e ataques</td>
+<td>Análise de IoC</td>
+<td>Threat modeling</td>
+<td>Threat hunting, APT</td>
+</tr>
+<tr class="odd">
+<td>D3 Arquitetura</td>
+<td>Redes, segmentação</td>
+<td>Nuvem, containers</td>
+<td>IaC, resiliência</td>
+<td>Multi-cloud, HA global</td>
+</tr>
+<tr class="even">
+<td>D4 Operações</td>
+<td>Logs, ACLs</td>
+<td>SIEM, IAM, IR</td>
+<td>Forense, automação</td>
+<td>Engenharia de detecção</td>
+</tr>
+<tr class="odd">
+<td>D5 Governança</td>
+<td>Políticas, classificação</td>
+<td>Risco e contratos</td>
+<td>Auditoria, BIA</td>
+<td>Programa GRC completo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<ol type="1">
+<li><strong>Semanas 1–2:</strong> fundamentos (redes, SO, CIA, criptografia). Lab: Wireshark e hash.</li>
+<li><strong>Semanas 3–4:</strong> ameaças e malware, engenharia social. Lab: análise de e-mail de phishing.</li>
+<li><strong>Semanas 5–6:</strong> arquitetura (nuvem, segmentação, resiliência). Lab: VPC com bastion.</li>
+<li><strong>Semanas 7–8:</strong> operações (SIEM, IAM, IR). Lab: Wazuh ou Splunk Free.</li>
+<li><strong>Semanas 9–10:</strong> governança e risco (ALE, BIA, contratos). Entregável: risk register.</li>
+<li><strong>Depois:</strong> CySA+, PenTest+, CASP+/SecurityX; cloud (AWS/Azure Security); CISSP/CISM.</li>
+</ol>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>NIST SP 800-53, 800-61 (resposta a incidentes), 800-63 (identidade), 800-30 (risco).</li>
+<li>NIST Cybersecurity Framework 2.0; ISO/IEC 27001/27002.</li>
+<li>OWASP Top 10; MITRE ATT&amp;CK.</li>
+<li>CIS Controls e Benchmarks.</li>
+<li>LGPD (Lei 13.709/2018); GDPR.</li>
+<li>Documentação dos provedores: AWS Shared Responsibility Model, Microsoft Learn Security.</li>
+</ul>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="next" href="comptia-security-plus-aplicado.html"><small>Próximo →</small><strong>Security+ — Defesa aplicada e Zero Trust</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>

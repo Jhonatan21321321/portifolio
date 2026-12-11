@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ingestão, lakehouse, warehouse, KQL, modelos semânticos, DAX, ciclo de vida e diagnóstico.">
+  <title>Fabric Analytics Engineer — Guia completo | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>Microsoft Azure</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/Azure%20Analytics.png" alt="Selo Fabric Analytics Engineer Associate" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">Microsoft Azure · Fabric Analytics Engineer Associate</p>
+        <h1>Fabric Analytics Engineer — Guia completo</h1>
+        <p class="art-desc">Ingestão, lakehouse, warehouse, KQL, modelos semânticos, DAX, ciclo de vida e diagnóstico.</p>
+        <div class="art-meta"><span>20 min de leitura</span><span>7 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://learn.microsoft.com/api/credentials/share/pt-br/jhonatanaguiar-7047/B6B187CAD6BDF672?sharingId=59611202CFB0D1C8" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#aprofundamento-técnico-por-assunto">Aprofundamento técnico por assunto</a></li><li class="l3"><a href="#escolha-da-ferramenta-de-ingestão-e-transformação">Escolha da ferramenta de ingestão e transformação</a></li><li class="l3"><a href="#dataflow-gen2-power-query-e-query-folding">Dataflow Gen2, Power Query e query folding</a></li><li class="l3"><a href="#notebooks-pyspark-e-pandas">Notebooks, PySpark e pandas</a></li><li class="l3"><a href="#lakehouse-delta-shortcuts-e-onelake">Lakehouse, Delta, shortcuts e OneLake</a></li><li class="l3"><a href="#real-time-intelligence-eventhouse-e-kql">Real-Time Intelligence, eventhouse e KQL</a></li><li class="l3"><a href="#warehouse-t-sql-e-visual-query-editor">Warehouse, T-SQL e visual query editor</a></li><li class="l3"><a href="#modelagem-dimensional">Modelagem dimensional</a></li><li class="l3"><a href="#segurança-e-governança">Segurança e governança</a></li><li class="l3"><a href="#ciclo-de-vida-git-deployment-pipelines-linhagem-e-ativos-reutilizáveis">Ciclo de vida: Git, deployment pipelines, linhagem e ativos reutilizáveis</a></li><li class="l3"><a href="#modelos-semânticos-storage-modes-composite-e-agregações">Modelos semânticos: storage modes, composite e agregações</a></li><li class="l3"><a href="#dax-relacionamentos-calculation-groups-e-desempenho">DAX: relacionamentos, calculation groups e desempenho</a></li><li class="l3"><a href="#ferramentas-de-diagnóstico-e-manutenção-do-modelo">Ferramentas de diagnóstico e manutenção do modelo</a></li><li class="l2"><a href="#hard-skills-e-níveis-de-competência">Hard skills e níveis de competência</a></li><li class="l2"><a href="#casos-de-uso-e-projetos-de-portfólio-scripts-mentais">Casos de uso e projetos de portfólio (scripts mentais)</a></li><li class="l3"><a href="#projeto-a--plataforma-de-vendas-em-arquitetura-medalhão">Projeto A — Plataforma de vendas em arquitetura medalhão</a></li><li class="l3"><a href="#projeto-b--otimização-de-um-modelo-semântico-lento">Projeto B — Otimização de um modelo semântico lento</a></li><li class="l3"><a href="#projeto-c--governança-e-ciclo-de-vida-de-bi">Projeto C — Governança e ciclo de vida de BI</a></li><li class="l3"><a href="#projeto-d--dados-em-tempo-real-compartilhados">Projeto D — Dados em tempo real compartilhados</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#aprofundamento-técnico-por-assunto">Aprofundamento técnico por assunto</a><ul><li><a href="#escolha-da-ferramenta-de-ingestão-e-transformação">Escolha da ferramenta de ingestão e transformação</a></li><li><a href="#dataflow-gen2-power-query-e-query-folding">Dataflow Gen2, Power Query e query folding</a></li><li><a href="#notebooks-pyspark-e-pandas">Notebooks, PySpark e pandas</a></li><li><a href="#lakehouse-delta-shortcuts-e-onelake">Lakehouse, Delta, shortcuts e OneLake</a></li><li><a href="#real-time-intelligence-eventhouse-e-kql">Real-Time Intelligence, eventhouse e KQL</a></li><li><a href="#warehouse-t-sql-e-visual-query-editor">Warehouse, T-SQL e visual query editor</a></li><li class="mais">+6 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#hard-skills-e-níveis-de-competência">Hard skills e níveis de competência</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#casos-de-uso-e-projetos-de-portfólio-scripts-mentais">Casos de uso e projetos de portfólio (scripts mentais)</a><ul><li><a href="#projeto-a--plataforma-de-vendas-em-arquitetura-medalhão">Projeto A — Plataforma de vendas em arquitetura medalhão</a></li><li><a href="#projeto-b--otimização-de-um-modelo-semântico-lento">Projeto B — Otimização de um modelo semântico lento</a></li><li><a href="#projeto-c--governança-e-ciclo-de-vida-de-bi">Projeto C — Governança e ciclo de vida de BI</a></li><li><a href="#projeto-d--dados-em-tempo-real-compartilhados">Projeto D — Dados em tempo real compartilhados</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas-consolidadas">Boas práticas consolidadas</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="aprofundamento-técnico-por-assunto">Aprofundamento técnico por assunto</h2>
+<h3 id="escolha-da-ferramenta-de-ingestão-e-transformação">Escolha da ferramenta de ingestão e transformação</h3>
+<p><strong>Por que existe:</strong> o Fabric oferece várias ferramentas sobrepostas. Escolher a errada custa em dinheiro (Capacity Units), tempo e manutenção.</p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Ferramenta</th>
+<th>Perfil</th>
+<th>Melhor uso</th>
+<th>Evitar quando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Copy activity</strong> (pipeline)</td>
+<td>Low-code, alto throughput</td>
+<td>Mover grandes volumes sem transformação</td>
+<td>Precisa de lógica de transformação complexa</td>
+</tr>
+<tr class="even">
+<td><strong>COPY (T-SQL)</strong></td>
+<td>Code-rich, no Warehouse</td>
+<td>Carga em massa de Parquet/CSV a partir de storage</td>
+<td>Destino não é warehouse</td>
+</tr>
+<tr class="odd">
+<td><strong>Dataflow Gen2</strong></td>
+<td>Low-code, Power Query (M)</td>
+<td>Transformação visual, volume moderado, analistas</td>
+<td>Volumes muito grandes ou cargas só de cópia</td>
+</tr>
+<tr class="even">
+<td><strong>Notebook (Spark)</strong></td>
+<td>Code-first, processamento distribuído</td>
+<td>ETL pesado, lógica complexa, grandes volumes</td>
+<td>Equipe sem Spark ou carga simples de cópia</td>
+</tr>
+<tr class="odd">
+<td><strong>Pipeline</strong></td>
+<td>Orquestração</td>
+<td>Agendar, encadear, tratar falhas</td>
+<td>Como motor de transformação</td>
+</tr>
+<tr class="even">
+<td><strong>Eventstream</strong></td>
+<td>Streaming</td>
+<td>Ingestão em tempo real</td>
+<td>Cargas em lote</td>
+</tr>
+<tr class="odd">
+<td><strong>Shortcut</strong></td>
+<td>Virtualização</td>
+<td>Referenciar dados sem copiar</td>
+<td>Quando é preciso materializar ou transformar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Integrações:</strong> pipeline chama notebook, dataflow e copy; o agendamento fica no pipeline.</p>
+<p><strong>Riscos:</strong> dataflows com muitas etapas podem estourar tempo; divida em staging e transformação.</p>
+<h3 id="dataflow-gen2-power-query-e-query-folding">Dataflow Gen2, Power Query e query folding</h3>
+<p><strong>Definição:</strong> Dataflow Gen2 é a experiência de Power Query Online no Fabric, com destino configurável (lakehouse, warehouse e outros). A linguagem é <strong>M</strong>.</p>
+<p><strong>Query folding:</strong> o Power Query traduz as etapas em uma consulta nativa (por exemplo SQL) executada na fonte. O ganho é mover a computação para a fonte.</p>
+<ul>
+<li>Costumam <em>dobrar</em>: filtros, seleção de colunas, joins, agrupamentos, renomeações, pivot e unpivot suportados.</li>
+<li>Costumam <em>quebrar</em>: colunas de índice, funções personalizadas, algumas operações de texto e etapas depois de uma que já quebrou o folding.</li>
+<li>Como verificar: opção "View Native Query" no menu da etapa.</li>
+</ul>
+<p><strong>Merge e tipos de join:</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inner</td>
+<td>Só linhas com correspondência</td>
+</tr>
+<tr class="even">
+<td>Left outer</td>
+<td>Todas da esquerda e as correspondentes da direita</td>
+</tr>
+<tr class="odd">
+<td>Right outer</td>
+<td>Inverso</td>
+</tr>
+<tr class="even">
+<td>Full outer</td>
+<td>Todas</td>
+</tr>
+<tr class="odd">
+<td>Left anti</td>
+<td>Linhas da esquerda <strong>sem</strong> correspondência</td>
+</tr>
+<tr class="even">
+<td>Right anti</td>
+<td>Linhas da direita sem correspondência</td>
+</tr>
+</tbody>
+</table></div>
+<p>No anti join a coluna de tabela gerada fica vazia, então se remove a coluna em vez de expandir.</p>
+<p><strong>Boas práticas:</strong> filtrar e reduzir colunas o mais cedo possível; manter etapas que dobram antes das que quebram; separar staging e transformação.</p>
+<p><strong>Alternativas:</strong> notebooks Spark e T-SQL no warehouse.</p>
+<h3 id="notebooks-pyspark-e-pandas">Notebooks, PySpark e pandas</h3>
+<ul>
+<li>O lakehouse padrão é montado no notebook em <code>/lakehouse/default</code>; arquivos em <code>Files/</code> são acessíveis com caminho local para bibliotecas como pandas.</li>
+<li><code>df.describe()</code> do Spark: count, mean, stddev, min, max.</li>
+<li>Agregação e ordenação:</li>
+</ul>
+<pre class="python"><code>from pyspark.sql import functions as F
+
+(df.groupBy(&quot;ProductKey&quot;)
+   .count()
+   .orderBy(F.col(&quot;count&quot;).desc())
+   .show())</code></pre>
+<ul>
+<li><strong>Data Wrangler:</strong> ferramenta visual de exploração e limpeza, que gera código; usa pandas DataFrame como base na cena.</li>
+<li><strong>Alta concorrência:</strong> permite reaproveitar uma sessão Spark entre notebooks; é configurada nas Spark settings do workspace.</li>
+</ul>
+<p><strong>Limitação:</strong> pandas carrega tudo em memória do driver; para grandes volumes, mantenha Spark.</p>
+<h3 id="lakehouse-delta-shortcuts-e-onelake">Lakehouse, Delta, shortcuts e OneLake</h3>
+<ul>
+<li><strong>OneLake:</strong> data lake único do tenant. Tabelas são Delta (Parquet + log de transações).</li>
+<li><strong>Lakehouse:</strong> seções <em>Tables</em> (Delta gerenciado) e <em>Files</em> (qualquer formato). Cada lakehouse tem um <strong>SQL analytics endpoint</strong> somente leitura.</li>
+<li><strong>Shortcut:</strong> ponteiro para dados em outro lugar (outro lakehouse, ADLS, S3, etc.), sem cópia.
+<ul>
+<li>Em <em>Tables</em>, o alvo deve ser uma tabela Delta inteira.</li>
+<li>Em <em>Files</em>, pode apontar para qualquer pasta, inclusive uma partição.</li>
+</ul></li>
+<li><strong>Deploy com shortcut interno:</strong> o shortcut é recriado no estágio de destino com o mesmo caminho relativo; os dados referenciados devem existir lá.</li>
+<li><strong>OPTIMIZE e V-Order:</strong> compactam arquivos pequenos e aplicam ordenação e compressão otimizadas para leitura por motores do Fabric. <strong>VACUUM</strong> remove arquivos antigos não referenciados.</li>
+</ul>
+<pre class="sql"><code>-- Spark SQL em notebook
+OPTIMIZE nome_da_tabela VORDER;
+VACUUM nome_da_tabela;</code></pre>
+<h3 id="real-time-intelligence-eventhouse-e-kql">Real-Time Intelligence, eventhouse e KQL</h3>
+<ul>
+<li><strong>Eventhouse</strong> agrupa bancos <strong>KQL</strong> para dados de eventos e telemetria. <strong>Real-Time hub</strong> é o catálogo de fluxos de streaming do tenant.</li>
+<li><strong>Eventstream</strong> ingere e roteia eventos; <strong>ingerir em tempo real não equivale a compartilhar</strong> com outros itens.</li>
+<li>Para que lakehouse, warehouse ou Power BI consultem os dados do KQL database, ative a <strong>disponibilidade no OneLake</strong>, que expõe os dados como Delta.</li>
+</ul>
+<h3 id="warehouse-t-sql-e-visual-query-editor">Warehouse, T-SQL e visual query editor</h3>
+<ul>
+<li><strong>Warehouse</strong> do Fabric: engine T-SQL, gravável, ACID, armazenamento em Delta no OneLake.</li>
+<li><strong>SQL analytics endpoint</strong> do lakehouse: somente leitura. A connection string está nas configurações do item, usada em SSMS, Azure Data Studio e outras ferramentas.</li>
+<li><strong>COPY</strong> para ingestão em massa:</li>
+</ul>
+<pre class="sql"><code>COPY INTO dbo.Sales
+FROM &#39;https://conta.blob.core.windows.net/container/vendas/*.parquet&#39;
+WITH (FILE_TYPE = &#39;PARQUET&#39;);</code></pre>
+<ul>
+<li><strong>Views</strong> renomeiam colunas e expõem uma camada estável sem mexer na tabela de origem:</li>
+</ul>
+<pre class="sql"><code>CREATE VIEW rpt.vw_Sales AS
+SELECT SalesOrderID AS PedidoId,
+       LineTotal    AS ValorLinha
+FROM dbo.SalesOrderDetail;</code></pre>
+<ul>
+<li><strong>WHERE × HAVING:</strong></li>
+</ul>
+<pre class="sql"><code>SELECT SalesOrderID, SUM(LineTotal) AS Subtotal
+FROM dbo.SalesOrderDetail
+GROUP BY SalesOrderID
+HAVING SUM(LineTotal) &gt; 100000.00;</code></pre>
+<ul>
+<li><strong>Visual query editor:</strong> monta consultas arrastando tabelas para o canvas; <em>Merge queries</em> faz join e <em>Append queries</em> empilha linhas.</li>
+</ul>
+<h3 id="modelagem-dimensional">Modelagem dimensional</h3>
+<ul>
+<li><strong>Star schema:</strong> uma fato central cercada por dimensões desnormalizadas. É o desenho ideal para o motor VertiPaq e para DAX simples.</li>
+<li><strong>Snowflake:</strong> dimensões normalizadas em várias tabelas; aumenta joins. Para reduzir complexidade, <strong>desnormalize as dimensões em snowflake</strong>.</li>
+<li><strong>Role-playing dimension:</strong> a mesma dimensão (por exemplo Date) usada em papéis diferentes (data do pedido, data de envio). No Power BI, uma relação fica ativa e as demais inativas.</li>
+<li><strong>SCD (Slowly Changing Dimension):</strong></li>
+</ul>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Comportamento</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Nunca muda</td>
+<td>Atributos imutáveis</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Sobrescreve</td>
+<td>Correções sem histórico</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Nova linha por mudança, com vigência/timestamp</td>
+<td>Histórico e análise point-in-time</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Guarda valor anterior em coluna</td>
+<td>Histórico curto (só o anterior)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estrutura típica do tipo 2: chave substituta, chave de negócio, atributos, <code>ValidFrom</code>, <code>ValidTo</code> e <code>IsCurrent</code>.</p>
+<h3 id="segurança-e-governança">Segurança e governança</h3>
+<p><strong>Camadas, da mais ampla para a mais fina:</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Camada</th>
+<th>Mecanismo</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tenant/Workspace</td>
+<td>Workspace roles: Admin, Member, Contributor, Viewer</td>
+<td>Atribuir a <strong>grupos do Entra ID</strong></td>
+</tr>
+<tr class="even">
+<td>Item</td>
+<td>Item-level permissions</td>
+<td>Compartilha um item específico (warehouse, lakehouse, modelo)</td>
+</tr>
+<tr class="odd">
+<td>Objeto no warehouse</td>
+<td><code>GRANT</code>/<code>DENY</code>/<code>REVOKE</code> em T-SQL</td>
+<td>Schemas, tabelas, views</td>
+</tr>
+<tr class="even">
+<td>Linha</td>
+<td><strong>RLS</strong></td>
+<td>Predicado filtra linhas por usuário/papel</td>
+</tr>
+<tr class="odd">
+<td>Coluna</td>
+<td><strong>CLS</strong> e <strong>Dynamic Data Masking</strong></td>
+<td>CLS nega a coluna; DDM mascara o valor</td>
+</tr>
+<tr class="even">
+<td>Objeto do modelo semântico</td>
+<td><strong>OLS</strong></td>
+<td>Esconde tabelas, colunas e medidas</td>
+</tr>
+<tr class="odd">
+<td>Classificação</td>
+<td><strong>Sensitivity labels</strong> (Microsoft Purview Information Protection)</td>
+<td>Classificam e protegem; <strong>não</strong> controlam acesso por si só</td>
+</tr>
+<tr class="even">
+<td>Confiança</td>
+<td><strong>Endorsement</strong> (Promoted, Certified, Master data)</td>
+<td>Sinaliza qualidade; <strong>não</strong> é controle de segurança</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Viewer no workspace permite consultar via SQL analytics endpoint, mas <strong>não</strong> equivale a acesso direto aos arquivos no OneLake. O menor papel para ler dados pelo Lakehouse explorer foi respondido como Contributor; valide com a documentação de permissões.</li>
+<li>Para controle granular no warehouse, T-SQL é o instrumento; item-level dá acesso ao item inteiro.</li>
+<li><strong>RLS × OLS:</strong> RLS filtra linhas; OLS oculta objetos. Para uma medida visível a um só usuário, use OLS.</li>
+<li>Nunca conceder Admin ou acesso público para "facilitar".</li>
+</ul>
+<h3 id="ciclo-de-vida-git-deployment-pipelines-linhagem-e-ativos-reutilizáveis">Ciclo de vida: Git, deployment pipelines, linhagem e ativos reutilizáveis</h3>
+<ul>
+<li><strong>Deployment pipeline:</strong> estágios Development → Test → Production, cada um ligado a um workspace.
+<ul>
+<li><strong>Deployment rules:</strong> trocam fonte de dados e parâmetros por estágio.</li>
+<li><strong>Autobinding:</strong> mantém a vinculação entre itens dependentes (por exemplo relatório e modelo) dentro do pipeline.</li>
+<li><strong>Incremental refresh:</strong> processa só partições novas ou alteradas, tornando o refresh eficiente.</li>
+</ul></li>
+<li><strong>Lineage view / impact analysis:</strong> mostra dependências upstream e downstream, inclusive em outros workspaces. Faça antes de renomear ou remover objetos.</li>
+<li><strong>XMLA endpoint:</strong> acesso de leitura/escrita ao modelo semântico para ferramentas externas e deploy. Também oficial e ausente do material.</li>
+<li><strong>Ativos reutilizáveis:</strong></li>
+</ul>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Arquivo</th>
+<th>Contém</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.pbix</code></td>
+<td>Relatório + modelo + dados</td>
+<td>Trabalho completo</td>
+</tr>
+<tr class="even">
+<td><code>.pbit</code></td>
+<td>Relatório + modelo, <strong>sem dados</strong></td>
+<td>Padronizar layout, branding e slicers</td>
+</tr>
+<tr class="odd">
+<td><code>.pbids</code></td>
+<td>Apenas servidor/banco e tipo de fonte</td>
+<td>Padronizar a conexão; autor escolhe tabelas e usa credenciais próprias</td>
+</tr>
+<tr class="even">
+<td><code>.pbip</code></td>
+<td>Projeto em pastas, versionável</td>
+<td>Git e colaboração</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Modelo semântico compartilhado e certificado:</strong> relatórios novos devem se conectar ao modelo existente (live connection) em vez de duplicar dados.</li>
+<li><strong>Formato de armazenamento grande:</strong> habilite para modelos que ultrapassam o limite padrão de publicação/refresh. O limite efetivo de memória por modelo depende do SKU da capacidade; consulte a tabela oficial de capacidades (ver ressalva 2.3).</li>
+</ul>
+<h3 id="modelos-semânticos-storage-modes-composite-e-agregações">Modelos semânticos: storage modes, composite e agregações</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Modo</th>
+<th>Dados</th>
+<th>Vantagem</th>
+<th>Limitação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Import</strong></td>
+<td>Copiados para o VertiPaq</td>
+<td>Mais rápido nas consultas</td>
+<td>Precisa de refresh; limites de tamanho</td>
+</tr>
+<tr class="even">
+<td><strong>DirectQuery</strong></td>
+<td>Consulta a fonte a cada interação</td>
+<td>Dados sempre atuais</td>
+<td>Mais lento; depende da fonte</td>
+</tr>
+<tr class="odd">
+<td><strong>Dual</strong></td>
+<td>Comporta-se como Import ou DirectQuery conforme a consulta</td>
+<td>Evita relacionamentos fracos em modelos compostos</td>
+<td>Exige estar em modelo composto</td>
+</tr>
+<tr class="even">
+<td><strong>Direct Lake</strong></td>
+<td>Lê Delta/Parquet direto do OneLake</td>
+<td>Dados atuais com desempenho próximo ao Import</td>
+<td>Requer dados em Delta no OneLake; pode haver <em>fallback</em> para DirectQuery</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Modelo composto com agregações definidas pelo usuário:</strong></p>
+<ul>
+<li>Tabela agregada: <strong>Import</strong> (rápida, atende a maioria das consultas).</li>
+<li>Fato detalhada: <strong>DirectQuery</strong> (500 milhões de linhas ficam na fonte).</li>
+<li>Dimensões: <strong>Dual</strong>.</li>
+<li>Configure em "Manage aggregations", mapeando colunas e funções (Sum, Count, Min, Max, GroupBy).</li>
+</ul>
+<p><strong>Confirmando o uso das agregações:</strong> capture as consultas com o <strong>Performance Analyzer</strong> e confirme no <strong>SQL Profiler</strong> (conectado ao modelo) o evento de reescrita para a tabela agregada.</p>
+<h3 id="dax-relacionamentos-calculation-groups-e-desempenho">DAX: relacionamentos, calculation groups e desempenho</h3>
+<p><strong>Relacionamento inativo:</strong></p>
+<pre class="dax"><code>Sales Ordered = SUM ( Sales[SalesAmount] )
+
+Sales Shipped =
+CALCULATE (
+    SUM ( Sales[SalesAmount] ),
+    USERELATIONSHIP ( &#39;Date&#39;[DateKey], Sales[ShipDateKey] )
+)</code></pre>
+<p><code>RELATED</code> navega do lado muitos para o um em coluna calculada ou iterador; não substitui a ativação de relação dentro de <code>CALCULATE</code>.</p>
+<p><strong>Calculation group:</strong> uma tabela de itens de cálculo que modifica qualquer medida. Cria-se no Tabular Editor ou na Model view do Power BI Desktop.</p>
+<pre class="dax"><code>-- Item &quot;YTD&quot;
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( &#39;Date&#39;[Date] ) )
+
+-- Item &quot;YoY %&quot;
+VAR _atual = SELECTEDMEASURE ()
+VAR _anterior =
+    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( &#39;Date&#39;[Date] ) )
+RETURN DIVIDE ( _atual - _anterior, _anterior )</code></pre>
+<p>Vantagem: 3 itens × 50 medidas em um único objeto, em vez de 150 medidas.</p>
+<p><strong>Desempenho de filtros:</strong></p>
+<pre class="dax"><code>-- Melhor: filtro de coluna da dimensão
+CALCULATE ( [Sales], &#39;Calendar&#39;[Year] = 2023 )
+
+-- Pior: itera a fato linha a linha
+CALCULATE ( [Sales], FILTER ( Sales, YEAR ( Sales[Date] ) = 2023 ) )</code></pre>
+<p>Predicados simples em coluna viram filtros otimizados pelo motor; <code>FILTER</code> sobre tabela fato força iteração.</p>
+<h3 id="ferramentas-de-diagnóstico-e-manutenção-do-modelo">Ferramentas de diagnóstico e manutenção do modelo</h3>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Ferramenta</th>
+<th>Para quê</th>
+<th>Q</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Performance Analyzer</strong> (Power BI Desktop)</td>
+<td>Tempo de renderização e de consulta por visual</td>
+<td>43, 44</td>
+</tr>
+<tr class="even">
+<td><strong>DAX Studio</strong></td>
+<td>Executar e medir consultas DAX, ver plano de consulta; também <em>VertiPaq Analyzer</em></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>SQL Server Profiler</strong></td>
+<td>Eventos do motor do modelo, incluindo reescrita para agregação</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td><strong>Tabular Editor 2/3</strong></td>
+<td>Editar o modelo (TOM), BPA, calculation groups, processamento</td>
+<td>40, 46</td>
+</tr>
+<tr class="odd">
+<td><strong>Best Practice Analyzer</strong></td>
+<td>Regras de boas práticas; aponta e corrige</td>
+<td>40</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Modos de processamento (Tabular Editor,:</strong></p>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Modo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Process Data</strong></td>
+<td>Carrega dados, <strong>sem</strong> reconstruir hierarquias e relacionamentos e sem recalcular colunas calculadas e medidas</td>
+</tr>
+<tr class="even">
+<td><strong>Process Recalc</strong></td>
+<td>Recalcula o que depende dos dados (colunas calculadas, hierarquias, relacionamentos)</td>
+</tr>
+<tr class="odd">
+<td><strong>Process Default</strong></td>
+<td>Processa o que estiver em estado não processado</td>
+</tr>
+<tr class="even">
+<td><strong>Process Full</strong></td>
+<td>Recarrega e recalcula tudo</td>
+</tr>
+<tr class="odd">
+<td><strong>Process Defrag</strong></td>
+<td>Remove dicionários não usados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cargas grandes costumam usar Process Data por partes e, no fim, Process Recalc.</p>
+<h2 id="hard-skills-e-níveis-de-competência">Hard skills e níveis de competência</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Navegar no Fabric (workspaces, itens, OneLake); SQL básico (SELECT, JOIN, GROUP BY, HAVING); noções de star schema; criar um dataflow simples; ler um relatório do Power BI</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Copy activity e pipelines; Dataflow Gen2 com merge e query folding; PySpark e pandas; views e permissões em T-SQL; modelo semântico em star schema; DAX com <code>CALCULATE</code>, filtros e <code>USERELATIONSHIP</code>; workspace roles; deployment pipeline básico</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Calculation groups; modelos compostos com agregações; Direct Lake e V-Order; RLS, OLS e DDM combinados; deployment rules e autobinding; incremental refresh; Performance Analyzer e DAX Studio; SCD tipo 2</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Git e <code>.pbip</code> com CI/CD; XMLA e Tabular Editor em escala (BPA, scripts C#); tuning de Direct Lake (fallback, framing); governança com Purview; dimensionamento de capacidade; arquitetura multi-workspace e medalhão</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Projetar:</strong> star schema, escolha de storage mode, estratégia de ingestão, desenho de segurança em camadas. <strong>Implementar:</strong> pipelines, dataflows, notebooks, modelos, medidas e calculation groups. <strong>Administrar:</strong> roles, permissões, labels, deployment, agendamentos e capacidade. <strong>Otimizar:</strong> query folding, V-Order, agregações, DAX, tamanho do modelo. <strong>Solucionar problemas:</strong> timeouts de dataflow, modelos lentos, perda de folding, dependências quebradas.</p>
+<h2 id="casos-de-uso-e-projetos-de-portfólio-scripts-mentais">Casos de uso e projetos de portfólio (scripts mentais)</h2>
+<blockquote>
+<p>Roteiros para você narrar e demonstrar. Todos os nomes são fictícios.</p>
+</blockquote>
+<h3 id="projeto-a--plataforma-de-vendas-em-arquitetura-medalhão">Projeto A — Plataforma de vendas em arquitetura medalhão</h3>
+<p><strong>Problema:</strong> relatórios de vendas lentos, dados duplicados em vários arquivos e sem governança.</p>
+<p><strong>Arquitetura:</strong> fontes (Azure SQL + CSV/Parquet em ADLS) → <strong>Bronze</strong> (lakehouse, cópia fiel) → <strong>Silver</strong> (notebook: limpeza, tipos, deduplicação) → <strong>Gold</strong> (warehouse: star schema) → <strong>modelo semântico Direct Lake</strong> → relatórios.</p>
+<p><strong>Roteiro mental:</strong></p>
+<ol type="1">
+<li><em>Ingestão:</em> pipeline com Copy activity por tabela (sem transformação) para o Bronze. Justifique: menor custo e esforço.</li>
+<li><em>Transformação:</em> notebook PySpark para o Silver (remover duplicados, tratar nulos, converter tipos).</li>
+<li><em>Carga do Gold:</em> <code>COPY</code>/<code>INSERT... SELECT</code> no warehouse; <code>DimCustomer</code> como SCD tipo 2; <code>DimDate</code> com papéis (pedido e envio).</li>
+<li><em>Modelo:</em> Direct Lake sobre as tabelas Gold; <code>OPTIMIZE... VORDER</code> agendado.</li>
+<li><em>Orquestração:</em> um pipeline raiz com dependências (Bronze → Silver → Gold), agendado às 7h.</li>
+</ol>
+<p><strong>Segurança:</strong> grupos do Entra ID em workspace roles; RLS por região; OLS para a medida de custos; labels nos itens. <strong>Monitoramento:</strong> Monitoring hub, alertas de falha do pipeline, Capacity Metrics app. <strong>Custos:</strong> Copy para cargas simples, Spark só onde há transformação, pausa de capacidade fora do horário (quando aplicável). <strong>Escalabilidade:</strong> particionamento no Silver, agregações para o modelo composto se alguma fato passar de centenas de milhões de linhas. <strong>Critérios de sucesso:</strong> pipeline diário completo em janela definida; consultas de relatório abaixo de poucos segundos; zero acesso indevido a custos; lineage completo.</p>
+<h3 id="projeto-b--otimização-de-um-modelo-semântico-lento">Projeto B — Otimização de um modelo semântico lento</h3>
+<p><strong>Problema:</strong> relatório demora para abrir; 50 medidas replicam a mesma lógica de tempo.</p>
+<p><strong>Roteiro mental:</strong></p>
+<ol type="1">
+<li>Medir com <strong>Performance Analyzer</strong>; exportar os tempos por visual.</li>
+<li>Reproduzir as piores consultas no <strong>DAX Studio</strong> e checar o <strong>VertiPaq Analyzer</strong> (colunas de alta cardinalidade).</li>
+<li>Rodar o <strong>Best Practice Analyzer</strong> no Tabular Editor e corrigir.</li>
+<li>Trocar <code>FILTER(Sales,...)</code> por filtros de coluna.</li>
+<li>Substituir medidas repetidas por <strong>calculation group</strong>.</li>
+<li>Criar <strong>tabela agregada</strong> (Import) com fato em DirectQuery e dimensões Dual; validar com <strong>SQL Profiler</strong>.</li>
+<li>Comparar antes e depois.</li>
+</ol>
+<p><strong>Critérios de sucesso:</strong> redução mensurável do tempo de abertura, menos objetos no modelo, regras do BPA sem pendências críticas.</p>
+<h3 id="projeto-c--governança-e-ciclo-de-vida-de-bi">Projeto C — Governança e ciclo de vida de BI</h3>
+<p><strong>Problema:</strong> relatórios criados "à mão", conexões divergentes, deploys manuais e sem rastreio de impacto.</p>
+<p><strong>Roteiro mental:</strong></p>
+<ol type="1">
+<li>Publicar um <strong>modelo semântico certificado</strong> e compartilhado.</li>
+<li>Distribuir um <strong><code>.pbids</code></strong> (conexão) e um <strong><code>.pbit</code></strong> (layout, branding, slicers) aos autores.</li>
+<li>Configurar <strong>deployment pipeline</strong> Dev → Test → Prod com <strong>deployment rules</strong> e <strong>autobinding</strong>.</li>
+<li>Antes de qualquer mudança no modelo, consultar a <strong>lineage view</strong>.</li>
+<li>Aplicar <strong>sensitivity labels</strong> e <strong>item-level permissions</strong>; RLS e OLS no modelo.</li>
+<li>Opcional: versionar em <strong>Git</strong> com <code>.pbip</code>.</li>
+</ol>
+<p><strong>Critérios de sucesso:</strong> nenhum deploy manual; todos os relatórios novos nascem do template; impacto de mudanças conhecido antes de publicar.</p>
+<h3 id="projeto-d--dados-em-tempo-real-compartilhados">Projeto D — Dados em tempo real compartilhados</h3>
+<p><strong>Problema:</strong> equipe de operações precisa de telemetria em tempo real e analistas querem cruzá-la com vendas.</p>
+<p><strong>Roteiro mental:</strong> Eventstream → eventhouse (KQL database) → <strong>disponibilidade no OneLake</strong> → shortcut no lakehouse → junção com Gold → relatório.</p>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição / explicação</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lakehouse</td>
+<td>Lakehouse</td>
+<td>Item do Fabric que combina arquivos e tabelas Delta no OneLake, com SQL analytics endpoint</td>
+<td><code>SalesLH</code></td>
+<td>Engenharia de dados e analytics</td>
+</tr>
+<tr class="even">
+<td>Warehouse</td>
+<td>Data warehouse</td>
+<td>Item T-SQL gravável com armazenamento Delta</td>
+<td><code>Warehouse1</code></td>
+<td>Camada Gold, consumo SQL</td>
+</tr>
+<tr class="odd">
+<td>OneLake</td>
+<td>OneLake</td>
+<td>Data lake único e lógico do tenant</td>
+<td>Todos os itens gravam nele</td>
+<td>Base do Fabric</td>
+</tr>
+<tr class="even">
+<td>Delta table</td>
+<td>Tabela Delta</td>
+<td>Parquet + log de transações (ACID)</td>
+<td><code>Tables/FactSales</code></td>
+<td>Formato padrão do Fabric</td>
+</tr>
+<tr class="odd">
+<td>Shortcut</td>
+<td>Atalho</td>
+<td>Ponteiro para dados externos ou de outro item, sem cópia</td>
+<td>Shortcut para pasta no ADLS</td>
+<td>Virtualização</td>
+</tr>
+<tr class="even">
+<td>SQL analytics endpoint</td>
+<td>Endpoint de análise SQL</td>
+<td>Interface T-SQL somente leitura de um lakehouse</td>
+<td>Conectar pelo SSMS</td>
+<td>Consulta e BI</td>
+</tr>
+<tr class="odd">
+<td>Dataflow Gen2</td>
+<td>Dataflow Gen2</td>
+<td>Transformação low-code com Power Query (M)</td>
+<td>Limpar e carregar em lakehouse</td>
+<td>Preparação de dados</td>
+</tr>
+<tr class="even">
+<td>Data pipeline</td>
+<td>Pipeline de dados</td>
+<td>Orquestração de atividades</td>
+<td>Copy → Notebook</td>
+<td>Agendamento</td>
+</tr>
+<tr class="odd">
+<td>Copy activity</td>
+<td>Atividade de cópia</td>
+<td>Atividade de alto throughput que move dados</td>
+<td>1 TB do Azure SQL para o lakehouse</td>
+<td>Ingestão</td>
+</tr>
+<tr class="even">
+<td>COPY statement</td>
+<td>Comando COPY</td>
+<td>T-SQL para carga em massa no warehouse</td>
+<td><code>COPY INTO dbo.Sales ...</code></td>
+<td>Ingestão no warehouse</td>
+</tr>
+<tr class="odd">
+<td>Notebook</td>
+<td>Notebook</td>
+<td>Ambiente de código (PySpark, SQL, R)</td>
+<td>Limpeza em Spark</td>
+<td>ETL</td>
+</tr>
+<tr class="even">
+<td>PySpark</td>
+<td>PySpark</td>
+<td>API Python do Apache Spark</td>
+<td><code>df.groupBy(...)</code></td>
+<td>Processamento distribuído</td>
+</tr>
+<tr class="odd">
+<td>Data Wrangler</td>
+<td>Data Wrangler</td>
+<td>Interface visual de exploração e limpeza que gera código</td>
+<td>Perfil de colunas</td>
+<td>Exploração</td>
+</tr>
+<tr class="even">
+<td>High concurrency mode</td>
+<td>Modo de alta concorrência</td>
+<td>Reuso de sessão Spark entre notebooks</td>
+<td>Configurado no workspace</td>
+<td>Custo e tempo de inicialização</td>
+</tr>
+<tr class="odd">
+<td>Eventhouse</td>
+<td>Eventhouse</td>
+<td>Contêiner de KQL databases para eventos</td>
+<td><code>Eventhouse1</code></td>
+<td>Real-Time Intelligence</td>
+</tr>
+<tr class="even">
+<td>KQL</td>
+<td>Linguagem de consulta Kusto</td>
+<td>Linguagem para dados de eventos</td>
+<td><code>Events | summarize count() by Type</code></td>
+<td>Análise em tempo real</td>
+</tr>
+<tr class="odd">
+<td>Eventstream</td>
+<td>Fluxo de eventos</td>
+<td>Ingestão e roteamento de streaming</td>
+<td>De Event Hubs ao eventhouse</td>
+<td>Streaming</td>
+</tr>
+<tr class="even">
+<td>Real-Time hub</td>
+<td>Hub de tempo real</td>
+<td>Catálogo de fluxos de dados em tempo real</td>
+<td>Descobrir streams</td>
+<td>Governança de streaming</td>
+</tr>
+<tr class="odd">
+<td>OneLake availability</td>
+<td>Disponibilidade no OneLake</td>
+<td>Expõe dados do KQL database como Delta</td>
+<td>Consultar do lakehouse</td>
+<td>Integração</td>
+</tr>
+<tr class="even">
+<td>Query folding</td>
+<td>Dobramento de consulta</td>
+<td>Tradução das etapas M em consulta nativa na fonte</td>
+<td>Filtro virando <code>WHERE</code></td>
+<td>Desempenho no Power Query</td>
+</tr>
+<tr class="odd">
+<td>M language</td>
+<td>Linguagem M</td>
+<td>Linguagem do Power Query</td>
+<td><code>Table.SelectRows(...)</code></td>
+<td>Dataflows</td>
+</tr>
+<tr class="even">
+<td>Left anti join</td>
+<td>Anti junção à esquerda</td>
+<td>Linhas da esquerda sem correspondência na direita</td>
+<td>Excluir exceções</td>
+<td>Qualidade e filtragem</td>
+</tr>
+<tr class="odd">
+<td>Left outer join</td>
+<td>Junção externa à esquerda</td>
+<td>Todas da esquerda mais as correspondentes</td>
+<td>Product + Category</td>
+<td>Enriquecimento</td>
+</tr>
+<tr class="even">
+<td>Append</td>
+<td>Anexar</td>
+<td>Empilha linhas de tabelas com o mesmo esquema</td>
+<td>Vendas de 2024 + 2025</td>
+<td>Consolidação</td>
+</tr>
+<tr class="odd">
+<td>Visual query editor</td>
+<td>Editor visual de consultas</td>
+<td>Montagem de consultas arrastando tabelas</td>
+<td>Merge no warehouse</td>
+<td>Autoatendimento</td>
+</tr>
+<tr class="even">
+<td>View</td>
+<td>Visão</td>
+<td>Consulta nomeada que abstrai tabelas</td>
+<td>Alias de colunas</td>
+<td>Camada de apresentação</td>
+</tr>
+<tr class="odd">
+<td>HAVING</td>
+<td>HAVING</td>
+<td>Filtro aplicado após o GROUP BY</td>
+<td><code>HAVING SUM(x) &gt; 100</code></td>
+<td>T-SQL</td>
+</tr>
+<tr class="even">
+<td>Star schema</td>
+<td>Esquema estrela</td>
+<td>Fato central com dimensões desnormalizadas</td>
+<td>FactSales + DimDate</td>
+<td>Modelagem</td>
+</tr>
+<tr class="odd">
+<td>Snowflake schema</td>
+<td>Esquema floco de neve</td>
+<td>Dimensões normalizadas em várias tabelas</td>
+<td>Product → Subcategory → Category</td>
+<td>Modelagem (a evitar no BI)</td>
+</tr>
+<tr class="even">
+<td>Denormalization</td>
+<td>Desnormalização</td>
+<td>Unir tabelas relacionadas em uma</td>
+<td>Colapsar categoria na dimensão produto</td>
+<td>Desempenho analítico</td>
+</tr>
+<tr class="odd">
+<td>SCD (Slowly Changing Dimension)</td>
+<td>Dimensão de mudança lenta</td>
+<td>Estratégia de histórico em dimensões</td>
+<td>Tipo 2 em <code>DimCustomer</code></td>
+<td>Warehouse</td>
+</tr>
+<tr class="even">
+<td>Role-playing dimension</td>
+<td>Dimensão com múltiplos papéis</td>
+<td>Mesma dimensão usada em papéis distintos</td>
+<td>Data do pedido e de envio</td>
+<td>Modelo semântico</td>
+</tr>
+<tr class="odd">
+<td>Semantic model</td>
+<td>Modelo semântico</td>
+<td>Camada de métricas e relacionamentos do Power BI</td>
+<td><code>SalesModel</code></td>
+<td>BI</td>
+</tr>
+<tr class="even">
+<td>Storage mode</td>
+<td>Modo de armazenamento</td>
+<td>Import, DirectQuery, Dual, Direct Lake</td>
+<td>Dimensões em Dual</td>
+<td>Desenho do modelo</td>
+</tr>
+<tr class="odd">
+<td>Direct Lake</td>
+<td>Direct Lake</td>
+<td>Modo que lê Delta do OneLake direto</td>
+<td>Relatório sobre tabelas Gold</td>
+<td>Modelo semântico</td>
+</tr>
+<tr class="even">
+<td>Composite model</td>
+<td>Modelo composto</td>
+<td>Mistura de modos de armazenamento</td>
+<td>Import + DirectQuery</td>
+<td>Grandes volumes</td>
+</tr>
+<tr class="odd">
+<td>User-defined aggregation</td>
+<td>Agregação definida pelo usuário</td>
+<td>Tabela resumida que atende consultas agregadas</td>
+<td>Vendas por mês e produto</td>
+<td>Desempenho</td>
+</tr>
+<tr class="even">
+<td>Calculation group</td>
+<td>Grupo de cálculo</td>
+<td>Itens de cálculo que alteram medidas</td>
+<td>YTD, MTD, YoY</td>
+<td>Time intelligence</td>
+</tr>
+<tr class="odd">
+<td>USERELATIONSHIP</td>
+<td>USERELATIONSHIP</td>
+<td>Ativa uma relação inativa dentro do <code>CALCULATE</code></td>
+<td>Data de envio</td>
+<td>DAX</td>
+</tr>
+<tr class="even">
+<td>Large semantic model format</td>
+<td>Formato de modelo semântico grande</td>
+<td>Armazenamento para modelos acima do limite padrão</td>
+<td>Modelos de dezenas de GB</td>
+<td>Capacidade</td>
+</tr>
+<tr class="odd">
+<td>Incremental refresh</td>
+<td>Atualização incremental</td>
+<td>Atualiza só partições novas ou alteradas</td>
+<td>Últimos 3 dias</td>
+<td>Refresh</td>
+</tr>
+<tr class="even">
+<td>V-Order</td>
+<td>V-Order</td>
+<td>Otimização de escrita de Parquet para leitura rápida</td>
+<td><code>OPTIMIZE ... VORDER</code></td>
+<td>Direct Lake</td>
+</tr>
+<tr class="odd">
+<td>OPTIMIZE / VACUUM</td>
+<td>Otimizar / Limpar</td>
+<td>Compacta arquivos / remove arquivos antigos</td>
+<td>Rotina semanal</td>
+<td>Manutenção Delta</td>
+</tr>
+<tr class="even">
+<td>RLS</td>
+<td>Segurança em nível de linha</td>
+<td>Filtra linhas por usuário</td>
+<td>Vendedor vê só sua região</td>
+<td>Segurança</td>
+</tr>
+<tr class="odd">
+<td>OLS</td>
+<td>Segurança em nível de objeto</td>
+<td>Oculta tabelas, colunas ou medidas</td>
+<td>Esconder <code>CompanyCosts</code></td>
+<td>Modelo semântico</td>
+</tr>
+<tr class="even">
+<td>CLS</td>
+<td>Segurança em nível de coluna</td>
+<td>Nega acesso a colunas</td>
+<td>Ocultar salário</td>
+<td>Warehouse</td>
+</tr>
+<tr class="odd">
+<td>Dynamic data masking</td>
+<td>Máscara dinâmica de dados</td>
+<td>Mascara o valor retornado ao usuário</td>
+<td><code>xxx@xxxx.com</code></td>
+<td>Warehouse</td>
+</tr>
+<tr class="even">
+<td>Sensitivity label</td>
+<td>Rótulo de confidencialidade</td>
+<td>Classificação e proteção via Purview</td>
+<td>"Confidencial"</td>
+<td>Governança</td>
+</tr>
+<tr class="odd">
+<td>Endorsement</td>
+<td>Endosso</td>
+<td>Marcação de confiança: Promoted, Certified</td>
+<td>Modelo certificado</td>
+<td>Governança</td>
+</tr>
+<tr class="even">
+<td>Workspace role</td>
+<td>Papel no workspace</td>
+<td>Admin, Member, Contributor, Viewer</td>
+<td>Contributor para engenharia</td>
+<td>Controle de acesso</td>
+</tr>
+<tr class="odd">
+<td>Item-level permission</td>
+<td>Permissão no item</td>
+<td>Acesso a um item específico</td>
+<td>Compartilhar um warehouse</td>
+<td>Controle de acesso</td>
+</tr>
+<tr class="even">
+<td>Entra ID group</td>
+<td>Grupo do Entra ID</td>
+<td>Grupo de identidades para atribuir permissões</td>
+<td><code>grp-bi-vendas</code></td>
+<td>Identidade</td>
+</tr>
+<tr class="odd">
+<td>Deployment pipeline</td>
+<td>Pipeline de implantação</td>
+<td>Promoção entre Dev, Test e Prod</td>
+<td>3 workspaces</td>
+<td>ALM</td>
+</tr>
+<tr class="even">
+<td>Deployment rule</td>
+<td>Regra de implantação</td>
+<td>Troca fonte ou parâmetro por estágio</td>
+<td>Servidor de Prod</td>
+<td>ALM</td>
+</tr>
+<tr class="odd">
+<td>Autobinding</td>
+<td>Vinculação automática</td>
+<td>Mantém dependências entre itens no pipeline</td>
+<td>Relatório → modelo</td>
+<td>ALM</td>
+</tr>
+<tr class="even">
+<td>Lineage view</td>
+<td>Visão de linhagem</td>
+<td>Mapa de dependências entre itens</td>
+<td>Impacto de renomear coluna</td>
+<td>Governança</td>
+</tr>
+<tr class="odd">
+<td><code>.pbit</code></td>
+<td>Template do Power BI</td>
+<td>Relatório e modelo sem dados</td>
+<td>Padrão corporativo</td>
+<td>Reuso</td>
+</tr>
+<tr class="even">
+<td><code>.pbids</code></td>
+<td>Fonte de dados do Power BI</td>
+<td>Arquivo de conexão (servidor/banco)</td>
+<td>Apontar para <code>SalesDW</code></td>
+<td>Reuso</td>
+</tr>
+<tr class="odd">
+<td><code>.pbip</code></td>
+<td>Projeto do Power BI</td>
+<td>Formato em pastas e arquivos de texto</td>
+<td>Versionar no Git</td>
+<td>DevOps</td>
+</tr>
+<tr class="even">
+<td>XMLA endpoint</td>
+<td>Endpoint XMLA</td>
+<td>Acesso ao modelo por protocolo XMLA</td>
+<td>Deploy com Tabular Editor</td>
+<td>Administração</td>
+</tr>
+<tr class="odd">
+<td>Tabular Editor</td>
+<td>Tabular Editor</td>
+<td>Ferramenta de edição do modelo (TOM)</td>
+<td>Criar calculation group</td>
+<td>Modelagem</td>
+</tr>
+<tr class="even">
+<td>Best Practice Analyzer</td>
+<td>Analisador de boas práticas</td>
+<td>Regras automatizadas para o modelo</td>
+<td>Apontar colunas não usadas</td>
+<td>Auditoria</td>
+</tr>
+<tr class="odd">
+<td>VertiPaq Analyzer</td>
+<td>Analisador VertiPaq</td>
+<td>Estatísticas de tamanho e cardinalidade</td>
+<td>Achar coluna pesada</td>
+<td>Otimização</td>
+</tr>
+<tr class="even">
+<td>DAX Studio</td>
+<td>DAX Studio</td>
+<td>Ferramenta para executar e medir DAX</td>
+<td>Plano de consulta</td>
+<td>Otimização</td>
+</tr>
+<tr class="odd">
+<td>Performance Analyzer</td>
+<td>Analisador de desempenho</td>
+<td>Mede tempo de cada visual no Desktop</td>
+<td>Visual mais lento</td>
+<td>Otimização</td>
+</tr>
+<tr class="even">
+<td>SQL Server Profiler</td>
+<td>Profiler do SQL Server</td>
+<td>Captura eventos do motor</td>
+<td>Reescrita para agregação</td>
+<td>Diagnóstico</td>
+</tr>
+<tr class="odd">
+<td>Process Data / Recalc</td>
+<td>Processar dados / recalcular</td>
+<td>Modos de processamento do modelo</td>
+<td>Carga sem recalcular</td>
+<td>Operação</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-consolidadas">Boas práticas consolidadas</h2>
+<p><strong>Ingestão e transformação</strong></p>
+<ul>
+<li>Escolha a ferramenta pelo requisito: sem transformação, Copy; transformação visual, Dataflow Gen2; transformação pesada, notebook; encadeamento, pipeline.</li>
+<li>Separe staging e transformação em dataflows grandes.</li>
+<li>Filtre cedo e preserve o query folding.</li>
+</ul>
+<p><strong>Armazenamento</strong></p>
+<ul>
+<li>Use Delta e mantenha tabelas compactadas (<code>OPTIMIZE</code>, V-Order); limpe com <code>VACUUM</code> respeitando a retenção.</li>
+<li>Prefira shortcuts a cópias quando não precisar transformar.</li>
+</ul>
+<p><strong>Modelagem</strong></p>
+<ul>
+<li>Star schema; desnormalize snowflake; use SCD tipo 2 quando o histórico importar.</li>
+<li>Dimensões em Dual em modelos compostos.</li>
+</ul>
+<p><strong>DAX</strong></p>
+<ul>
+<li>Filtre colunas, não tabelas fato inteiras; evite funções por linha em predicados.</li>
+<li>Use calculation groups para lógica repetida.</li>
+</ul>
+<p><strong>Segurança</strong></p>
+<ul>
+<li>Menor privilégio, sempre por grupos do Entra ID.</li>
+<li>Combine camadas: labels, roles, permissões de item, RLS, OLS, DDM.</li>
+<li>Nunca use endorsement ou labels como substitutos de controle de acesso.</li>
+</ul>
+<p><strong>Ciclo de vida</strong></p>
+<ul>
+<li>Template (<code>.pbit</code>) e fonte (<code>.pbids</code>) padronizados; modelo certificado compartilhado.</li>
+<li>Deployment pipeline com rules e autobinding; consulte a linhagem antes de mudar.</li>
+<li>Versione com Git e <code>.pbip</code> sempre que possível.</li>
+</ul>
+<p><strong>Operação</strong></p>
+<ul>
+<li>Meça antes de otimizar (Performance Analyzer, DAX Studio, Profiler).</li>
+<li>Agende no orquestrador, não em itens soltos.</li>
+</ul>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<p><strong>Fase 1 — Fundamentos (2–3 semanas)</strong></p>
+<ul>
+<li>Microsoft Learn: introdução ao Fabric, lakehouse e warehouse.</li>
+<li>Praticar SQL: JOIN, GROUP BY, HAVING, views.</li>
+<li>Montar um star schema simples no warehouse.</li>
+</ul>
+<p><strong>Fase 2 — Preparar dados (3–4 semanas)</strong></p>
+<ul>
+<li>Copy activity, pipeline e agendamento.</li>
+<li>Dataflow Gen2: merge, anti join, query folding.</li>
+<li>PySpark: <code>groupBy</code>, <code>describe</code>, leitura de Parquet.</li>
+<li>Delta: <code>OPTIMIZE</code>, V-Order, shortcuts.</li>
+<li>Lacunas oficiais: funções, stored procedures, duplicados, nulos, tipos, KQL.</li>
+</ul>
+<p><strong>Fase 3 — Modelos semânticos (3–4 semanas)</strong></p>
+<ul>
+<li>Storage modes, Direct Lake e modelos compostos com agregações.</li>
+<li>DAX: <code>CALCULATE</code>, <code>USERELATIONSHIP</code>, iteradores, variáveis, windowing.</li>
+<li>Calculation groups, field parameters, dynamic format strings.</li>
+<li>Tabular Editor, BPA, DAX Studio, Performance Analyzer.</li>
+</ul>
+<p><strong>Fase 4 — Segurança e ciclo de vida (2 semanas)</strong></p>
+<ul>
+<li>RLS, OLS, CLS, DDM, labels, endorsement.</li>
+<li>Deployment pipelines, Git, <code>.pbip</code>, XMLA.</li>
+</ul>
+<p><strong>Fase 5 — Consolidação (2 semanas)</strong></p>
+<ul>
+<li>Construir os projetos A, B e C.</li>
+<li>Revisar os itens da seção 2.3.</li>
+</ul>
+<p><strong>Passo seguinte natural:</strong> DP-700 (Fabric Data Engineer) para aprofundar engenharia de dados, ou PL-300 como complemento de BI.</p>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>Certificação Fabric Analytics Engineer Associate: <a href="https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/">https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/</a></li>
+<li>Documentação do Microsoft Fabric: <a href="https://learn.microsoft.com/en-us/fabric/">https://learn.microsoft.com/en-us/fabric/</a></li>
+<li>Lakehouse: <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview">https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview</a></li>
+<li>Data warehousing no Fabric: <a href="https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing">https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing</a></li>
+</ul>
+<blockquote>
+<p>Para os detalhes de limites por SKU, comportamento de fallback do Direct Lake e permissões exatas por papel, consulte a documentação oficial atualizada: esses pontos mudam com frequência e não foram verificados linha a linha neste material.</p>
+</blockquote>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="azure-fabric-analytics-modelagem.html"><small>← Anterior</small><strong>Fabric Analytics Engineer — Modelagem e segurança</strong></a><a class="next" href="azure-fabric-analytics-alm.html"><small>Próximo →</small><strong>Fabric Analytics Engineer — Workspaces, ALM e desempenho</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>
