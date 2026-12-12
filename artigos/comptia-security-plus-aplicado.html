@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Linhas de base, não repúdio, resposta a incidentes, DLP, gestão de vulnerabilidades, Zero Trust e continuidade.">
+  <title>Security+ — Defesa aplicada e Zero Trust | Artigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/certificacoes.css">
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="artigos-page">
+  <header class="header" id="header">
+    <div class="menu-geral">
+      <nav>
+        <ul class="header-menu">
+          <li><a href="../index.html#formacao">Formação</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="../index.html#certificacoes">Certificações</a></li>
+          <li class="ativo"><a href="index.html" aria-current="page">Artigos</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="https://github.com/Jhonatan21321321" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="modo-tela">
+        <input type="checkbox" class="checkbox" name="toggle-dark" id="toggle-dark" aria-label="Ativar/Desativar Modo Escuro">
+        <label class="label" for="toggle-dark">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+          <div class="ball"></div>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="art-main">
+    <nav class="art-crumb" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="index.html">Artigos</a><span>/</span><span>CompTIA</span></nav>
+    <section class="art-hero">
+      <div class="art-icone"><img src="../img/certs/COMPTIA-Security%2B.png" alt="Selo Security+" width="112" height="112"></div>
+      <div class="art-hero-txt">
+        <p class="art-kicker">CompTIA · Security+</p>
+        <h1>Security+ — Defesa aplicada e Zero Trust</h1>
+        <p class="art-desc">Linhas de base, não repúdio, resposta a incidentes, DLP, gestão de vulnerabilidades, Zero Trust e continuidade.</p>
+        <div class="art-meta"><span>11 min de leitura</span><span>8 seções</span></div>
+        <div class="art-acoes"><a class="art-btn" href="https://www.credly.com/badges/b1ad2eb7-23c6-4531-8b57-7a4df94fc32a/public_url" target="_blank" rel="noopener noreferrer">Ver credencial ↗</a><a class="art-btn sec" href="index.html">Todos os artigos</a></div>
+      </div>
+    </section>
+    <div class="art-layout">
+      <aside class="art-toc">
+        <details open><summary>Neste artigo</summary><ol><li class="l2"><a href="#conhecimento-técnico-aprofundado">Conhecimento técnico aprofundado</a></li><li class="l3"><a href="#linha-de-base-de-segurança-security-baseline">Linha de base de segurança (Security Baseline)</a></li><li class="l3"><a href="#não-repúdio-non-repudiation">Não repúdio (Non-repudiation)</a></li><li class="l3"><a href="#resposta-a-incidentes-análise">Resposta a incidentes (análise)</a></li><li class="l3"><a href="#allowlist-de-aplicações-controle-de-execução">Allowlist de aplicações (controle de execução)</a></li><li class="l3"><a href="#validação-de-entrada-e-codificação-segura">Validação de entrada e codificação segura</a></li><li class="l3"><a href="#waf-e-buffer-overflow">WAF e buffer overflow</a></li><li class="l3"><a href="#gestão-de-vulnerabilidades-e-rescan">Gestão de vulnerabilidades e rescan</a></li><li class="l3"><a href="#conformidade-auditoria-e-consequências">Conformidade, auditoria e consequências</a></li><li class="l3"><a href="#engenharia-social-e-conscientização-smishing">Engenharia social e conscientização (smishing)</a></li><li class="l3"><a href="#dlp-data-loss-prevention">DLP (Data Loss Prevention)</a></li><li class="l3"><a href="#sanitização-de-mídia">Sanitização de mídia</a></li><li class="l3"><a href="#controles-de-segurança-e-controle-compensatório">Controles de segurança e controle compensatório</a></li><li class="l3"><a href="#ataques-a-credenciais-spraying-vs-força-bruta">Ataques a credenciais: spraying vs. força bruta</a></li><li class="l3"><a href="#automação-e-provisionamento">Automação e provisionamento</a></li><li class="l3"><a href="#restrição-geográfica-geolocalização">Restrição geográfica (geolocalização)</a></li><li class="l3"><a href="#zero-trust-plano-de-controle-e-plano-de-dados">Zero Trust: plano de controle e plano de dados</a></li><li class="l3"><a href="#continuidade-e-recuperação-drp-irp-rpo-rto">Continuidade e recuperação (DRP, IRP, RPO, RTO)</a></li><li class="l2"><a href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></li><li class="l2"><a href="#aplicações-e-projetos-ideias-para-portfólio">Aplicações e projetos (ideias para portfólio)</a></li><li class="l3"><a href="#projeto-a-hardening-e-monitoramento-contínuo-de-baseline">Projeto A: Hardening e monitoramento contínuo de baseline</a></li><li class="l3"><a href="#projeto-b-detecção-de-password-spraying">Projeto B: Detecção de password spraying</a></li><li class="l3"><a href="#projeto-c-programa-de-conscientização-com-simulação-de-smishing">Projeto C: Programa de conscientização com simulação de smishing</a></li><li class="l3"><a href="#projeto-d-pipeline-de-provisionamento-de-usuários">Projeto D: Pipeline de provisionamento de usuários</a></li><li class="l2"><a href="#glossário-técnico">Glossário técnico</a></li><li class="l2"><a href="#boas-práticas-resumo">Boas práticas (resumo)</a></li><li class="l2"><a href="#matriz-de-competências--domínios">Matriz de competências × domínios</a></li><li class="l2"><a href="#trilha-de-aprendizado">Trilha de aprendizado</a></li><li class="l2"><a href="#referências">Referências</a></li></ol></details>
+      </aside>
+      <article class="art-content">
+        <h2 class="visao-titulo">Visão geral</h2>
+        <div class="art-mapa" aria-label="Mapa do artigo">
+<div class="art-mapa-card"><span class="n">01</span><a class="t" href="#conhecimento-técnico-aprofundado">Conhecimento técnico aprofundado</a><ul><li><a href="#linha-de-base-de-segurança-security-baseline">Linha de base de segurança (Security Baseline)</a></li><li><a href="#não-repúdio-non-repudiation">Não repúdio (Non-repudiation)</a></li><li><a href="#resposta-a-incidentes-análise">Resposta a incidentes (análise)</a></li><li><a href="#allowlist-de-aplicações-controle-de-execução">Allowlist de aplicações (controle de execução)</a></li><li><a href="#validação-de-entrada-e-codificação-segura">Validação de entrada e codificação segura</a></li><li><a href="#waf-e-buffer-overflow">WAF e buffer overflow</a></li><li class="mais">+11 tópicos</li></ul></div>
+<div class="art-mapa-card"><span class="n">02</span><a class="t" href="#competências-profissionais-hard-skills">Competências profissionais (hard skills)</a></div>
+<div class="art-mapa-card"><span class="n">03</span><a class="t" href="#aplicações-e-projetos-ideias-para-portfólio">Aplicações e projetos (ideias para portfólio)</a><ul><li><a href="#projeto-a-hardening-e-monitoramento-contínuo-de-baseline">Projeto A: Hardening e monitoramento contínuo de baseline</a></li><li><a href="#projeto-b-detecção-de-password-spraying">Projeto B: Detecção de password spraying</a></li><li><a href="#projeto-c-programa-de-conscientização-com-simulação-de-smishing">Projeto C: Programa de conscientização com simulação de smishing</a></li><li><a href="#projeto-d-pipeline-de-provisionamento-de-usuários">Projeto D: Pipeline de provisionamento de usuários</a></li></ul></div>
+<div class="art-mapa-card"><span class="n">04</span><a class="t" href="#glossário-técnico">Glossário técnico</a></div>
+<div class="art-mapa-card"><span class="n">05</span><a class="t" href="#boas-práticas-resumo">Boas práticas (resumo)</a></div>
+<div class="art-mapa-card"><span class="n">06</span><a class="t" href="#matriz-de-competências--domínios">Matriz de competências × domínios</a></div>
+<div class="art-mapa-card"><span class="n">07</span><a class="t" href="#trilha-de-aprendizado">Trilha de aprendizado</a></div>
+<div class="art-mapa-card"><span class="n">08</span><a class="t" href="#referências">Referências</a></div>
+</div>
+        <h2 id="conhecimento-técnico-aprofundado">Conhecimento técnico aprofundado</h2>
+<p>Cada tópico segue o roteiro: definição, por que existe, como funciona, componentes/ferramentas, uso empresarial, boas práticas, limitações/riscos, alternativas e exemplo.</p>
+<h3 id="linha-de-base-de-segurança-security-baseline">Linha de base de segurança (Security Baseline)</h3>
+<ul>
+<li><strong>Definição:</strong> conjunto documentado de configurações e controles mínimos aceitáveis para um sistema, rede ou ambiente.</li>
+<li><strong>Por que existe:</strong> sem saber o estado "normal e aceitável", não há como medir desvios nem priorizar melhorias.</li>
+<li><strong>Funcionamento:</strong> inventariar ativos → definir configuração-alvo (ex.: benchmarks CIS, STIG do DISA) → medir o estado atual → registrar desvios → remediar e reavaliar.</li>
+<li><strong>Componentes/ferramentas:</strong> CIS Benchmarks, DISA STIG, scanners de conformidade (OpenSCAP, scanners comerciais), gestão de configuração (Ansible, GPOs).</li>
+<li><strong>Limitações:</strong> baseline genérica pode não caber em sistemas legados ou específicos.</li>
+<li><strong>Alternativas/complementos:</strong> <em>benchmarks</em> (referências do setor) e análise de lacunas (<em>gap analysis</em>).</li>
+<li><strong>Exemplo:</strong> exigir TLS 1.2+, desabilitar contas padrão, habilitar log de auditoria em todos os servidores Linux.</li>
+</ul>
+<h3 id="não-repúdio-non-repudiation">Não repúdio (Non-repudiation)</h3>
+<ul>
+<li><strong>Definição:</strong> garantia de que alguém não pode negar de forma crível ter realizado uma ação ou enviado uma mensagem.</li>
+<li><strong>Como funciona:</strong> assinaturas digitais (chave privada do emissor), certificados de uma CA confiável, carimbo de tempo e logs de auditoria invioláveis.</li>
+<li><strong>Contexto:</strong> contratos eletrônicos, e-mail assinado, transações financeiras.</li>
+<li><strong>Relação:</strong> parte do conjunto autenticação, autorização, <em>accounting</em> (AAA) e do modelo CIA mais não repúdio.</li>
+</ul>
+<h3 id="resposta-a-incidentes-análise">Resposta a incidentes (análise)</h3>
+<ul>
+<li><strong>Fases comuns (NIST SP 800-61 e variações da CompTIA):</strong> preparação, detecção, análise, contenção, erradicação, recuperação, lições aprendidas.</li>
+<li><strong>Análise:</strong> determinar escopo, causa raiz, sistemas afetados, vetor de entrada, linha do tempo. Entrada: logs, alertas de SIEM, evidências forenses.</li>
+<li><strong>Por que vem antes da contenção definitiva:</strong> contenção às cegas pode destruir evidência ou deixar o atacante acessar por outro caminho.</li>
+<li><strong>Boas práticas:</strong> preservar evidências com cadeia de custódia, documentar tudo, usar playbooks.</li>
+</ul>
+<h3 id="allowlist-de-aplicações-controle-de-execução">Allowlist de aplicações (controle de execução)</h3>
+<ul>
+<li><strong>Definição:</strong> só executa o que foi explicitamente aprovado; todo o resto é negado por padrão (<em>deny by default</em>).</li>
+<li><strong>Contraste:</strong> <em>denylist</em> (lista de bloqueio) bloqueia apenas o conhecido ruim e falha contra o desconhecido.</li>
+<li><strong>Implementações:</strong> AppLocker e WDAC (Windows), fapolicyd/SELinux (Linux), soluções de EDR/application control.</li>
+<li><strong>Riscos:</strong> manutenção operacional (atualizações de software mudam hashes), falsos bloqueios.</li>
+<li><strong>Boas práticas:</strong> aprovar por assinatura de editor ou hash, começar em modo auditoria.</li>
+</ul>
+<h3 id="validação-de-entrada-e-codificação-segura">Validação de entrada e codificação segura</h3>
+<ul>
+<li><strong>Definição:</strong> verificar, filtrar ou rejeitar dados externos antes de usá-los.</li>
+<li><strong>Por que existe:</strong> a maioria das injeções (SQL, comandos, XSS) nasce de dados não confiáveis tratados como código.</li>
+<li><strong>Como funciona:</strong> validação por <em>allowlist</em> de formato (tipo, tamanho, padrão), codificação de saída, consultas parametrizadas, <em>prepared statements</em>.</li>
+<li><strong>Ferramentas:</strong> frameworks com validação nativa, SAST/DAST, testes de intrusão, WAF como camada extra.</li>
+<li><strong>Limitação:</strong> remover caracteres especiais sozinho é frágil; o ideal é combinar com parametrização.</li>
+<li><strong>Exemplo (Python, consulta parametrizada):</strong></li>
+</ul>
+<pre class="python"><code>cursor.execute(&quot;SELECT * FROM users WHERE email = %s&quot;, (email,))</code></pre>
+<h3 id="waf-e-buffer-overflow">WAF e buffer overflow</h3>
+<ul>
+<li><strong>Buffer overflow:</strong> gravação além do limite de memória reservado, podendo travar o programa ou permitir execução de código.</li>
+<li><strong>WAF (Web Application Firewall):</strong> inspeciona HTTP/HTTPS na camada 7 e bloqueia padrões maliciosos (injeção, XSS, requisições anômalas).</li>
+<li><strong>Diferenças:</strong> NGFW (inspeção de rede com identificação de aplicação), TLS (protege o transporte), SD-WAN (roteamento de WAN) não tratam requisições maliciosas à aplicação.</li>
+<li><strong>Boa prática:</strong> WAF é mitigação, não correção. A correção real é no código (linguagens seguras em memória, validação de tamanho) e em patches.</li>
+</ul>
+<h3 id="gestão-de-vulnerabilidades-e-rescan">Gestão de vulnerabilidades e rescan</h3>
+<ul>
+<li><strong>Ciclo:</strong> identificar (scan) → analisar (CVSS, contexto) → priorizar → remediar → <strong>revalidar</strong> → reportar.</li>
+<li><strong>Por que revalidar:</strong> confirmar que a correção funcionou e não quebrou nada.</li>
+<li><strong>Ferramentas:</strong> Nessus, OpenVAS, Qualys, scanners de container.</li>
+</ul>
+<h3 id="conformidade-auditoria-e-consequências">Conformidade, auditoria e consequências</h3>
+<ul>
+<li><strong>Auditoria interna:</strong> produz <em>achados</em> (findings) que alimentam planos de correção.</li>
+<li><strong>Consequências externas:</strong> multas e sanções vêm de reguladores; danos à reputação surgem quando a falha é pública.</li>
+<li><strong>Boas práticas:</strong> manter evidências, planos de ação com prazo e dono, testes periódicos de controles.</li>
+</ul>
+<h3 id="engenharia-social-e-conscientização-smishing">Engenharia social e conscientização (smishing)</h3>
+<ul>
+<li><strong>Smishing:</strong> phishing por SMS/mensagens; muitas vezes usa autoridade (CEO) e urgência (compra de vale-presente).</li>
+<li><strong>Resposta adequada:</strong> comunicar rapidamente a todos (alerta) e reforçar o treinamento incluindo simulações do vetor.</li>
+<li><strong>Programa de conscientização:</strong> treinamento inicial e recorrente, simulações, lembretes, métricas (taxa de clique/relato).</li>
+<li><strong>Segurança situacional/ambiental:</strong> adaptar orientações a mudanças de ambiente (trabalho remoto → escritório): bloqueio de tela, visitantes, documentos impressos, acessos físicos.</li>
+</ul>
+<h3 id="dlp-data-loss-prevention">DLP (Data Loss Prevention)</h3>
+<ul>
+<li><strong>Definição:</strong> inspeciona e controla dados em uso, em trânsito e em repouso para evitar vazamentos.</li>
+<li><strong>Como funciona:</strong> classificadores (regex, impressões digitais de dados, rotulagem), políticas de bloqueio/alerta/criptografia.</li>
+<li><strong>Contexto:</strong> e-mail, endpoint, nuvem (CASB).</li>
+<li><strong>Limitação:</strong> falsos positivos e tráfego criptografado exigem integração com proxies/endpoint.</li>
+</ul>
+<h3 id="sanitização-de-mídia">Sanitização de mídia</h3>
+<ul>
+<li><strong>Definição:</strong> remover dados de forma irrecuperável preservando a possibilidade de reuso (sobrescrita, <em>cryptographic erase</em>, <em>secure erase</em>).</li>
+<li><strong>Contraste:</strong> <em>destruição</em> inutiliza fisicamente a mídia (trituração, desmagnetização, incineração). <em>Purge</em> e <em>clear</em> são níveis do NIST SP 800-88.</li>
+<li><strong>Boas práticas:</strong> registrar certificado de sanitização e verificar após o processo.</li>
+</ul>
+<h3 id="controles-de-segurança-e-controle-compensatório">Controles de segurança e controle compensatório</h3>
+<ul>
+<li><strong>Categorias (SY0-701):</strong> técnicos, gerenciais, operacionais, físicos.</li>
+<li><strong>Tipos:</strong> preventivo, dissuasivo, detectivo, corretivo, compensatório, direcivo.</li>
+<li><strong>Controle compensatório:</strong> substitui um controle ideal inviável (ex.: sistema legado sem patch) por outro que reduza o risco ao nível aceitável (firewall de host restringindo origens).</li>
+<li><strong>Cuidado:</strong> deve ser documentado e revisado; não elimina a necessidade de planejar a substituição do legado.</li>
+</ul>
+<h3 id="ataques-a-credenciais-spraying-vs-força-bruta">Ataques a credenciais: spraying vs. força bruta</h3>
+<ul>
+<li><strong>Password spraying:</strong> poucas senhas comuns contra <strong>muitos usuários</strong>, para evitar bloqueio por tentativas.</li>
+<li><strong>Força bruta:</strong> muitas senhas contra <strong>um</strong> usuário.</li>
+<li><strong>Mitigação:</strong> MFA, bloqueio inteligente, listas de senhas proibidas, monitoramento no SIEM, limitação de taxa.</li>
+</ul>
+<h3 id="automação-e-provisionamento">Automação e provisionamento</h3>
+<ul>
+<li><strong>Por que existe:</strong> reduzir erro humano, padronizar configurações e ganhar velocidade.</li>
+<li><strong>Exemplos:</strong> scripts de <em>user provisioning</em>, orquestração com Ansible/Terraform, <em>workflows</em> de tickets, verificações agendadas de configuração.</li>
+<li><strong>Riscos:</strong> automação mal projetada propaga erros em escala; exige revisão de código, controle de acesso às credenciais da automação e logs.</li>
+</ul>
+<h3 id="restrição-geográfica-geolocalização">Restrição geográfica (geolocalização)</h3>
+<ul>
+<li><strong>Definição:</strong> permitir ou negar acesso conforme a localização inferida (IP, GPS).</li>
+<li><strong>Quando usar:</strong> limitar acesso a partir de países de alto risco.</li>
+<li><strong>Limitações:</strong> VPN e proxies podem contornar. Soberania de dados (regulatória) trata de <strong>onde os dados ficam</strong>, não de quem os acessa.</li>
+</ul>
+<h3 id="zero-trust-plano-de-controle-e-plano-de-dados">Zero Trust: plano de controle e plano de dados</h3>
+<ul>
+<li><strong>Princípio:</strong> "nunca confie, sempre verifique". Nenhuma confiança implícita por estar dentro da rede.</li>
+<li><strong>Plano de controle (control plane):</strong> decisão. Inclui identidade adaptativa, redução do escopo da ameaça, acesso orientado a políticas, mecanismo de políticas (<em>policy engine</em>) e administrador de políticas.</li>
+<li><strong>Plano de dados (data plane):</strong> execução. Inclui sujeito/sistema, zonas de confiança implícita (zonas seguras) e ponto de aplicação de políticas (<em>policy enforcement point</em>).</li>
+</ul>
+<h3 id="continuidade-e-recuperação-drp-irp-rpo-rto">Continuidade e recuperação (DRP, IRP, RPO, RTO)</h3>
+<ul>
+<li><strong>DRP (Disaster Recovery Plan):</strong> como restaurar sistemas e operações após falha ou desastre.</li>
+<li><strong>IRP (Incident Response Plan):</strong> como responder a incidentes de segurança.</li>
+<li><strong>BCP:</strong> continuidade do negócio como um todo.</li>
+<li><strong>RPO:</strong> perda máxima aceitável de dados em tempo. <strong>RTO:</strong> tempo máximo de indisponibilidade aceitável.</li>
+<li><strong>SDLC:</strong> ciclo de desenvolvimento de software, não de recuperação.</li>
+<li><strong>Boas práticas:</strong> testar o DRP (tabletop, failover), manter backups isolados e testados.</li>
+</ul>
+<h2 id="competências-profissionais-hard-skills">Competências profissionais (hard skills)</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Competências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fundamentos</strong></td>
+<td>Tríade CIA; controles de segurança; tipos de ameaças; criptografia básica; redes (TCP/IP, DNS, portas); leitura de logs</td>
+</tr>
+<tr class="even">
+<td><strong>Intermediário</strong></td>
+<td>Hardening de sistemas (baselines CIS); gestão de vulnerabilidades; IAM e MFA; segmentação; firewalls/WAF/DLP; resposta a incidentes; scripts de automação</td>
+</tr>
+<tr class="odd">
+<td><strong>Avançado</strong></td>
+<td>Arquitetura Zero Trust; SIEM/SOAR; forense; segurança em nuvem e IaC; gestão de risco; testes de intrusão (leitura de relatórios e priorização); DevSecOps</td>
+</tr>
+<tr class="even">
+<td><strong>Especialista</strong></td>
+<td>Engenharia de detecção; threat hunting; projeto de arquitetura corporativa; governança, risco e conformidade (GRC); resposta a incidentes em larga escala</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Competências por atividade</strong></p>
+<ul>
+<li><strong>Projetar:</strong> definir zonas de segurança, aplicar <em>defense in depth</em>, escolher controles compensatórios.</li>
+<li><strong>Implementar:</strong> configurar baselines, WAF, DLP, allowlists e geolocalização.</li>
+<li><strong>Administrar:</strong> provisionamento automático de contas, revisão de acessos, patching.</li>
+<li><strong>Otimizar:</strong> automatizar verificações diárias, reduzir falsos positivos.</li>
+<li><strong>Solucionar problemas:</strong> interpretar logs (spraying), conduzir análise de incidentes, validar correções com rescan.</li>
+</ul>
+<h2 id="aplicações-e-projetos-ideias-para-portfólio">Aplicações e projetos (ideias para portfólio)</h2>
+<h3 id="projeto-a-hardening-e-monitoramento-contínuo-de-baseline">Projeto A: Hardening e monitoramento contínuo de baseline</h3>
+<ul>
+<li><strong>Problema de negócio:</strong> servidores com configurações inconsistentes e auditoria manual lenta.</li>
+<li><strong>Arquitetura:</strong> repositório Git com configuração (Ansible) → execução agendada → coleta de resultados → painel.</li>
+<li><strong>Tecnologias:</strong> Ansible, OpenSCAP/CIS-CAT, Python, Grafana (ou Streamlit).</li>
+<li><strong>Implementação (pseudoscript mental):</strong></li>
+</ul>
+<pre class="text"><code>para cada servidor no inventário:
+    aplicar baseline (playbook)
+    rodar verificação de conformidade
+    gravar resultado (data, host, regra, status)
+alertar se conformidade &lt; limite definido</code></pre>
+<ul>
+<li><strong>Integrações:</strong> SIEM, ticketing para desvios.</li>
+<li><strong>Segurança:</strong> credenciais da automação em cofre (Vault), privilégio mínimo, logs imutáveis.</li>
+<li><strong>Monitoramento/Custos:</strong> custo basicamente de compute e licenças; execução diária.</li>
+<li><strong>Escalabilidade:</strong> inventário dinâmico e execução paralela.</li>
+<li><strong>Critérios de sucesso:</strong> % de conformidade, tempo para detectar e corrigir desvios.</li>
+</ul>
+<h3 id="projeto-b-detecção-de-password-spraying">Projeto B: Detecção de password spraying</h3>
+<ul>
+<li><strong>Problema:</strong> ataques de credenciais passando despercebidos.</li>
+<li><strong>Arquitetura:</strong> logs de autenticação → SIEM/consulta SQL → alerta.</li>
+<li><strong>Lógica de detecção (pseudoscript):</strong></li>
+</ul>
+<pre class="text"><code>agrupar falhas de login por (senha_hash_ou_padrao, janela_5min)
+se número de usuários distintos &gt; N com mesma tentativa:
+    gerar alerta &quot;possível password spraying&quot;
+    bloquear IP de origem temporariamente</code></pre>
+<ul>
+<li><strong>Observação:</strong> em produção as senhas não são registradas; a detecção usa padrões como muitos usuários distintos com falhas a partir da mesma origem.</li>
+<li><strong>Critérios de sucesso:</strong> tempo de detecção, taxa de falsos positivos.</li>
+</ul>
+<h3 id="projeto-c-programa-de-conscientização-com-simulação-de-smishing">Projeto C: Programa de conscientização com simulação de smishing</h3>
+<ul>
+<li><strong>Problema:</strong> funcionários vulneráveis a fraude por SMS.</li>
+<li><strong>Arquitetura:</strong> plataforma de simulação, trilha de treinamento, canal de relato rápido.</li>
+<li><strong>Métricas:</strong> taxa de cliques, taxa de relato, tempo de resposta.</li>
+<li><strong>Segurança/privacidade:</strong> respeitar legislação (LGPD) e comunicar o programa a funcionários.</li>
+</ul>
+<h3 id="projeto-d-pipeline-de-provisionamento-de-usuários">Projeto D: Pipeline de provisionamento de usuários</h3>
+<ul>
+<li><strong>Problema:</strong> contas criadas manualmente, com configurações inconsistentes.</li>
+<li><strong>Arquitetura:</strong> RH (fonte de verdade) → script/orquestrador → diretório/IdP → aplicativos.</li>
+<li><strong>Implementação:</strong> criar conta, atribuir grupos por função, MFA obrigatório, registrar auditoria; desprovisionar no desligamento.</li>
+<li><strong>Critérios de sucesso:</strong> tempo de criação, zero contas sem MFA, contas órfãs removidas.</li>
+</ul>
+<h2 id="glossário-técnico">Glossário técnico</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Termo (EN)</th>
+<th>Tradução</th>
+<th>Definição / explicação</th>
+<th>Exemplo</th>
+<th>Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Security baseline</td>
+<td>Linha de base de segurança</td>
+<td>Configuração mínima aceitável</td>
+<td>Perfil CIS Nível 1</td>
+<td>Hardening, auditoria</td>
+</tr>
+<tr class="even">
+<td>Non-repudiation</td>
+<td>Não repúdio</td>
+<td>Impossibilidade de negar autoria</td>
+<td>Assinatura digital de contrato</td>
+<td>Criptografia, assinaturas</td>
+</tr>
+<tr class="odd">
+<td>Incident analysis</td>
+<td>Análise de incidente</td>
+<td>Determinar causa e escopo</td>
+<td>Linha do tempo de ataque</td>
+<td>IR</td>
+</tr>
+<tr class="even">
+<td>Allowlist</td>
+<td>Lista de permissões</td>
+<td>Só o aprovado executa</td>
+<td>AppLocker</td>
+<td>Controle de aplicações</td>
+</tr>
+<tr class="odd">
+<td>Denylist</td>
+<td>Lista de bloqueio</td>
+<td>Bloqueia o conhecido ruim</td>
+<td>Lista de IPs maliciosos</td>
+<td>Firewalls</td>
+</tr>
+<tr class="even">
+<td>Input validation</td>
+<td>Validação de entrada</td>
+<td>Verificar dados antes de usar</td>
+<td>Rejeitar <code>'; DROP</code></td>
+<td>Desenvolvimento seguro</td>
+</tr>
+<tr class="odd">
+<td>SQL injection</td>
+<td>Injeção de SQL</td>
+<td>Inserir SQL em entrada</td>
+<td><code>' OR 1=1 --</code></td>
+<td>Aplicações web</td>
+</tr>
+<tr class="even">
+<td>Buffer overflow</td>
+<td>Estouro de buffer</td>
+<td>Gravar além do limite</td>
+<td>Função C sem checagem</td>
+<td>Vulnerabilidades</td>
+</tr>
+<tr class="odd">
+<td>WAF</td>
+<td>Firewall de aplicação web</td>
+<td>Filtro HTTP camada 7</td>
+<td>Regras OWASP CRS</td>
+<td>Perímetro web</td>
+</tr>
+<tr class="even">
+<td>NGFW</td>
+<td>Firewall de próxima geração</td>
+<td>Firewall com inspeção de aplicação</td>
+<td>Bloquear app por categoria</td>
+<td>Redes</td>
+</tr>
+<tr class="odd">
+<td>Vulnerability scan</td>
+<td>Varredura de vulnerabilidades</td>
+<td>Detecta falhas conhecidas</td>
+<td>Nessus</td>
+<td>Operações</td>
+</tr>
+<tr class="even">
+<td>Rescan</td>
+<td>Nova varredura</td>
+<td>Confirma correção</td>
+<td>Após patch</td>
+<td>Gestão de vulnerabilidades</td>
+</tr>
+<tr class="odd">
+<td>Audit finding</td>
+<td>Achado de auditoria</td>
+<td>Não conformidade registrada</td>
+<td>Falta de MFA</td>
+<td>Conformidade</td>
+</tr>
+<tr class="even">
+<td>Smishing</td>
+<td>Phishing por SMS</td>
+<td>Fraude por mensagem de texto</td>
+<td>"CEO pede vale-presente"</td>
+<td>Engenharia social</td>
+</tr>
+<tr class="odd">
+<td>Phishing</td>
+<td>Phishing</td>
+<td>Fraude por e-mail</td>
+<td>Link falso de banco</td>
+<td>Engenharia social</td>
+</tr>
+<tr class="even">
+<td>DLP</td>
+<td>Prevenção de perda de dados</td>
+<td>Detecta/bloqueia vazamento</td>
+<td>Bloquear CPF por e-mail</td>
+<td>Dados</td>
+</tr>
+<tr class="odd">
+<td>PII</td>
+<td>Dados pessoais identificáveis</td>
+<td>Dados que identificam alguém</td>
+<td>CPF, e-mail</td>
+<td>Privacidade</td>
+</tr>
+<tr class="even">
+<td>Media sanitization</td>
+<td>Sanitização de mídia</td>
+<td>Apagar de forma irrecuperável</td>
+<td>Secure erase</td>
+<td>Descarte</td>
+</tr>
+<tr class="odd">
+<td>Compensating control</td>
+<td>Controle compensatório</td>
+<td>Alternativa quando o ideal é inviável</td>
+<td>Firewall de host em sistema legado</td>
+<td>Risco</td>
+</tr>
+<tr class="even">
+<td>Password spraying</td>
+<td>Pulverização de senhas</td>
+<td>Poucas senhas, muitos usuários</td>
+<td>Spring2023 em vários logins</td>
+<td>Ataques</td>
+</tr>
+<tr class="odd">
+<td>Brute force</td>
+<td>Força bruta</td>
+<td>Muitas senhas, um usuário</td>
+<td>Dicionário contra "admin"</td>
+<td>Ataques</td>
+</tr>
+<tr class="even">
+<td>Provisioning</td>
+<td>Provisionamento</td>
+<td>Criar contas/recursos</td>
+<td>Script de onboarding</td>
+<td>IAM</td>
+</tr>
+<tr class="odd">
+<td>Geolocation policy</td>
+<td>Política de geolocalização</td>
+<td>Acesso por localização</td>
+<td>Bloquear país X</td>
+<td>Controle de acesso</td>
+</tr>
+<tr class="even">
+<td>Data sovereignty</td>
+<td>Soberania de dados</td>
+<td>Dados sujeitos às leis do local onde estão</td>
+<td>Dados no Brasil</td>
+<td>Conformidade</td>
+</tr>
+<tr class="odd">
+<td>Zero Trust</td>
+<td>Confiança Zero</td>
+<td>Verificar sempre</td>
+<td>Acesso por identidade e contexto</td>
+<td>Arquitetura</td>
+</tr>
+<tr class="even">
+<td>Control plane</td>
+<td>Plano de controle</td>
+<td>Decide as políticas</td>
+<td>Policy engine</td>
+<td>Zero Trust</td>
+</tr>
+<tr class="odd">
+<td>Data plane</td>
+<td>Plano de dados</td>
+<td>Aplica as decisões</td>
+<td>Policy enforcement point</td>
+<td>Zero Trust</td>
+</tr>
+<tr class="even">
+<td>DRP</td>
+<td>Plano de recuperação de desastres</td>
+<td>Restaurar após falha</td>
+<td>Failover para site secundário</td>
+<td>Resiliência</td>
+</tr>
+<tr class="odd">
+<td>IRP</td>
+<td>Plano de resposta a incidentes</td>
+<td>Como responder a incidentes</td>
+<td>Playbook de ransomware</td>
+<td>IR</td>
+</tr>
+<tr class="even">
+<td>RPO / RTO</td>
+<td>Ponto / tempo objetivo de recuperação</td>
+<td>Perda e tempo aceitáveis</td>
+<td>RPO 1h, RTO 4h</td>
+<td>Continuidade</td>
+</tr>
+<tr class="odd">
+<td>SDLC</td>
+<td>Ciclo de vida de desenvolvimento</td>
+<td>Fases do software</td>
+<td>Planejar→Testar→Manter</td>
+<td>Desenvolvimento</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boas-práticas-resumo">Boas práticas (resumo)</h2>
+<ol type="1">
+<li>Comece pelo estado atual (baseline) antes de propor mudanças.</li>
+<li>Negar por padrão sempre que possível (allowlist, menor privilégio).</li>
+<li>Validar entrada no servidor e usar consultas parametrizadas.</li>
+<li>Defesa em profundidade: WAF, DLP e controles de acesso complementam, não substituem a correção.</li>
+<li>Revalidar após cada correção.</li>
+<li>Automatizar o repetitivo e auditar a automação.</li>
+<li>Treinar pessoas de forma recorrente e adaptada ao contexto.</li>
+<li>Documentar controles compensatórios e revisá-los.</li>
+<li>Testar planos (DRP/IRP) antes de precisar deles.</li>
+</ol>
+<h2 id="matriz-de-competências--domínios">Matriz de competências × domínios</h2>
+<div class="tabela-wrap"><table>
+<thead>
+<tr class="header">
+<th>Competência</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>D4</th>
+<th>D5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hardening e baseline</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Criptografia e não repúdio</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Ameaças e ataques</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Segurança de aplicações</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Redes e proteção de perímetro</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Proteção de dados</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Resposta a incidentes</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Automação</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Conformidade e auditoria</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+</tr>
+<tr class="even">
+<td>Pessoas e conscientização</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+</tr>
+<tr class="odd">
+<td>Continuidade e recuperação</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td>●</td>
+</tr>
+</tbody>
+</table></div>
+<p>● forte relação · relação parcial. A matriz é uma organização didática minha, não um dado oficial da CompTIA.</p>
+<h2 id="trilha-de-aprendizado">Trilha de aprendizado</h2>
+<ol type="1">
+<li><strong>Semanas 1-2, Fundamentos:</strong> CIA, controles, redes, criptografia básica.</li>
+<li><strong>Semanas 3-4, Ameaças:</strong> malware, engenharia social, ataques a credenciais, vulnerabilidades de aplicação.</li>
+<li><strong>Semanas 5-6, Arquitetura:</strong> segmentação, nuvem, Zero Trust, proteção de dados.</li>
+<li><strong>Semanas 7-8, Operações:</strong> hardening, gestão de vulnerabilidades, IAM, SIEM, resposta a incidentes, automação.</li>
+<li><strong>Semana 9, Programa de segurança:</strong> risco, auditoria, conformidade, terceiros, conscientização.</li>
+<li><strong>Depois:</strong> CySA+ (análise), PenTest+, ou trilhas de nuvem; CISSP para gestão.</li>
+</ol>
+<h2 id="referências">Referências</h2>
+<ul>
+<li>NIST SP 800-61 (resposta a incidentes), NIST SP 800-88 (sanitização de mídia), NIST SP 800-207 (Zero Trust).</li>
+<li>CIS Benchmarks (cisecurity.org) e DISA STIG.</li>
+<li>OWASP Top 10 e OWASP Cheat Sheet Series (validação de entrada, injeção).</li>
+<li>MITRE ATT&amp;CK (técnicas como password spraying).</li>
+</ul>
+<p><em>Nota: as referências são os documentos de que tenho conhecimento; vale conferir as versões mais recentes nos sites oficiais.</em></p>
+
+        <nav class="art-pn" aria-label="Outros artigos"><a class="prev" href="comptia-security-plus-fundamentos.html"><small>← Anterior</small><strong>Security+ — Controles, ameaças e operações</strong></a><a class="next" href="aws-cloud-practitioner.html"><small>Próximo →</small><strong>Certified Cloud Practitioner</strong></a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="art-footer">
+    <div>&copy; Todos os direitos reservados.</div>
+    <div>Jhonatan Aguiar Cruz · <a href="../index.html">Voltar ao portfólio</a></div>
+  </footer>
+  <script src="https://kit.fontawesome.com/998c60ef77.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/script.min.js"></script>
+  <script src="../js/artigos.js" defer></script>
+</body>
+</html>
